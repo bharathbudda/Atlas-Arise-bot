@@ -1,0 +1,17 @@
+/* Shared readability fixes for inner pages (WCAG AA contrast). Loaded after each page's own styles. */
+.nav-logo span, .nav-back { color: rgba(232,213,163,0.88); }
+.lp-footer p, .article-footer p { color: rgba(232,213,163,0.82) !important; }
+.lp-disclaimer { color: rgba(232,213,163,0.72) !important; }
+.lp-footer a, .article-footer a { text-decoration: underline; text-underline-offset: 3px; }
+.related h4, .callout-label, .author-title, .ck-q legend b { color: #7A5E14; }
+.lp-service p, .faq-a, .step-t p, .author-bio, .lp-body p, .article-body p, .article-body li { color: #4A5565; }
+.byline-meta { color: rgba(201,168,76,0.85); }
+.byline-text { color: rgba(232,213,163,0.85); }
+.step-text p { color: rgba(232,213,163,0.82); }
+.lp-hero p, .hero p, .hero-inner > p { color: rgba(232,213,163,0.86); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid #C9A84C; outline-offset: 3px; }
+.lp-cta p, .article-cta p { color: rgba(232,213,163,0.86); }
+.insight-cat { color: #7A5E14; }
+.insight-excerpt, .insight-meta { color: #56657A; }
+footer p { color: rgba(232,213,163,0.82) !important; }
+footer a { text-decoration: underline !important; text-underline-offset: 3px; }
