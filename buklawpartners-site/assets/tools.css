@@ -86,7 +86,8 @@ html { scroll-padding-top: 84px; }
 .gdoc .stamp { position: absolute; top: 1.2rem; right: 1.4rem; font-family: 'JetBrains Mono', monospace; font-size: .62rem; letter-spacing: .15em; color: #B4462F; border: 1px solid #B4462F; padding: .2rem .5rem; transform: rotate(4deg); }
 .gdoc h2 { text-align: center; font-size: 1.6rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 1.25rem; color: #0E1C2E; }
 .gdoc p { margin: 0 0 .9rem; }
-.spot { font: inherit; color: inherit; background: none; border: 0; padding: 0 .1rem; border-bottom: 2px dotted #7A5E14; cursor: pointer; text-align: left; line-height: inherit; }
+.spot { padding: 0 .1rem; border-bottom: 2px dotted #7A5E14; cursor: pointer; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.spot:focus-visible { outline: 2px solid #C9A84C; outline-offset: 2px; }
 .spot:hover { background: rgba(201,168,76,.15); }
 .spot.hit { background: rgba(180,70,47,.12); border-bottom: 2px solid #B4462F; }
 .spot.ok { background: rgba(70,140,90,.12); border-bottom: 2px solid #468C5A; }
