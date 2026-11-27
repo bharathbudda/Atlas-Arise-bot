@@ -360,6 +360,7 @@ html { scroll-padding-top: 84px; }
     if (navigator.share) { navigator.share({title:title, url:url}).catch(function(){}); }
     else { window.open('https://wa.me/?text='+encodeURIComponent(title+': '+url), '_blank', 'noopener'); }
   });
+  try { var q=new URLSearchParams(location.search).get('type'); if(q){ var el=document.getElementById('t-'+q); if(el){ el.checked=true; } } } catch(e){}
   var st=load();
   if (st.answers) { ['type','seller','acq','water'].forEach(function(k){ var el=document.getElementById({type:'t-',seller:'s-',acq:'a-',water:'w-'}[k]+st.answers[k]); if(el) el.checked=true; }); render(st.answers, st); res.hidden=false; }
 })();

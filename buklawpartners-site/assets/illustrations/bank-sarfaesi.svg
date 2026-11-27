@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Bank and secured home">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E3263"/><stop offset="1" stop-color="#091F40"/></linearGradient>
+ <radialGradient id="glow" cx=".5" cy=".45" r=".55"><stop offset="0" stop-color="#C9A84C" stop-opacity=".16"/><stop offset="1" stop-color="#C9A84C" stop-opacity="0"/></radialGradient>
+ <pattern id="hatch" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="22" stroke="#C9A84C" stroke-opacity=".05" stroke-width="1"/></pattern>
+</defs>
+<rect width="1200" height="800" fill="url(#bg)"/><rect width="1200" height="800" fill="url(#hatch)"/><rect width="1200" height="800" fill="url(#glow)"/>
+<rect x="36" y="36" width="1128" height="728" fill="none" stroke="#C9A84C" stroke-opacity=".28" stroke-width="1.5"/>
+<g fill="none" stroke="#C9A84C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M200 300 L460 190 L720 300 Z" fill="#F5F0E8" fill-opacity=".08"/><path d="M200 300 h520 M220 640 h480 M200 680 h520"/><path d="M260 330 v290" stroke-width="10" stroke-opacity=".8"/><path d="M360 330 v290" stroke-width="10" stroke-opacity=".8"/><path d="M460 330 v290" stroke-width="10" stroke-opacity=".8"/><path d="M560 330 v290" stroke-width="10" stroke-opacity=".8"/><path d="M660 330 v290" stroke-width="10" stroke-opacity=".8"/><path d="M780 470 L920 360 L1060 470 V660 H780 Z" fill="#F5F0E8" fill-opacity=".06"/><rect x="890" y="560" width="60" height="100" stroke-opacity=".7"/><rect x="880" y="430" width="80" height="64" rx="8" fill="#C9A84C" fill-opacity=".3"/><path d="M896 430 v-26 a24 24 0 0 1 48 0 v26"/><circle cx="920" cy="460" r="7" fill="#0C2D5A"/>
+</g></svg>
