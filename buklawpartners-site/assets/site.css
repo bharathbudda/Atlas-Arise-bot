@@ -1,0 +1,27 @@
+/* Shared readability fixes for inner pages (WCAG AA contrast). Loaded after each page's own styles. */
+.nav-logo span, .nav-back { color: rgba(232,213,163,0.88); }
+.lp-footer p, .article-footer p { color: rgba(232,213,163,0.82) !important; }
+.lp-disclaimer { color: rgba(232,213,163,0.72) !important; }
+.lp-footer a, .article-footer a { text-decoration: underline; text-underline-offset: 3px; }
+.related h4, .callout-label, .author-title, .ck-q legend b { color: #7A5E14; }
+.lp-service p, .faq-a, .step-t p, .author-bio, .lp-body p, .article-body p, .article-body li { color: #4A5565; }
+.byline-meta { color: rgba(201,168,76,0.85); }
+.byline-text { color: rgba(232,213,163,0.85); }
+.step-text p { color: rgba(232,213,163,0.82); }
+.lp-hero p, .hero p, .hero-inner > p { color: rgba(232,213,163,0.86); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid #C9A84C; outline-offset: 3px; }
+.lp-cta p, .article-cta p { color: rgba(232,213,163,0.86); }
+.insight-cat { color: #7A5E14; }
+.insight-excerpt, .insight-meta { color: #56657A; }
+footer p { color: rgba(232,213,163,0.82) !important; }
+footer a { text-decoration: underline !important; text-underline-offset: 3px; }
+
+/* illustrations */
+.art-figure { margin: 0 0 2.5rem; border-radius: 6px; overflow: hidden; border: 1px solid rgba(201,168,76,.35); box-shadow: 0 18px 40px rgba(12,45,90,.12); }
+.art-figure img { display: block; width: 100%; height: auto; }
+.insight-card { padding-top: 0 !important; overflow: hidden; }
+.insight-img { display: block; width: calc(100% + 3.5rem); height: auto; max-width: none; margin: 0 -1.75rem 1.25rem; aspect-ratio: 3 / 2; object-fit: cover; }
+.ins-tools { display: block; margin: 0 0 2rem; padding: 1rem 1.25rem; border: 1px solid rgba(201,168,76,.45); border-radius: 6px; background: #FBF6E9; color: #1B3A5C; text-decoration: none; font-size: .92rem; }
+.ins-tools span { font-family: 'JetBrains Mono', monospace; font-size: .65rem; letter-spacing: .14em; text-transform: uppercase; background: #1B3A5C; color: #E8D5A3; padding: .2rem .5rem; border-radius: 3px; margin-right: .6rem; }
+.ins-tools:hover { border-color: #C9A84C; }
+.tool-link { display: inline-block; margin-top: .75rem; font-weight: 500; }

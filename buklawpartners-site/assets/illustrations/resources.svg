@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Scales of justice over books">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E3263"/><stop offset="1" stop-color="#091F40"/></linearGradient>
+ <radialGradient id="glow" cx=".5" cy=".45" r=".55"><stop offset="0" stop-color="#C9A84C" stop-opacity=".16"/><stop offset="1" stop-color="#C9A84C" stop-opacity="0"/></radialGradient>
+ <pattern id="hatch" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="22" stroke="#C9A84C" stroke-opacity=".05" stroke-width="1"/></pattern>
+</defs>
+<rect width="1200" height="800" fill="url(#bg)"/><rect width="1200" height="800" fill="url(#hatch)"/><rect width="1200" height="800" fill="url(#glow)"/>
+<rect x="36" y="36" width="1128" height="728" fill="none" stroke="#C9A84C" stroke-opacity=".28" stroke-width="1.5"/>
+<g fill="none" stroke="#C9A84C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M600 170 v400 M470 600 h260 M500 640 h200"/><circle cx="600" cy="165" r="12" fill="#C9A84C"/><path d="M380 230 h440"/><path d="M380 230 l-70 160 M380 230 l70 160 M820 230 l-70 160 M820 230 l70 160" stroke-width="2"/><path d="M300 390 a80 26 0 0 0 160 0 z M740 390 a80 26 0 0 0 160 0 z" fill="#C9A84C" fill-opacity=".2"/><rect x="180" y="580" width="220" height="38" fill="#F5F0E8" fill-opacity="0.08" stroke-opacity=".7"/><rect x="200" y="542" width="190" height="38" fill="#F5F0E8" fill-opacity="0.12" stroke-opacity=".7"/><rect x="800" y="580" width="220" height="38" fill="#F5F0E8" fill-opacity="0.08" stroke-opacity=".7"/><rect x="820" y="542" width="170" height="38" fill="#F5F0E8" fill-opacity="0.12" stroke-opacity=".7"/>
+</g></svg>

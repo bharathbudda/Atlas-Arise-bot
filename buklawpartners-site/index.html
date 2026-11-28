@@ -33,8 +33,8 @@
 <meta name="twitter:image" content="https://buklawpartners.com/og-image.png">
 <meta name="geo.region" content="IN-AP">
 <meta name="geo.placename" content="Tirupati">
-<meta name="geo.position" content="13.6288;79.4192">
-<meta name="ICBM" content="13.6288, 79.4192">
+<meta name="geo.position" content="13.6365;79.4198">
+<meta name="ICBM" content="13.6365, 79.4198">
 <link rel="canonical" href="https://buklawpartners.com/">
 <!-- Structured Data: LegalService Schema -->
 <script type="application/ld+json">
@@ -54,6 +54,10 @@
     "postalCode": "517501",
     "addressCountry": "IN"
   },
+  "geo": { "@type": "GeoCoordinates", "latitude": 13.636471, "longitude": 79.4198234 },
+  "hasMap": "https://maps.google.com/?cid=1508555770990145815",
+  "image": "https://buklawpartners.com/photos/office/chambers-desk-1200.jpg",
+  "logo": "https://buklawpartners.com/favicon.svg",
   "openingHoursSpecification": {
     "@type": "OpeningHoursSpecification",
     "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
@@ -87,7 +91,7 @@
   --white: #FFFFFF;
   --ink: #0E1C2E;
   --text-mid: #3A4A5C;
-  --text-muted: #6A7A8C;
+  --text-muted: #56657A;
   --border-gold: rgba(201,168,76,0.25);
   --border-steel: rgba(27,58,92,0.15);
 }
@@ -383,7 +387,6 @@ h1,h2,h3,h4 { font-family: 'Cormorant Garamond', serif; line-height: 1.15; }
   body.menu-open { overflow: hidden; }
   .hamburger { display: flex; }
   .hero-inner { grid-template-columns: 1fr; gap: 3rem; }
-  .hero-card { display: none; }
   .about-grid { grid-template-columns: 1fr; gap: 3rem; }
   .practice-grid { grid-template-columns: 1fr 1fr; }
   .why-grid { grid-template-columns: 1fr; }
@@ -472,10 +475,142 @@ a[href^="tel"]:hover { color: var(--gold); }
 .practice-more:hover { color:var(--gold-light); letter-spacing:0.14em; }
 
 
+/* ═══════ 2026-11 UPGRADE ═══════ */
+:root { --gold-deep: #7A5E14; }
+.ico { width: 26px; height: 26px; display: block; color: var(--gold); }
+.ico-inline { width: 16px; height: 16px; display: inline-block; vertical-align: -3px; margin-left: 0.35rem; }
+.pillar-icon, .practice-icon, .court-icon, .startup-card .s-icon { font-size: 0; line-height: 0; }
+.court-icon .ico, .pillar-icon .ico { color: var(--gold-deep); }
+.success-icon .ico { width: 56px; height: 56px; margin: 0 auto; color: var(--gold); }
+.skip-link { position: absolute; left: -9999px; top: 0; z-index: 6000; background: var(--gold); color: var(--navy); padding: 0.75rem 1rem; font-weight: 500; }
+.skip-link:focus { left: 1rem; top: 1rem; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* hero photo + credentials */
+.hero-inner { grid-template-columns: 1fr 420px; }
+.hero-photo { position: relative; margin: 0; }
+.hero-photo::before { content: ''; position: absolute; inset: 18px -18px -18px 18px; border: 1px solid rgba(201,168,76,0.45); border-radius: 4px; }
+.hero-photo-frame { position: relative; border-radius: 4px; overflow: hidden; aspect-ratio: 4 / 5; box-shadow: 0 30px 80px rgba(0,0,0,0.45); }
+.hero-photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.02); transition: transform 6s ease; }
+.hero-photo:hover .hero-photo-frame img { transform: scale(1.06); }
+.hero-photo-frame::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,45,90,0) 55%, rgba(12,45,90,0.85) 100%); }
+.hero-photo figcaption { position: absolute; left: 1.25rem; bottom: 1.1rem; z-index: 2; font-size: 0.8rem; color: var(--parchment); line-height: 1.4; }
+.hero-photo figcaption span { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.2rem; }
+.hero-creds { list-style: none; display: grid; grid-template-columns: repeat(4, auto); gap: 0 1.75rem; margin-top: 2.75rem; padding-top: 1.5rem; border-top: 1px solid rgba(201,168,76,0.2); max-width: 560px; }
+.hero-creds li { display: flex; flex-direction: column; gap: 0.15rem; }
+.hero-creds strong { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 600; color: var(--gold); line-height: 1.1; }
+.hero-creds span { font-size: 0.7rem; color: rgba(232,213,163,0.8); letter-spacing: 0.04em; }
+
+/* quote band over the library */
+#quote.quote-photo { position: relative; overflow: hidden; background: var(--navy); padding: 7rem 3rem; border: none; }
+.quote-bg { position: absolute; inset: 0; }
+.quote-bg img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(0.8); }
+.quote-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,45,90,0.86), rgba(12,45,90,0.78) 50%, rgba(12,45,90,0.9)); }
+#quote.quote-photo .quote-text, #quote.quote-photo .quote-attr { position: relative; z-index: 1; }
+#quote.quote-photo .quote-text { color: var(--parchment); }
+#quote.quote-photo .quote-attr { color: var(--gold); }
+
+/* toolkit band */
+#toolkit { background: var(--navy); padding: 0 0 5rem; }
+.toolkit-band { display: grid; grid-template-columns: auto 1fr auto; gap: 2rem; align-items: center; background: linear-gradient(120deg, rgba(201,168,76,0.14), rgba(27,58,92,0.6)); border: 1px solid rgba(201,168,76,0.35); border-radius: 8px; padding: 2.25rem 2.5rem; }
+.toolkit-icon { width: 64px; height: 64px; border-radius: 50%; border: 1px solid rgba(201,168,76,0.5); display: flex; align-items: center; justify-content: center; }
+.toolkit-icon .ico { width: 30px; height: 30px; }
+.toolkit-copy h2 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(1.5rem, 2.6vw, 2rem); color: var(--parchment); line-height: 1.2; margin-bottom: 0.5rem; }
+.toolkit-copy h2 em { color: var(--gold); }
+.toolkit-copy p { font-size: 0.9rem; color: rgba(232,213,163,0.8); max-width: 560px; line-height: 1.7; }
+.toolkit-btn { white-space: nowrap; }
+
+/* chambers */
+#chambers { background: var(--steel); padding: 6rem 0; position: relative; }
+.chambers-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 3rem 4rem; align-items: center; }
+.ch-photo { margin: 0; position: relative; }
+.ch-photo picture, .ch-photo img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.ch-photo img { box-shadow: 0 25px 60px rgba(0,0,0,0.35); }
+.ch-photo::before { content: ''; position: absolute; inset: -14px 14px 14px -14px; border: 1px solid rgba(201,168,76,0.4); border-radius: 4px; z-index: 0; }
+.ch-photo picture { position: relative; z-index: 1; }
+.ch-photo figcaption { margin-top: 0.9rem; font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(232,213,163,0.75); }
+.ch-info .section-title em { color: var(--gold); font-style: italic; }
+.ch-info .section-lead { margin-bottom: 1.75rem; }
+.ch-facts { list-style: none; display: grid; gap: 1rem; margin-bottom: 2rem; }
+.ch-facts li { display: grid; grid-template-columns: 26px 1fr; gap: 0.9rem; align-items: start; font-size: 0.92rem; color: var(--parchment); line-height: 1.6; }
+.ch-facts .ico { width: 22px; height: 22px; margin-top: 2px; }
+.ch-facts a { color: var(--parchment); text-decoration: underline; text-decoration-color: rgba(201,168,76,0.6); text-underline-offset: 3px; }
+.ch-facts a:hover { color: var(--gold); }
+.ch-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+.ch-map { grid-column: 1 / -1; height: 340px; border-radius: 6px; overflow: hidden; border: 1px solid rgba(201,168,76,0.3); background: linear-gradient(135deg, var(--navy), #10294d); position: relative; }
+.ch-map::before { content: ''; position: absolute; inset: 0; background-image: repeating-linear-gradient(0deg, rgba(201,168,76,0.06) 0 1px, transparent 1px 44px), repeating-linear-gradient(90deg, rgba(201,168,76,0.06) 0 1px, transparent 1px 44px); }
+.ch-map iframe { width: 100%; height: 100%; border: 0; display: block; position: relative; }
+.ch-map-load { position: relative; width: 100%; height: 100%; background: none; border: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6rem; color: var(--parchment); font-family: 'DM Sans', sans-serif; font-size: 1rem; }
+.ch-map-load .ico { width: 44px; height: 44px; }
+.ch-map-load small { font-size: 0.75rem; color: rgba(232,213,163,0.75); }
+.ch-map-load:hover span { color: var(--gold); }
+
+/* insights: real photo on the featured card, styled "view all" button */
+.blog-featured-img { background: linear-gradient(180deg, rgba(12,45,90,0.35), rgba(12,45,90,0.75)), url('assets/illustrations/land-documents.svg') center / cover; }
+.btn-outline { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--steel); text-decoration: none; border: 1px solid var(--steel); border-radius: 3px; padding: 0.8rem 1.75rem; transition: background 0.2s, color 0.2s; }
+.btn-outline:hover { background: var(--steel); color: var(--gold-light); }
+
+/* associates: no orphaned card */
+.junior-associates-grid { grid-template-columns: repeat(5, 1fr); }
+
+/* contrast: gold text on light backgrounds and very faint text */
+#about .section-tag, #why .section-tag, #courts .section-tag, #blog .section-tag, #start .section-tag, .court-card .court-location, .blog-meta, .stat-label { color: var(--gold-deep); }
+#about .section-tag::before, #why .section-tag::before, #courts .section-tag::before, #blog .section-tag::before, #start .section-tag::before { background: var(--gold-deep); }
+
+/* contrast fixes (WCAG AA) */
+.practice-card ul li, .startup-card p, .junior-card .junior-expertise, .partner-bio, .partner-edu p, .sa-expertise, .footer-links a, .footer-desc, .footer-tagline, .footer-contact p, .footer-contact a { color: rgba(232,213,163,0.86); }
+.expertise-label, .tier-label, .sa-exp, .junior-badge { color: var(--gold); }
+.sa-exp { border-color: rgba(201,168,76,0.5); }
+.why-num { color: #A3843A; }
+.footer-contact span, .footer-contact p strong, .footer-copy, .footer-copy a { color: rgba(232,213,163,0.8); }
+
+/* start here */
+#start { background: var(--ivory); padding: 6rem 0 5rem; }
+#start .section-title em { font-style: italic; color: var(--gold-deep); }
+.start-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.start-card { display: flex; flex-direction: column; gap: 0.6rem; background: var(--white); border: 1px solid rgba(27,58,92,0.12); border-radius: 8px; padding: 1.25rem 1.25rem 1.1rem; text-decoration: none; color: var(--ink); transition: transform .25s, border-color .25s, box-shadow .25s; }
+.start-card:hover { transform: translateY(-4px); border-color: var(--gold); box-shadow: 0 14px 30px rgba(12,45,90,0.1); }
+.start-card svg { width: 26px; height: 26px; color: var(--gold-deep); }
+.start-card strong { font-size: 0.95rem; font-weight: 500; line-height: 1.4; flex: 1; }
+.start-card span { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; letter-spacing: 0.04em; color: var(--gold-deep); }
+.start-more { margin-top: 1.5rem; text-align: right; }
+.start-more a { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--steel); }
+.toolkit-more { margin-top: 0.6rem; font-size: 0.82rem; color: rgba(232,213,163,0.85); }
+.toolkit-more a { color: var(--gold); }
+@media (max-width: 1000px) { .start-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .start-grid { grid-template-columns: 1fr; } #start { padding: 4rem 0 3.5rem; } }
+
+/* scroll reveal (respects reduced motion) */
+.js-reveal .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.2,.7,.2,1); }
+.js-reveal .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .js-reveal .reveal { opacity: 1; transform: none; transition: none; }
+  .fade-up { animation: none; opacity: 1; }
+  .hero-photo-frame img, .hero-photo:hover .hero-photo-frame img { transition: none; transform: none; }
+}
+
+@media (max-width: 1100px) { .junior-associates-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-photo { max-width: 460px; }
+  .hero-photo-frame { aspect-ratio: 4 / 3.4; }
+  .hero-creds { grid-template-columns: repeat(2, auto); gap: 1rem 2rem; }
+  .toolkit-band { grid-template-columns: 1fr; padding: 1.75rem; gap: 1.25rem; }
+  .chambers-grid { grid-template-columns: 1fr; }
+  #quote.quote-photo { padding: 5rem 1.5rem; }
+}
+@media (max-width: 600px) {
+  .junior-associates-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero-photo::before, .ch-photo::before { display: none; }
+  .ch-map { height: 280px; }
+  .footer-links a, .footer-col a { display: inline-block; padding: 0.35rem 0; }
+}
+
 </style>
 <link rel="stylesheet" href="assets/disclaimer.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <noscript><style>.entry-disclaimer{display:none!important;}</style></noscript>
 
 <!-- ═══════ BCI ENTRY DISCLAIMER GATE ═══════ -->
@@ -527,6 +662,7 @@ a[href^="tel"]:hover { color: var(--gold); }
           <a href='/property-revenue-disputes-tirupati'>Property &amp; Revenue Disputes</a>
           <a href='/buying-a-flat-tirupati'>Buying a Flat: What to Check</a>
           <a href='/buying-land-tirupati'>Buying Land: What to Check</a>
+          <a href='property-checklist.html'>Document Checklist (Tool)</a>
           <a href='/land-acquisition-lawyer-tirupati'>Land Acquisition</a>
         </div>
         <div class="drop-col">
@@ -550,6 +686,7 @@ a[href^="tel"]:hover { color: var(--gold); }
     </li>
     <li><a href="#people">Our Team</a></li>
     <li><a href="#courts">Courts</a></li>
+    <li><a href='resources.html'>Resources</a></li>
     <li><a href='/insights'>Insights</a></li>
     <li><a href="#contact" onclick="openModal();return false;" class="nav-cta">Contact Us</a></li>
   </ul>
@@ -559,6 +696,7 @@ a[href^="tel"]:hover { color: var(--gold); }
 </nav>
 
 <!-- HERO -->
+<main id="main">
 <section id="hero">
   <div class="hero-texture"></div>
   <div class="hero-glow"></div>
@@ -571,27 +709,47 @@ a[href^="tel"]:hover { color: var(--gold); }
         <a href="#contact" onclick="openModal();return false;" class="btn-primary">Contact Us</a>
         <a href="#practice" class="btn-secondary">Our Practice Areas</a>
       </div>
-    </div>
-    <div class="hero-card">
-      <h3>Where We Appear</h3>
-      <div class="hero-stat-row">
-        <div class="hero-stat"><div class="hero-stat-num">9</div><div class="hero-stat-label">Practice Areas</div></div>
-        <div class="hero-stat"><div class="hero-stat-num">AP</div><div class="hero-stat-label">State-wide</div></div>
-      </div>
-      <ul class="hero-courts">
-        <li>High Court of Andhra Pradesh, Amaravati</li>
-        <li>Debt Recovery Tribunal, Hyderabad</li>
-        <li>District &amp; Sub-ordinate Courts, Tirupati</li>
-        <li>Revenue &amp; Statutory Tribunals, AP</li>
-        <li>National Company Law Tribunal</li>
-        <li>Arbitral Tribunals, Ad Hoc &amp; Institutional</li>
+      <ul class="hero-creds fade-up" aria-label="At a glance">
+        <li><strong>1995</strong><span>In practice since</span></li>
+        <li><strong>High Court</strong><span>of Andhra Pradesh</span></li>
+        <li><strong>DRT</strong><span>Hyderabad</span></li>
+        <li><strong>NCLT</strong><span>Amaravati Bench</span></li>
       </ul>
     </div>
+    <figure class="hero-photo fade-up">
+      <div class="hero-photo-frame"><picture><source type="image/webp" srcset="photos/office/chambers-hero-600.webp 600w, photos/office/chambers-hero-900.webp 900w" sizes="(max-width: 900px) 90vw, 420px"><img src="photos/office/chambers-hero-900.jpg" srcset="photos/office/chambers-hero-600.jpg 600w, photos/office/chambers-hero-900.jpg 900w" sizes="(max-width: 900px) 90vw, 420px" width="900" height="1125" alt="The chambers of BUK Law Partners at VV Plaza, Tirupati: law report cabinets and the consultation desk" fetchpriority="high"></picture></div>
+      <figcaption><span>The Chambers</span>VV Plaza, RR Colony, Tirupati</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- START HERE -->
+<section id="start">
+  <div class="section-wrap">
+    <div class="section-tag">Start Here</div>
+    <h2 class="section-title">How can we <em>help?</em></h2>
+    <p class="section-lead">Whichever side you are on, pick what is closest to your situation and go straight to the right tool or guide.</p>
+    <div class="start-grid">
+      <a class="start-card" href="property-checklist.html?type=flat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><strong>I'm buying a flat</strong><span>Build your checklist →</span></a>
+      <a class="start-card" href="property-checklist.html?type=plot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg><strong>I'm buying a plot or farm land</strong><span>Build your checklist →</span></a>
+      <a class="start-card" href="insight-22a-register-explained.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg><strong>Is this property on the 22A prohibited list?</strong><span>How to check →</span></a>
+      <a class="start-card" href="cheque-bounce-timeline.html#payee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="1.5"/><path d="M6 10h7M6 14h4M15 14h4"/></svg><strong>A cheque I received has bounced</strong><span>See your deadlines →</span></a>
+      <a class="start-card" href="cheque-bounce-timeline.html#drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg><strong>I've received a cheque bounce notice</strong><span>What the 15 days mean →</span></a>
+      <a class="start-card" href="sarfaesi-notice-timeline.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 12 4l9 5H3zM5.5 9v8M10 9v8M14 9v8M18.5 9v8M3 17h18M2.5 20.5h19"/></svg><strong>My bank has sent a SARFAESI notice</strong><span>See the timeline →</span></a>
+      <a class="start-card" href="property-revenue-disputes-tirupati.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V8l2-3 2 3v12M15 20V8l2-3 2 3v12M3 11h18M3 16h18"/></svg><strong>Someone is encroaching on my land</strong><span>Read the guide →</span></a>
+      <a class="start-card" href="insight-revenue-records-explained.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h8.5L19 7v13.5H7z"/><path d="M15.5 3.5V7H19M10 11h6M10 14.5h6M10 18h3.5"/></svg><strong>The patta or revenue records are wrong</strong><span>Understand the records →</span></a>
+      <a class="start-card" href="land-acquisition-lawyer-tirupati.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 21M16 3l4 18M12 5v3M12 11v3M12 17v3"/></svg><strong>My land is being acquired</strong><span>Read about compensation →</span></a>
+      <a class="start-card" href="will-drafting-succession-ap.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c.8-3.6 3.3-5.6 6.5-5.6s5.7 2 6.5 5.6"/><path d="M16 4.7a3.4 3.4 0 0 1 0 6.6M18.2 14.8c1.7.7 2.9 2.4 3.3 5.2"/></svg><strong>A family member has died and property must be divided</strong><span>Read about succession →</span></a>
+      <a class="start-card" href="bail-criminal-lawyer-tirupati.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v17M7.5 20.5h9M4.5 7h15"/><path d="M4.5 7 2 12.5a2.6 2.6 0 0 0 5 0L4.5 7zM19.5 7 17 12.5a2.6 2.6 0 0 0 5 0L19.5 7z"/></svg><strong>A criminal case has been filed against me</strong><span>Read about bail →</span></a>
+      <a class="start-card" href="agreements-contracts-lawyer-ap.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5M8.5 17.5l5.6-5.6 1.6 1.6-5.6 5.6H8.5z"/></svg><strong>I'm about to sign an agreement or a lease</strong><span>What to check →</span></a>
+    </div>
+    <div class="start-more"><a href="resources.html">All tools, guides and games →</a></div>
   </div>
 </section>
 
 <!-- QUOTE -->
-<section id="quote">
+<section id="quote" class="quote-photo">
+  <div class="quote-bg" aria-hidden="true"><picture><source type="image/webp" srcset="photos/office/chambers-library-1000.webp 1000w, photos/office/chambers-library-1920.webp 1920w" sizes="100vw"><img src="photos/office/chambers-library-1920.jpg" srcset="photos/office/chambers-library-1000.jpg 1000w, photos/office/chambers-library-1920.jpg 1920w" sizes="100vw" width="1920" height="832" alt="" loading="lazy"></picture></div>
   <p class="quote-text">"Law is not merely about statutes and precedents, it is about constructing a narrative so clear and so sound that no court can look away from the justice it demands."</p>
   <div class="quote-attr">BUK Law Partners</div>
 </section>
@@ -604,10 +762,10 @@ a[href^="tel"]:hover { color: var(--gold); }
         <div class="section-tag">About the Firm</div>
         <h2 class="section-title">A Practice Built on Precision and Integrity</h2>
         <div class="about-pillars">
-          <div class="pillar"><div class="pillar-icon">📋</div><h4>Research-Driven</h4><p>Every matter grounded in thorough statutory and case-law research before strategy is set.</p></div>
-          <div class="pillar"><div class="pillar-icon">⚖️</div><h4>Procedurally Rigorous</h4><p>Pleadings and arguments built to withstand scrutiny at every stage of litigation.</p></div>
-          <div class="pillar"><div class="pillar-icon">🤝</div><h4>Client-Focused</h4><p>Clear communication, honest advice, and commitment to protecting your interests at every step.</p></div>
-          <div class="pillar"><div class="pillar-icon">🎯</div><h4>Method-Driven</h4><p>A structured, research-driven approach to each matter, from the first notice to final orders.</p></div>
+          <div class="pillar"><div class="pillar-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="4" width="13" height="17" rx="1.5"/><path d="M9 4h6v2.5H9zM8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg></div><h4>Research-Driven</h4><p>Every matter grounded in thorough statutory and case-law research before strategy is set.</p></div>
+          <div class="pillar"><div class="pillar-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v17M7.5 20.5h9M4.5 7h15M12 5.5l0 0"/><path d="M4.5 7 2 12.5a2.6 2.6 0 0 0 5 0L4.5 7zM19.5 7 17 12.5a2.6 2.6 0 0 0 5 0L19.5 7z"/></svg></div><h4>Procedurally Rigorous</h4><p>Pleadings and arguments built to withstand scrutiny at every stage of litigation.</p></div>
+          <div class="pillar"><div class="pillar-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-4 3.5V14H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M17 9h3a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v2.5L16 18h-3"/></svg></div><h4>Client-Focused</h4><p>Clear communication, honest advice, and commitment to protecting your interests at every step.</p></div>
+          <div class="pillar"><div class="pillar-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3"/></svg></div><h4>Method-Driven</h4><p>A structured, research-driven approach to each matter, from the first notice to final orders.</p></div>
         </div>
       </div>
       <div class="about-right">
@@ -617,9 +775,9 @@ a[href^="tel"]:hover { color: var(--gold); }
         <p>We serve clients across <strong>Tirupati, Chittoor District, Chandragiri, Renigunta, Srikalahasti, Puttur and the surrounding areas</strong>, and appear before the High Court of Andhra Pradesh at Amaravati, the Debt Recovery Tribunal at Hyderabad, and courts and tribunals throughout the state.</p>
         <div class="stat-bar">
           <div class="stat-item"><div class="stat-num">1995</div><div class="stat-label">Est.</div></div>
-          <div class="stat-item"><div class="stat-num">HC</div><div class="stat-label">High Court AP</div></div>
+          <div class="stat-item"><div class="stat-num">9</div><div class="stat-label">Advocates</div></div>
           <div class="stat-item"><div class="stat-num">9</div><div class="stat-label">Practice Areas</div></div>
-          <div class="stat-item"><div class="stat-num">AP</div><div class="stat-label">State-wide</div></div>
+          <div class="stat-item"><div class="stat-num">6</div><div class="stat-label">Forums</div></div>
         </div>
       </div>
     </div>
@@ -633,29 +791,42 @@ a[href^="tel"]:hover { color: var(--gold); }
     <h2 class="section-title light">Our Practice Areas</h2>
     <p class="section-lead light">The firm practises across civil, constitutional, commercial, and revenue matters. The following are among its areas of practice.</p>
     <div class="practice-grid">
-      <div class="practice-card"><div class="practice-icon">🏛️</div><h3>Property &amp; Land Law</h3><ul><li>Title disputes &amp; declaration suits</li><li>Ryotwari patta claims &amp; estate abolition</li><li>Encumbrance challenges &amp; title verification</li><li>Revenue court proceedings &amp; mutation disputes</li><li>Registered sale deed challenges &amp; GPA disputes</li></ul>
+      <div class="practice-card"><div class="practice-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 12 4l9 5H3zM5 9v8.5M9.7 9v8.5M14.3 9v8.5M19 9v8.5M3.5 17.5h17M2.5 20.5h19"/></svg></div><h3>Property &amp; Land Law</h3><ul><li>Title disputes &amp; declaration suits</li><li>Ryotwari patta claims &amp; estate abolition</li><li>Encumbrance challenges &amp; title verification</li><li>Revenue court proceedings &amp; mutation disputes</li><li>Registered sale deed challenges &amp; GPA disputes</li></ul>
         <a class='practice-more' href='/property-lawyer-tirupati'>View details →</a></div>
-      <div class="practice-card"><div class="practice-icon">⚖️</div><h3>Constitutional &amp; Administrative Law</h3><ul><li>Writ of Mandamus &amp; Certiorari</li><li>Challenges to government orders &amp; GOs</li><li>Violations of Articles 14, 19, 21 &amp; 300-A</li><li>Implead petitions &amp; caveat proceedings</li><li>Stay applications &amp; interim injunctions</li></ul>
+      <div class="practice-card"><div class="practice-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v17M7.5 20.5h9M4.5 7h15M12 5.5l0 0"/><path d="M4.5 7 2 12.5a2.6 2.6 0 0 0 5 0L4.5 7zM19.5 7 17 12.5a2.6 2.6 0 0 0 5 0L19.5 7z"/></svg></div><h3>Constitutional &amp; Administrative Law</h3><ul><li>Writ of Mandamus &amp; Certiorari</li><li>Challenges to government orders &amp; GOs</li><li>Violations of Articles 14, 19, 21 &amp; 300-A</li><li>Implead petitions &amp; caveat proceedings</li><li>Stay applications &amp; interim injunctions</li></ul>
         <a class='practice-more' href='/writ-petition-lawyer-ap'>View details →</a></div>
-      <div class="practice-card"><div class="practice-icon">🏦</div><h3>Debt Recovery &amp; Banking Law</h3><ul><li>Securitisation &amp; SARFAESI proceedings</li><li>SA petitions before DRT, Hyderabad</li><li>Pre-closure &amp; foreclosure disputes</li><li>Recovery suits &amp; counter-claims</li><li>Appeals before DRAT</li></ul>
+      <div class="practice-card"><div class="practice-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 12 4l9 5H3zM5.5 9v8M10 9v8M14 9v8M18.5 9v8M3 17h18M2.5 20.5h19"/><circle cx="12" cy="6.8" r="0.9"/></svg></div><h3>Debt Recovery &amp; Banking Law</h3><ul><li>Securitisation &amp; SARFAESI proceedings</li><li>SA petitions before DRT, Hyderabad</li><li>Pre-closure &amp; foreclosure disputes</li><li>Recovery suits &amp; counter-claims</li><li>Appeals before DRAT</li></ul>
         <a class='practice-more' href='/debt-recovery-sarfaesi-lawyer-ap'>View details →</a></div>
-      <div class="practice-card"><div class="practice-icon">📜</div><h3>Civil Litigation &amp; Appeals</h3><ul><li>Original civil suits &amp; trial court matters</li><li>First appeals (AS) &amp; second appeals</li><li>Civil revision petitions (CRP)</li><li>Civil miscellaneous appeals (CMA)</li><li>Execution &amp; decree enforcement</li></ul>
+      <div class="practice-card"><div class="practice-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h8.5L19 7v13.5H7z"/><path d="M15.5 3.5V7H19M10 11h6M10 14.5h6M10 18h3.5"/><path d="M7 7H5v13.5a1.5 1.5 0 0 0 2 0"/></svg></div><h3>Civil Litigation &amp; Appeals</h3><ul><li>Original civil suits &amp; trial court matters</li><li>First appeals (AS) &amp; second appeals</li><li>Civil revision petitions (CRP)</li><li>Civil miscellaneous appeals (CMA)</li><li>Execution &amp; decree enforcement</li></ul>
         <a class='practice-more' href='/civil-disputes-lawyer-tirupati'>View details →</a></div>
-      <div class="practice-card"><div class="practice-icon">🏗️</div><h3>Land Acquisition &amp; Compensation</h3><ul><li>Challenges to acquisition notifications</li><li>Denotification petitions</li><li>Enhanced compensation claims</li><li>Reference proceedings before civil courts</li><li>Interim stay of possession</li></ul>
+      <div class="practice-card"><div class="practice-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg></div><h3>Land Acquisition &amp; Compensation</h3><ul><li>Challenges to acquisition notifications</li><li>Denotification petitions</li><li>Enhanced compensation claims</li><li>Reference proceedings before civil courts</li><li>Interim stay of possession</li></ul>
         <a class='practice-more' href='/land-acquisition-lawyer-tirupati'>View details →</a></div>
-      <div class="practice-card"><div class="practice-icon">🏢</div><h3>Commercial &amp; Corporate Litigation</h3><ul><li>Commercial contract disputes</li><li>Government contract &amp; tender matters</li><li>LLP &amp; partnership disputes</li><li>Insolvency &amp; IBC proceedings (NCLT)</li><li>Intellectual property litigation</li></ul>
+      <div class="practice-card"><div class="practice-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8.5 7h2M13.5 7h2M8.5 10.5h2M13.5 10.5h2M8.5 14h2M13.5 14h2M10.5 21v-3.5h3V21"/></svg></div><h3>Commercial &amp; Corporate Litigation</h3><ul><li>Commercial contract disputes</li><li>Government contract &amp; tender matters</li><li>LLP &amp; partnership disputes</li><li>Insolvency &amp; IBC proceedings (NCLT)</li><li>Intellectual property litigation</li></ul>
         <a class='practice-more' href='/agreements-contracts-lawyer-ap'>View details →</a></div>
-      <div class="practice-card"><div class="practice-icon">📋</div><h3>Revenue &amp; Regulatory Matters</h3><ul><li>Survey number disputes &amp; FMB challenges</li><li>Land use conversion proceedings</li><li>Municipal &amp; panchayat regulatory disputes</li><li>Housing scheme &amp; patta regularisation</li><li>RDO / MRO / JC proceeding representation</li></ul>
+      <div class="practice-card"><div class="practice-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="4" width="13" height="17" rx="1.5"/><path d="M9 4h6v2.5H9zM8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg></div><h3>Revenue &amp; Regulatory Matters</h3><ul><li>Survey number disputes &amp; FMB challenges</li><li>Land use conversion proceedings</li><li>Municipal &amp; panchayat regulatory disputes</li><li>Housing scheme &amp; patta regularisation</li><li>RDO / MRO / JC proceeding representation</li></ul>
         <a class='practice-more' href='/property-revenue-disputes-tirupati'>View details →</a></div>
-      <div class="practice-card"><div class="practice-icon">👥</div><h3>Family, Labour &amp; Succession</h3><ul><li>Family property &amp; partition suits</li><li>Succession, inheritance &amp; will disputes</li><li>Specific performance suits</li><li>Labour union &amp; association matters</li><li>DGPA, cancellation &amp; revocation deeds</li></ul>
+      <div class="practice-card"><div class="practice-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c.8-3.6 3.3-5.6 6.5-5.6s5.7 2 6.5 5.6"/><path d="M16 4.7a3.4 3.4 0 0 1 0 6.6M18.2 14.8c1.7.7 2.9 2.4 3.3 5.2"/></svg></div><h3>Family, Labour &amp; Succession</h3><ul><li>Family property &amp; partition suits</li><li>Succession, inheritance &amp; will disputes</li><li>Specific performance suits</li><li>Labour union &amp; association matters</li><li>DGPA, cancellation &amp; revocation deeds</li></ul>
         <a class='practice-more' href='/will-drafting-succession-ap'>View details →</a></div>
-      <div class="practice-card"><div class="practice-icon">📑</div><h3>Legal Opinions &amp; Due Diligence</h3><ul><li>Marketable title opinions</li><li>Property due diligence reports</li><li>Link document verification</li><li>Encumbrance certificate analysis</li><li>Pre-transaction risk assessment</li></ul>
+      <div class="practice-card"><div class="practice-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3h7l4 4v11.5h-11z"/><path d="M15.5 3v4h4M11 11h6M11 14.5h4"/><path d="M5 7v14h11"/></svg></div><h3>Legal Opinions &amp; Due Diligence</h3><ul><li>Marketable title opinions</li><li>Property due diligence reports</li><li>Link document verification</li><li>Encumbrance certificate analysis</li><li>Pre-transaction risk assessment</li></ul>
         <a class='practice-more' href='/property-lawyer-tirupati'>View details →</a></div>
     </div>
   </div>
 </section>
 
 <!-- WHY BUK -->
+<section id="toolkit">
+  <div class="section-wrap toolkit-band reveal">
+    <div class="toolkit-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="4" width="13" height="17" rx="1.5"/><path d="M9 4h6v2.5H9zM8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg></div>
+    <div class="toolkit-copy">
+      <div class="section-tag">Buyer's Toolkit</div>
+      <h2>Buying a flat or land? <em>Build your document checklist.</em></h2>
+      <p>Answer four quick questions and get a printable list of the documents to examine before you pay, with a plain-language note on what each one should show.</p>
+      <p class="toolkit-more">Also: <a href="cheque-bounce-timeline.html">Cheque bounce timeline</a> · <a href="sarfaesi-notice-timeline.html">SARFAESI notice timeline</a> · <a href="spot-the-mistakes-agreement-of-sale.html">Spot the mistakes</a></p>
+    </div>
+    <a class="btn-primary toolkit-btn" href="property-checklist.html">Open the Checklist</a>
+  </div>
+</section>
+
 <section id="why">
   <div class="section-wrap">
     <div class="section-tag">Our Approach</div>
@@ -814,12 +985,12 @@ a[href^="tel"]:hover { color: var(--gold); }
     <h2 class="section-title">Where We Appear</h2>
     <p class="section-lead">Active litigation practice across multiple courts and tribunals throughout Andhra Pradesh.</p>
     <div class="courts-grid">
-      <div class="court-card"><div class="court-icon">🏛️</div><h3>High Court of Andhra Pradesh</h3><div class="court-location">Amaravati</div><ul><li>Writ Petitions (Article 226)</li><li>Civil Appeals &amp; CMAs</li><li>Letters Patent Appeals</li><li>Civil Revision Petitions</li></ul></div>
-      <div class="court-card"><div class="court-icon">🏦</div><h3>Debt Recovery Tribunal</h3><div class="court-location">Hyderabad</div><ul><li>SA Proceedings</li><li>Recovery Applications</li><li>Securitisation Matters</li><li>DRAT Appeals</li></ul></div>
-      <div class="court-card"><div class="court-icon">⚖️</div><h3>District &amp; Sub-ordinate Courts</h3><div class="court-location">Tirupati &amp; Chittoor District</div><ul><li>Civil Suits &amp; OS matters</li><li>Family Court proceedings</li><li>Execution proceedings</li><li>Criminal matters</li></ul></div>
-      <div class="court-card"><div class="court-icon">🏢</div><h3>National Company Law Tribunal</h3><div class="court-location">Amaravati Bench</div><ul><li>IBC / Insolvency proceedings</li><li>Section 9 &amp; Section 7 petitions</li><li>Company Law matters</li><li>Rectification petitions</li></ul></div>
-      <div class="court-card"><div class="court-icon">📋</div><h3>Revenue &amp; Statutory Tribunals</h3><div class="court-location">AP Revenue Courts</div><ul><li>RDO / MRO / JC proceedings</li><li>Settlement Officer appeals</li><li>AP Administrative Tribunal</li><li>State Consumer Commission</li></ul></div>
-      <div class="court-card"><div class="court-icon">🔏</div><h3>Arbitral Tribunals</h3><div class="court-location">Ad Hoc &amp; Institutional</div><ul><li>High-value commercial arbitration</li><li>Before retired HC Judges</li><li>Construction &amp; contract disputes</li><li>Section 34 / 36 Court proceedings</li></ul></div>
+      <div class="court-card"><div class="court-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 12 4l9 5H3zM5 9v8.5M9.7 9v8.5M14.3 9v8.5M19 9v8.5M3.5 17.5h17M2.5 20.5h19"/></svg></div><h3>High Court of Andhra Pradesh</h3><div class="court-location">Amaravati</div><ul><li>Writ Petitions (Article 226)</li><li>Civil Appeals &amp; CMAs</li><li>Letters Patent Appeals</li><li>Civil Revision Petitions</li></ul></div>
+      <div class="court-card"><div class="court-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 12 4l9 5H3zM5.5 9v8M10 9v8M14 9v8M18.5 9v8M3 17h18M2.5 20.5h19"/><circle cx="12" cy="6.8" r="0.9"/></svg></div><h3>Debt Recovery Tribunal</h3><div class="court-location">Hyderabad</div><ul><li>SA Proceedings</li><li>Recovery Applications</li><li>Securitisation Matters</li><li>DRAT Appeals</li></ul></div>
+      <div class="court-card"><div class="court-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v17M7.5 20.5h9M4.5 7h15M12 5.5l0 0"/><path d="M4.5 7 2 12.5a2.6 2.6 0 0 0 5 0L4.5 7zM19.5 7 17 12.5a2.6 2.6 0 0 0 5 0L19.5 7z"/></svg></div><h3>District &amp; Sub-ordinate Courts</h3><div class="court-location">Tirupati &amp; Chittoor District</div><ul><li>Civil Suits &amp; OS matters</li><li>Family Court proceedings</li><li>Execution proceedings</li><li>Criminal matters</li></ul></div>
+      <div class="court-card"><div class="court-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8.5 7h2M13.5 7h2M8.5 10.5h2M13.5 10.5h2M8.5 14h2M13.5 14h2M10.5 21v-3.5h3V21"/></svg></div><h3>National Company Law Tribunal</h3><div class="court-location">Amaravati Bench</div><ul><li>IBC / Insolvency proceedings</li><li>Section 9 &amp; Section 7 petitions</li><li>Company Law matters</li><li>Rectification petitions</li></ul></div>
+      <div class="court-card"><div class="court-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="4" width="13" height="17" rx="1.5"/><path d="M9 4h6v2.5H9zM8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg></div><h3>Revenue &amp; Statutory Tribunals</h3><div class="court-location">AP Revenue Courts</div><ul><li>RDO / MRO / JC proceedings</li><li>Settlement Officer appeals</li><li>AP Administrative Tribunal</li><li>State Consumer Commission</li></ul></div>
+      <div class="court-card"><div class="court-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><circle cx="12" cy="9" r="2.6"/><path d="M8.6 13.9 7.2 21 12 19l4.8 2-1.4-7.1"/></svg></div><h3>Arbitral Tribunals</h3><div class="court-location">Ad Hoc &amp; Institutional</div><ul><li>High-value commercial arbitration</li><li>Before retired HC Judges</li><li>Construction &amp; contract disputes</li><li>Section 34 / 36 Court proceedings</li></ul></div>
     </div>
   </div>
 </section>
@@ -832,12 +1003,12 @@ a[href^="tel"]:hover { color: var(--gold); }
         <div class="section-tag">For Founders &amp; Businesses</div>
         <h2 class="section-title light">Startup Legal Counsel in Andhra Pradesh</h2>
         <div class="startup-services">
-          <div class="startup-card"><div class="s-icon">🏢</div><h4>Company Incorporation</h4><p>Private limited, LLP, OPC, structure advice and registration support.</p></div>
-          <div class="startup-card"><div class="s-icon">📝</div><h4>Founder Agreements</h4><p>Shareholder agreements, vesting schedules, co-founder dispute resolution.</p></div>
-          <div class="startup-card"><div class="s-icon">💡</div><h4>IP Protection</h4><p>Trademark filing, copyright, trade secrets, IP assignment clauses.</p></div>
-          <div class="startup-card"><div class="s-icon">📋</div><h4>Commercial Contracts</h4><p>Client agreements, NDAs, vendor contracts, SaaS terms and service agreements.</p></div>
-          <div class="startup-card"><div class="s-icon">⚖️</div><h4>Dispute Resolution</h4><p>Commercial disputes, arbitration, debt recovery, breach of contract claims.</p></div>
-          <div class="startup-card"><div class="s-icon">🔍</div><h4>Legal Due Diligence</h4><p>Pre-investment legal audits, cap table review, regulatory compliance checks.</p></div>
+          <div class="startup-card"><div class="s-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8.5 7h2M13.5 7h2M8.5 10.5h2M13.5 10.5h2M8.5 14h2M13.5 14h2M10.5 21v-3.5h3V21"/></svg></div><h4>Company Incorporation</h4><p>Private limited, LLP, OPC, structure advice and registration support.</p></div>
+          <div class="startup-card"><div class="s-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5M8.5 17.5l5.6-5.6 1.6 1.6-5.6 5.6H8.5z"/></svg></div><h4>Founder Agreements</h4><p>Shareholder agreements, vesting schedules, co-founder dispute resolution.</p></div>
+          <div class="startup-card"><div class="s-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.1v.1h5v-.1c0-.8.4-1.6 1.1-2.1A6 6 0 0 0 12 3z"/></svg></div><h4>IP Protection</h4><p>Trademark filing, copyright, trade secrets, IP assignment clauses.</p></div>
+          <div class="startup-card"><div class="s-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="4" width="13" height="17" rx="1.5"/><path d="M9 4h6v2.5H9zM8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg></div><h4>Commercial Contracts</h4><p>Client agreements, NDAs, vendor contracts, SaaS terms and service agreements.</p></div>
+          <div class="startup-card"><div class="s-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v17M7.5 20.5h9M4.5 7h15M12 5.5l0 0"/><path d="M4.5 7 2 12.5a2.6 2.6 0 0 0 5 0L4.5 7zM19.5 7 17 12.5a2.6 2.6 0 0 0 5 0L19.5 7z"/></svg></div><h4>Dispute Resolution</h4><p>Commercial disputes, arbitration, debt recovery, breach of contract claims.</p></div>
+          <div class="startup-card"><div class="s-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg></div><h4>Legal Due Diligence</h4><p>Pre-investment legal audits, cap table review, regulatory compliance checks.</p></div>
         </div>
       </div>
       <div class="startup-right">
@@ -885,19 +1056,40 @@ a[href^="tel"]:hover { color: var(--gold); }
       </div>
     </div>
     <div style="text-align:center;margin-top:2.5rem;">
-      <a href='/insights' onmouseout='this.style.background=\'transparent\';this.style.color=\'var(--steel)\'' onmouseover='this.style.background=\'var(--steel)\';this.style.color=\'var(--gold-light)\'' style='display:inline-block;font-family:\'JetBrains Mono\',monospace;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--steel);text-decoration:none;border:1px solid var(--steel);border-radius:3px;padding:0.7rem 1.75rem;transition:all 0.2s;'>View All Insights →</a>
+      <a class="btn-outline" href="insights.html">View All Insights →</a>
     </div>
   </div>
 </section>
 
-<!-- CTA -->
-<section id="cta">
-  <div class="cta-inner">
-    <h2>Get in <em class="serif" style="font-style:italic;color:var(--gold);">Touch</em></h2>
-    <p>For enquiries about the firm and its areas of practice, you are welcome to contact our office in Tirupati.</p>
-    <a href="#contact" onclick="openModal();return false;" class="btn-primary">Get in Touch</a>
+<!-- CHAMBERS -->
+<section id="chambers">
+  <div class="section-wrap chambers-grid">
+    <figure class="ch-photo reveal">
+      <picture><source type="image/webp" srcset="photos/office/chambers-desk-700.webp 700w, photos/office/chambers-desk-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 540px"><img src="photos/office/chambers-desk-1200.jpg" srcset="photos/office/chambers-desk-700.jpg 700w, photos/office/chambers-desk-1200.jpg 1200w" sizes="(max-width: 900px) 92vw, 540px" width="1200" height="800" alt="Consultation desk and law library at the chambers of BUK Law Partners, Tirupati" loading="lazy"></picture>
+      <figcaption>Consultation room, VV Plaza</figcaption>
+    </figure>
+    <div class="ch-info reveal">
+      <div class="section-tag">The Chambers</div>
+      <h2 class="section-title light">Visit the <em>Office</em></h2>
+      <p class="section-lead light">The firm's chambers are at VV Plaza in RR Colony, Tirupati. Meetings are by appointment; for enquiries about the firm and its areas of practice, you are welcome to contact the office.</p>
+      <ul class="ch-facts">
+        <li><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Flat No. 103, VV Plaza, RR Colony,<br>Tirupati, Andhra Pradesh 517 501</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg><span>Monday to Saturday, 9:00 AM to 6:00 PM</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h3.5l2 5-2.4 1.5a11.5 11.5 0 0 0 5.9 5.9l1.5-2.4 5 2v3.5a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3 5.5a2 2 0 0 1 2-2z"/></svg><span><a href="tel:+917337079411">+91 7337079411</a> (Office / WhatsApp)</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg><span><a href="mailto:buklawoffice@gmail.com">buklawoffice@gmail.com</a></span></li>
+      </ul>
+      <div class="ch-btns">
+        <a href="#contact" onclick="openModal();return false;" class="btn-primary">Send an Enquiry</a>
+        <a href="https://maps.google.com/?cid=1508555770990145815" class="btn-secondary" target="_blank" rel="noopener">Directions <svg class="ico ico-inline" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+    <div class="ch-map reveal" id="chMap">
+      <button type="button" class="ch-map-load" onclick="loadChambersMap()"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/><circle cx="15" cy="11" r="1.6"/></svg><span>Show the office on the map</span><small>Opens an embedded Google Map</small></button>
+    </div>
   </div>
 </section>
+
+</main>
 
 <!-- FOOTER -->
 <section id="contact">
@@ -915,6 +1107,8 @@ a[href^="tel"]:hover { color: var(--gold); }
           <li><a href='/property-revenue-disputes-tirupati'>Property &amp; Revenue Disputes</a></li>
           <li><a href='/buying-a-flat-tirupati'>Buying a Flat</a></li>
           <li><a href='/buying-land-tirupati'>Buying Land</a></li>
+          <li><a href='property-checklist.html'>Document Checklist</a></li>
+          <li><a href='resources.html'>All Tools &amp; Guides</a></li>
           <li><a href='/land-acquisition-lawyer-tirupati'>Land Acquisition</a></li>
         </ul>
       </div>
@@ -945,9 +1139,9 @@ a[href^="tel"]:hover { color: var(--gold); }
           RR Colony, Tirupati, 517 501<br>
           Andhra Pradesh<br><br>
           <a href="mailto:buklawoffice@gmail.com">buklawoffice@gmail.com</a><br>
-          <a href="tel:+917337079411">+91 7337079411</a> &nbsp;<span style="font-size:0.68rem;color:rgba(201,168,76,0.4);">Office / WhatsApp</span><br>
-          <span style="font-size:0.72rem;color:rgba(232,213,163,0.4);">For appointments, please call or message us on WhatsApp.</span><br><br>
-          <strong style="color:rgba(201,168,76,0.5);font-size:0.75rem;">Office Hours</strong><br>
+          <a href="tel:+917337079411">+91 7337079411</a> &nbsp;<span style="font-size:0.72rem;color:rgba(201,168,76,0.9);">Office / WhatsApp</span><br>
+          <span style="font-size:0.75rem;color:rgba(232,213,163,0.8);">For appointments, please call or message us on WhatsApp.</span><br><br>
+          <strong style="color:var(--gold);font-size:0.75rem;">Office Hours</strong><br>
           Mon – Sat: 9:00 AM – 6:00 PM
         </p>
       </div>
@@ -1006,7 +1200,7 @@ a[href^="tel"]:hover { color: var(--gold); }
         </form>
       </div>
       <div id="formSuccess" style="display:none;" class="form-success">
-        <div class="success-icon">✅</div>
+        <div class="success-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8 5.7-5.8"/></svg></div>
         <h4>Thank You for Reaching Out</h4>
         <p>We have received your message and will respond within one business day.<br><br>
         If your matter is urgent, call or message us on WhatsApp at<br>
@@ -1096,5 +1290,18 @@ document.getElementById('consultForm').addEventListener('submit', async function
 
 </script>
 <script src="assets/disclaimer.js"></script>
+<script>
+(function(){
+  var els = document.querySelectorAll('.section-title, .section-lead, .pillar, .practice-card, .why-item, .partner-card, .sa-card, .junior-card, .court-card, .startup-card, .blog-featured, .blog-card, .start-card, .reveal');
+  if (!('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('js-reveal');
+  var io = new IntersectionObserver(function(entries){ entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+  els.forEach(function(el, i){ el.classList.add('reveal'); el.style.transitionDelay = ((i % 3) * 0.08) + 's'; io.observe(el); });
+})();
+function loadChambersMap(){
+  var box = document.getElementById('chMap'); if (!box) return;
+  box.innerHTML = '<iframe title="Map: BUK Law Partners, VV Plaza, Tirupati" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=13.636471,79.4198234&z=17&output=embed"></iframe>';
+}
+</script>
 </body>
 </html>
