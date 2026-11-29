@@ -14,8 +14,8 @@
 
   gtag('config', 'G-EC6HXDFYV4');
 </script>
-<title>BUK Law Partners | Advocates in Tirupati, Andhra Pradesh</title>
-<meta name="description" content="BUK Law Partners is a litigation practice in Tirupati, Andhra Pradesh, with advocates practising in property, civil, commercial, constitutional, and High Court matters across the state.">
+<title>BUK Law Partners | Advocates in Tirupati for Land, Property, Bank and High Court Matters</title>
+<meta name="description" content="A litigation practice in Tirupati since 1995: title and land disputes, SARFAESI and DRT matters, writs before the High Court of Andhra Pradesh, and the documents behind a property purchase.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="BUK Law Partners">
 <meta property="og:title" content="BUK Law Partners | Advocates, Tirupati, Andhra Pradesh">
@@ -622,6 +622,30 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 @media (max-width: 480px) { .hx-ground span { font-size: .72rem; } }
 
+/* hero contact row */
+.hx-contact { align-items: center; }
+.hx-textlink { color: rgba(238,241,246,.85); font-size: .92rem; text-decoration: none; border-bottom: 1px solid rgba(238,241,246,.35); padding-bottom: 2px; margin-left: .25rem; }
+.hx-textlink:hover { color: #fff; border-color: #fff; }
+/* talk to the office */
+.talk-panel { grid-column: 1 / -1; display: grid; grid-template-columns: 1.4fr 1fr; gap: 2.5rem; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); border-radius: 18px; padding: 2rem; }
+.qform h3 { font-size: 1.35rem; font-weight: 600; color: #F4F6F9; margin-bottom: 1rem; letter-spacing: -0.02em; }
+.qform label { display: block; font-size: .82rem; font-weight: 500; color: rgba(238,241,246,.85); margin-bottom: 1rem; }
+.qform label > span:not(.qcheck span) { font-weight: 400; color: rgba(238,241,246,.78); }
+.qcheck span { color: rgba(238,241,246,.85); }
+.qform input:not([type=checkbox]), .qform select, .qform textarea { display: block; width: 100%; margin-top: .4rem; font: inherit; font-size: .95rem; color: #0B1626; background: #F4F6F9; border: 1px solid transparent; border-radius: 10px; padding: .75rem .85rem; }
+.qform input:focus, .qform select:focus, .qform textarea:focus { outline: 2px solid #C9A84C; outline-offset: 1px; }
+.qrow { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.qcheck { display: flex !important; gap: .6rem; align-items: flex-start; font-weight: 400 !important; line-height: 1.5; }
+.qcheck input { margin-top: .2rem; accent-color: #C9A84C; }
+.qcheck a { color: #E3C77A; }
+.qstatus { margin-top: .8rem; font-size: .88rem; color: #E3C77A; min-height: 1.2em; }
+.talk-steps { list-style: none; counter-reset: st; display: flex; flex-direction: column; gap: 1.4rem; align-self: center; }
+.talk-steps li { counter-increment: st; position: relative; padding-left: 3.2rem; }
+.talk-steps li::before { content: counter(st); position: absolute; left: 0; top: 0; width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 1px solid rgba(201,168,76,.6); color: #E3C77A; display: flex; align-items: center; justify-content: center; font-weight: 600; }
+.talk-steps strong { display: block; color: #F4F6F9; font-size: 1rem; font-weight: 600; }
+.talk-steps span { color: rgba(238,241,246,.72); font-size: .88rem; }
+@media (max-width: 900px) { .talk-panel { grid-template-columns: 1fr; padding: 1.4rem; } .qrow { grid-template-columns: 1fr; gap: 0; } }
+
 /* scroll reveal (respects reduced motion) */
 .js-reveal .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.2,.7,.2,1); }
 .js-reveal .reveal.in { opacity: 1; transform: none; }
@@ -651,6 +675,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 </style>
 <link rel="stylesheet" href="assets/disclaimer.css">
 <link rel="stylesheet" href="assets/premium.css">
+<script src="assets/contact-bar.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -745,12 +770,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   <div class="hx-light" aria-hidden="true"></div>
   <div class="hx-wrap">
     <div class="hx-mid">
-      <p class="hx-kicker">BUK Law Partners · Tirupati, Andhra Pradesh</p>
-      <h1 class="hx-h1">Principled advocacy.<br><span>Rooted in research.</span></h1>
-      <p class="hx-sub">A litigation practice appearing before the High Court of Andhra Pradesh, the Debt Recovery Tribunal and courts across the state, in property, writ, commercial and debt recovery matters.</p>
-      <div class="hero-btns">
-        <a href="#contact" onclick="openModal();return false;" class="btn-primary">Contact Us</a>
-        <a href="#start" class="btn-secondary">How can we help?</a>
+      <p class="hx-kicker">Advocates · Tirupati, Andhra Pradesh · Since 1995</p>
+      <h1 class="hx-h1">Land. Loans. Litigation.<br><span>Built on the record.</span></h1>
+      <p class="hx-sub">Title and land disputes. Notices from the bank. Writs before the High Court. The papers behind a property purchase. A Tirupati practice for the matters people here most often need a lawyer for.</p>
+      <div class="hero-btns hx-contact">
+        <a href="tel:+917337079411" class="btn-primary">Call the office</a>
+        <a href="https://wa.me/917337079411?text=Hello%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20a%20legal%20matter." class="btn-secondary" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="#talk" class="hx-textlink">or send an enquiry →</a>
       </div>
     </div>
     <aside class="hx-card" aria-label="The chambers">
@@ -776,8 +802,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 <section id="start">
   <div class="section-wrap">
     <div class="section-tag">Start Here</div>
-    <h2 class="section-title">How can we <em>help?</em></h2>
-    <p class="section-lead">Whichever side you are on, pick what is closest to your situation and go straight to the right tool or guide.</p>
+    <h2 class="section-title">What brings you <em>here?</em></h2>
+    <p class="section-lead">Pick the situation closest to yours, whichever side you are on. Each one leads to a checklist, a deadline calculator or a plain-language guide.</p>
     <div class="start-grid">
       <a class="start-card" href="property-checklist.html?type=flat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><strong>I'm buying a flat</strong><span>Build your checklist →</span></a>
       <a class="start-card" href="property-checklist.html?type=plot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg><strong>I'm buying a plot or farm land</strong><span>Build your checklist →</span></a>
@@ -799,8 +825,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 <!-- QUOTE -->
 <section id="quote" class="quote-photo">
   <div class="quote-bg" aria-hidden="true"><picture><source type="image/webp" srcset="photos/office/chambers-library-1000.webp 1000w, photos/office/chambers-library-1920.webp 1920w" sizes="100vw"><img src="photos/office/chambers-library-1920.jpg" srcset="photos/office/chambers-library-1000.jpg 1000w, photos/office/chambers-library-1920.jpg 1920w" sizes="100vw" width="1920" height="832" alt="" loading="lazy"></picture></div>
-  <p class="quote-text">"Law is not merely about statutes and precedents, it is about constructing a narrative so clear and so sound that no court can look away from the justice it demands."</p>
-  <div class="quote-attr">BUK Law Partners</div>
+  <p class="quote-text">Most property disputes in Andhra Pradesh are decided by the record: the deed, the EC, the patta and the survey sketch. That is where the firm's work begins.</p>
+  <div class="quote-attr">How the firm works</div>
 </section>
 
 <!-- ABOUT -->
@@ -808,8 +834,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   <div class="section-wrap">
     <div class="about-grid">
       <div>
-        <div class="section-tag">About the Firm</div>
-        <h2 class="section-title">A Practice Built on Precision and Integrity</h2>
+        <div class="section-tag">The Firm</div>
+        <h2 class="section-title">A Tirupati practice that starts with the record.</h2>
         <div class="about-pillars">
           <div class="pillar"><div class="pillar-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="4" width="13" height="17" rx="1.5"/><path d="M9 4h6v2.5H9zM8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg></div><h4>Research-Driven</h4><p>Every matter grounded in thorough statutory and case-law research before strategy is set.</p></div>
           <div class="pillar"><div class="pillar-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v17M7.5 20.5h9M4.5 7h15M12 5.5l0 0"/><path d="M4.5 7 2 12.5a2.6 2.6 0 0 0 5 0L4.5 7zM19.5 7 17 12.5a2.6 2.6 0 0 0 5 0L19.5 7z"/></svg></div><h4>Procedurally Rigorous</h4><p>Pleadings and arguments built to withstand scrutiny at every stage of litigation.</p></div>
@@ -818,10 +844,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
         </div>
       </div>
       <div class="about-right">
-        <p>BUK Law Partners was founded on the conviction that <strong>complex legal problems demand structured, research-driven solutions</strong>. With a base in Tirupati and an active presence before the High Court of Andhra Pradesh at Amaravati, the firm handles a wide spectrum of litigation. The firm has been in practice <strong>since 1995</strong>.</p>
-        <p>The firm's work is grounded in <strong>procedural law and statutory interpretation</strong>, developed through years of trial court and High Court practice. We handle property title disputes, writ petitions under Article 226, SARFAESI and DRT proceedings, civil appeals, commercial contract disputes, and revenue court matters across Andhra Pradesh.</p>
-        <p>The firm's advocates act in <strong>property disputes in Tirupati</strong>, appear as <strong>High Court advocates in Andhra Pradesh</strong>, and advise on debt recovery, startup law, and banking matters.</p>
-        <p>We serve clients across <strong>Tirupati, Chittoor District, Chandragiri, Renigunta, Srikalahasti, Puttur and the surrounding areas</strong>, and appear before the High Court of Andhra Pradesh at Amaravati, the Debt Recovery Tribunal at Hyderabad, and courts and tribunals throughout the state.</p>
+        <p>BUK Law Partners is a litigation practice based in Tirupati, <strong>in practice since 1995</strong>. Most of its work begins with a document: a sale deed with a gap in the chain, a bank's notice under SARFAESI, a revenue entry in the wrong name, a government order that affects someone's land.</p>
+        <p>The firm reads the record first (the deeds, the EC, the patta and adangal, the survey sketch, the orders) and builds the case from there, before the <strong>courts in Tirupati and Chittoor</strong>, the <strong>High Court of Andhra Pradesh</strong>, the <strong>Debt Recovery Tribunal</strong> and the <strong>NCLT</strong>.</p>
+        <p>Clients come from Tirupati, Chandragiri, Renigunta, Srikalahasti, Puttur and across the district. Documents can be shared electronically, which helps families who live away from Tirupati, including abroad.</p>
         <div class="stat-bar">
           <div class="stat-item"><div class="stat-num">1995</div><div class="stat-label">Est.</div></div>
           <div class="stat-item"><div class="stat-num">9</div><div class="stat-label">Advocates</div></div>
@@ -836,9 +861,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 <!-- PRACTICE AREAS -->
 <section id="practice">
   <div class="section-wrap">
-    <div class="section-tag">What We Do</div>
-    <h2 class="section-title light">Our Practice Areas</h2>
-    <p class="section-lead light">The firm practises across civil, constitutional, commercial, and revenue matters. The following are among its areas of practice.</p>
+    <div class="section-tag">Practice Areas</div>
+    <h2 class="section-title light">What the firm handles</h2>
+    <p class="section-lead light">Nine areas, most of them anchored in land, money and public law. Each card opens a plain-language page on that area.</p>
     <div class="practice-grid">
       <div class="practice-card"><div class="practice-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 12 4l9 5H3zM5 9v8.5M9.7 9v8.5M14.3 9v8.5M19 9v8.5M3.5 17.5h17M2.5 20.5h19"/></svg></div><h3>Property &amp; Land Law</h3><ul><li>Title disputes &amp; declaration suits</li><li>Ryotwari patta claims &amp; estate abolition</li><li>Encumbrance challenges &amp; title verification</li><li>Revenue court proceedings &amp; mutation disputes</li><li>Registered sale deed challenges &amp; GPA disputes</li></ul>
         <a class='practice-more' href='/property-lawyer-tirupati'>View details →</a></div>
@@ -879,8 +904,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 <section id="why">
   <div class="section-wrap">
     <div class="section-tag">Our Approach</div>
-    <h2 class="section-title">How We Work</h2>
-    <p class="section-lead">How the firm approaches a matter, from first advice to final order.</p>
+    <h2 class="section-title">How a matter runs</h2>
+    <p class="section-lead">What working with the firm looks like, from the first document you bring to the final order.</p>
     <div class="why-grid">
       <div class="why-item"><div class="why-num">I</div><div class="why-text"><h4>Structured Case Analysis</h4><p>Every matter begins with a thorough review of documents, a fact-pattern analysis, and a clear assessment of strengths, risks, and strategy, before a single step is taken in court.</p></div></div>
       <div class="why-item"><div class="why-num">II</div><div class="why-text"><h4>Focus on AP Law</h4><p>Our practice is rooted in the specific statutes, government orders, and judicial trends that govern Andhra Pradesh, from the Estates Abolition Act to SARFAESI and beyond.</p></div></div>
@@ -913,8 +938,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 <section id="people">
   <div class="section-wrap">
     <div class="section-tag">The Advocates</div>
-    <h2 class="section-title light">Our People</h2>
-    <p class="section-lead light">Two founding partners and a team of advocates practising across Andhra Pradesh.</p>
+    <h2 class="section-title light">Nine advocates. One chambers.</h2>
+    <p class="section-lead light">Two founding partners and seven advocates, working together from VV Plaza in Tirupati.</p>
 
     <!-- FOUNDING PARTNERS -->
     <div class="partners-grid">
@@ -1030,9 +1055,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 <!-- COURTS -->
 <section id="courts">
   <div class="section-wrap">
-    <div class="section-tag">Jurisdiction</div>
-    <h2 class="section-title">Where We Appear</h2>
-    <p class="section-lead">Active litigation practice across multiple courts and tribunals throughout Andhra Pradesh.</p>
+    <div class="section-tag">Courts &amp; Tribunals</div>
+    <h2 class="section-title">Where the firm appears</h2>
+    <p class="section-lead">From the district courts in Tirupati to the High Court at Amaravati and the tribunals in Hyderabad.</p>
     <div class="courts-grid">
       <div class="court-card"><div class="court-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 12 4l9 5H3zM5 9v8.5M9.7 9v8.5M14.3 9v8.5M19 9v8.5M3.5 17.5h17M2.5 20.5h19"/></svg></div><h3>High Court of Andhra Pradesh</h3><div class="court-location">Amaravati</div><ul><li>Writ Petitions (Article 226)</li><li>Civil Appeals &amp; CMAs</li><li>Letters Patent Appeals</li><li>Civil Revision Petitions</li></ul></div>
       <div class="court-card"><div class="court-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 12 4l9 5H3zM5.5 9v8M10 9v8M14 9v8M18.5 9v8M3 17h18M2.5 20.5h19"/><circle cx="12" cy="6.8" r="0.9"/></svg></div><h3>Debt Recovery Tribunal</h3><div class="court-location">Hyderabad</div><ul><li>SA Proceedings</li><li>Recovery Applications</li><li>Securitisation Matters</li><li>DRAT Appeals</li></ul></div>
@@ -1073,8 +1098,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 <!-- BLOG -->
 <section id="blog">
   <div class="section-wrap">
-    <div class="section-tag">Insights &amp; Analysis</div>
-    <h2 class="section-title">Legal Insights</h2>
+    <div class="section-tag">Guides</div>
+    <h2 class="section-title">Read before you buy.</h2>
     <p class="section-lead">Practical, plain-language guidance on buying property and land in Andhra Pradesh: document checklists, the 22A register, buffer zones, revenue records, and the mistakes buyers make most often.</p>
     <div class="blog-layout" id="blogLayout">
       <a class='blog-featured' href='/insight-documents-before-buying-land' style='text-decoration:none;'>
@@ -1118,9 +1143,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
       <figcaption>Consultation room, VV Plaza</figcaption>
     </figure>
     <div class="ch-info reveal">
-      <div class="section-tag">The Chambers</div>
-      <h2 class="section-title light">Visit the <em>Office</em></h2>
-      <p class="section-lead light">The firm's chambers are at VV Plaza in RR Colony, Tirupati. Meetings are by appointment; for enquiries about the firm and its areas of practice, you are welcome to contact the office.</p>
+      <div class="section-tag">Contact</div>
+      <h2 class="section-title light" id="talk">Talk to the <em>office</em></h2>
+      <p class="section-lead light">Call, send a WhatsApp message or leave your details below. Meetings are at the chambers in VV Plaza, by appointment. If you cannot travel, documents can be shared electronically.</p>
       <ul class="ch-facts">
         <li><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Flat No. 103, VV Plaza, RR Colony,<br>Tirupati, Andhra Pradesh 517 501</span></li>
         <li><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg><span>Monday to Saturday, 9:00 AM to 6:00 PM</span></li>
@@ -1128,9 +1153,38 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
         <li><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg><span><a href="mailto:buklawoffice@gmail.com">buklawoffice@gmail.com</a></span></li>
       </ul>
       <div class="ch-btns">
-        <a href="#contact" onclick="openModal();return false;" class="btn-primary">Send an Enquiry</a>
+        <a href="tel:+917337079411" class="btn-primary">Call the office</a>
+        <a href="https://wa.me/917337079411?text=Hello%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20a%20legal%20matter." class="btn-secondary" target="_blank" rel="noopener">WhatsApp</a>
         <a href="https://maps.google.com/?cid=1508555770990145815" class="btn-secondary" target="_blank" rel="noopener">Directions <svg class="ico ico-inline" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
+    </div>
+
+    <div class="talk-panel reveal">
+      <form class="qform" id="quickForm" name="quick-enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="quick-enquiry">
+        <p hidden><label>Leave empty <input name="bot-field"></label></p>
+        <h3>Leave your details</h3>
+        <div class="qrow">
+          <label>Your name<input name="name" required autocomplete="name"></label>
+          <label>Phone or WhatsApp<input name="phone" required inputmode="tel" autocomplete="tel"></label>
+        </div>
+        <label>What is it about?
+          <select name="matter" required>
+            <option value="">Choose one</option>
+            <option>Land or property dispute</option><option>Buying a flat, plot or land</option><option>Bank notice, SARFAESI or DRT</option>
+            <option>Cheque bounce</option><option>Revenue records, patta or mutation</option><option>High Court or writ petition</option>
+            <option>Family property, will or succession</option><option>Criminal case or bail</option><option>Agreement, lease or other</option>
+          </select></label>
+        <label>A line or two about it <span>(optional)</span><textarea name="message" rows="3" placeholder="Please do not send confidential documents here."></textarea></label>
+        <label class="qcheck"><input type="checkbox" name="consent" required><span>I understand that sending this does not create an advocate–client relationship, and I have read the <a href="privacy.html">privacy notice</a>.</span></label>
+        <button type="submit" class="btn-primary">Send to the office</button>
+        <p class="qstatus" id="quickStatus" role="status"></p>
+      </form>
+      <ol class="talk-steps">
+        <li><strong>You share a brief outline</strong><span>By phone, WhatsApp or this form.</span></li>
+        <li><strong>The office calls you back</strong><span>To understand the matter and fix a time.</span></li>
+        <li><strong>You meet an advocate with your papers</strong><span>At the chambers, or by sharing documents if you are away.</span></li>
+      </ol>
     </div>
     <div class="ch-map reveal" id="chMap">
       <button type="button" class="ch-map-load" onclick="loadChambersMap()"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/><circle cx="15" cy="11" r="1.6"/></svg><span>Show the office on the map</span><small>Opens an embedded Google Map</small></button>
@@ -1339,6 +1393,22 @@ document.getElementById('consultForm').addEventListener('submit', async function
 
 </script>
 <script src="assets/disclaimer.js"></script>
+<script>
+(function(){
+  var f = document.getElementById('quickForm'); if (!f) return;
+  var st = document.getElementById('quickStatus');
+  f.addEventListener('submit', function(e){
+    e.preventDefault(); var btn = f.querySelector('button[type=submit]'); btn.disabled = true; st.textContent = 'Sending…';
+    fetch('/', { method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: new URLSearchParams(new FormData(f)).toString() })
+      .then(function(r){ if (!r.ok) throw new Error(r.status);
+        f.reset(); st.textContent = 'Thank you. Your details have reached the office, which will call you back.';
+        if (typeof gtag === 'function') gtag('event', 'quick_enquiry', { matter: 'submitted' }); })
+      .catch(function(){ st.textContent = 'Sorry, that did not go through. Please call +91 7337079411 or use WhatsApp.'; })
+      .finally(function(){ btn.disabled = false; });
+  });
+  if (location.hash === '#enquire' && typeof openModal === 'function') openModal();
+})();
+</script>
 <script>
 (function(){
   // live status from the real office hours, in Indian time
