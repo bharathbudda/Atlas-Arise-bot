@@ -1,0 +1,30 @@
+/* Premium layer, loaded last on every page.
+   One typeface (Inter Tight), a cool palette instead of cream, gold kept as a sparing accent. */
+:root {
+  --ivory: #F4F6F9;
+  --parchment: #EEF1F6;
+  --white: #FFFFFF;
+  --ink: #0B1626;
+  --text-mid: #3B4656;
+  --text-muted: #556275;
+  --border-gold: rgba(201,168,76,0.28);
+  --font: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+html, body, body * { font-family: var(--font) !important; }
+body { background: var(--ivory); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; letter-spacing: -0.005em; }
+h1, h2, h3, h4, .section-title, .hero-h1, .quote-text, .partner-card h3, .practice-card h3, .court-card h3 { letter-spacing: -0.025em; }
+h1 em, h2 em, h3 em, .section-title em { font-style: normal !important; }
+.section-title { font-weight: 600 !important; letter-spacing: -0.035em; }
+.lp-hero h1, .article-hero h1 { font-weight: 600 !important; letter-spacing: -0.035em; }
+.lp-hero h1 em, .article-hero h1 em { color: #C9A84C; }
+.quote-text { font-style: normal !important; font-weight: 500 !important; letter-spacing: -0.02em; }
+/* labels: small caps-style uppercase in the same family */
+.section-tag, .lp-tag, .article-cat, .hero-tag, .tier-label, .expertise-label, .callout-label, .k, .crumbs, .stat-label { letter-spacing: 0.16em !important; font-weight: 500; }
+/* cards: one light source, top-left, so every shadow falls down and to the right */
+.pillar, .court-card, .blog-card, .blog-featured, .start-card, .rcard, .tcard, .side, .insight-card, .lp-service { box-shadow: 6px 10px 24px -14px rgba(11,22,38,0.28); border-color: rgba(11,22,38,0.08) !important; }
+.btn-primary { border-radius: 999px !important; padding-left: 1.75rem !important; padding-right: 1.75rem !important; box-shadow: 4px 8px 20px -10px rgba(201,168,76,0.7); }
+.btn-secondary { border-radius: 999px !important; }
+@media (prefers-reduced-motion: no-preference) {
+  .btn-primary, .btn-secondary { transition: transform .25s ease, box-shadow .25s ease, background .25s ease; }
+}
+.nav-logo { letter-spacing: 0.04em !important; font-weight: 600 !important; }
