@@ -65,3 +65,19 @@ h1 em, h2 em, h3 em, .section-title em { font-style: normal !important; }
 .ns-btns .ns-primary { background: #C9A84C; border-color: #C9A84C; color: #0B1626; }
 .ns-btns .ns-primary:hover { background: #E3C77A; }
 .ns-talk small { color: rgba(238,241,246,.7); font-size: .76rem; }
+
+/* reading */
+p, li { text-wrap: pretty; }
+h1, h2, h3, .section-title { text-wrap: balance; }
+.about-right p, .startup-right p, .lp-body > p, .article-body p, .article-lead, .partner-bio, .faq-a, .tfaq details p {
+  text-align: justify; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 7 3 3; }
+.lp-body p, .article-body p, .article-body li { line-height: 1.7 !important; }
+.lp-body, .article-wrap { max-width: 760px !important; }
+@media (max-width: 700px) {
+  .lp-body p, .article-body p, .article-body li { font-size: 1rem !important; line-height: 1.65 !important; }
+  .lp-hero, .article-hero { padding-top: 6rem !important; padding-bottom: 2.5rem !important; }
+  .lp-hero p, .article-hero p { font-size: 1rem !important; line-height: 1.6 !important; }
+  .lp-hero h1, .article-hero h1 { font-size: clamp(1.9rem, 8.5vw, 2.4rem) !important; line-height: 1.1 !important; }
+  .lp-body, .article-wrap { padding-left: 1.25rem !important; padding-right: 1.25rem !important; }
+  .nav-logo { font-size: 1.02rem !important; } .nav-logo span { font-size: .6rem !important; letter-spacing: .08em !important; }
+}

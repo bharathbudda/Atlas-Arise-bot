@@ -38,6 +38,11 @@ For full background, see `HANDOFF_BUK_Website_and_Video_Content.md`. Newest item
 
 ## Done (recent)
 
+- [x] 29 Nov 2026: mobile and desktop polish:
+  - portrait office photo in the phone hero, with the address card moved off the first screen;
+  - Start Here grouped into four headed columns;
+  - fixed the about section running past the right edge;
+  - justified, hyphenated body text with easier line spacing.
 - [x] 29 Nov 2026: funnel structure on all 14 service pages and 8 articles:
   - "This page is for you if…" at the top;
   - a useful next step (a tool or guide);

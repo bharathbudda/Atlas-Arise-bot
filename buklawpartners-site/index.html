@@ -646,6 +646,63 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .talk-steps span { color: rgba(238,241,246,.72); font-size: .88rem; }
 @media (max-width: 900px) { .talk-panel { grid-template-columns: 1fr; padding: 1.4rem; } .qrow { grid-template-columns: 1fr; gap: 0; } }
 
+/* ═══════ POLISH PASS: grouping, rhythm, mobile ═══════ */
+.start-groups { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+.start-group h3 { font-size: .74rem !important; font-weight: 600; letter-spacing: .14em !important; text-transform: uppercase; color: var(--gold-deep); margin: 0 0 .75rem; padding-bottom: .6rem; border-bottom: 1px solid rgba(11,22,38,.1); }
+.start-group { display: flex; flex-direction: column; gap: .6rem; }
+.start-group .start-card { flex: 1; }
+.sc-t span { white-space: nowrap; }
+.start-card { flex-direction: row !important; align-items: flex-start; gap: .85rem !important; padding: .95rem 1rem !important; }
+.start-card svg { flex: 0 0 22px; width: 22px !important; height: 22px !important; margin-top: .1rem; }
+.sc-t { display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
+.sc-t strong { font-size: .95rem; font-weight: 500; line-height: 1.35; color: var(--ink); }
+.sc-t span { font-size: .78rem; color: var(--gold-deep); font-weight: 500; }
+.about-grid > *, .startup-grid > *, .blog-layout > *, .chambers-grid > * { min-width: 0; }
+.stat-bar { display: grid !important; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.about-right p, .startup-right p { line-height: 1.7; }
+@media (max-width: 1100px) { .start-groups { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 700px) {
+  #navbar { height: 60px; }
+  .nav-logo { font-size: 1.02rem !important; }
+  .nav-logo span { font-size: .6rem !important; letter-spacing: .08em !important; }
+  #hero.hero-x { min-height: auto; }
+  .hx-wrap { padding: 6.25rem 1.25rem 2.25rem; }
+  .hx-far img { filter: brightness(.5) saturate(.85); object-position: 50% 30%; transform: none; }
+  .hx-kicker { font-size: .68rem; letter-spacing: .14em; margin-bottom: 1rem; }
+  .hx-h1 { font-size: clamp(2.5rem, 11.5vw, 3.1rem); line-height: 1.02; letter-spacing: -0.04em; margin-bottom: 1.1rem; }
+  .hx-sub { font-size: 1rem; line-height: 1.6; margin-bottom: 1.5rem; }
+  .hx-contact { display: grid !important; grid-template-columns: 1fr 1fr; gap: .6rem !important; }
+  .hx-contact .btn-primary, .hx-contact .btn-secondary { text-align: center; padding: .85rem .5rem !important; }
+  .hx-contact .hx-textlink { grid-column: 1 / -1; justify-self: center; width: auto !important; display: inline-block !important; padding: .25rem 0 2px !important; margin: .35rem 0 0; border-radius: 0 !important; }
+  .hx-h1 { font-size: clamp(2.3rem, 10.4vw, 2.75rem) !important; }
+  .hx-h1 span { color: rgba(244,246,249,.72); }
+  .about-pillars { grid-template-columns: 1fr !important; }
+  .pillar { display: grid !important; grid-template-columns: 30px 1fr; column-gap: .9rem; align-items: start; }
+  .pillar-icon { grid-row: span 2; margin: .1rem 0 0 !important; }
+  .pillar h4 { margin: 0 0 .3rem !important; }
+  .pillar p { font-size: .88rem !important; }
+  .stat-item { text-align: left; }
+  .hx-card, .hx-ground { display: none; }
+  #start { padding: 3rem 0 2.5rem; }
+  .section-wrap { padding: 0 1.25rem !important; }
+  .section-title { font-size: clamp(1.85rem, 8vw, 2.3rem) !important; line-height: 1.12; }
+  .section-lead { font-size: .98rem; line-height: 1.6; margin-bottom: 1.75rem; }
+  .start-groups { grid-template-columns: 1fr; gap: 1.5rem; }
+  .start-more { text-align: left; }
+  #about, #practice, #why, #people, #courts, #startup, #blog, #chambers { padding-top: 4rem !important; padding-bottom: 4rem !important; }
+  .about-grid { gap: 2rem !important; }
+  .about-pillars { gap: .75rem !important; }
+  .pillar { padding: 1rem !important; }
+  .pillar h4 { font-size: .95rem !important; }
+  .pillar p { font-size: .8rem !important; line-height: 1.5 !important; }
+  .stat-bar { grid-template-columns: repeat(2, 1fr); gap: 1.25rem .75rem; text-align: left; }
+  .stat-num { font-size: 2.1rem !important; }
+  #quote.quote-photo { padding: 3.5rem 1.25rem !important; }
+  .quote-text { font-size: 1.25rem !important; line-height: 1.45 !important; }
+  .cbar { bottom: .6rem; left: .6rem; right: .6rem; padding: .3rem; }
+  .cbar a { font-size: .82rem; padding: .6rem .4rem; }
+}
+
 /* scroll reveal (respects reduced motion) */
 .js-reveal .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.2,.7,.2,1); }
 .js-reveal .reveal.in { opacity: 1; transform: none; }
@@ -766,11 +823,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 <!-- HERO -->
 <main id="main">
 <section id="hero" class="hero-x">
-  <div class="hx-far" aria-hidden="true"><picture><source type="image/webp" srcset="photos/office/chambers-wide-1400.webp 1400w, photos/office/chambers-wide-2400.webp 2400w" sizes="100vw"><img src="photos/office/chambers-wide-2400.jpg" srcset="photos/office/chambers-wide-1400.jpg 1400w, photos/office/chambers-wide-2400.jpg 2400w" sizes="100vw" width="2400" height="1359" alt="" fetchpriority="high"></picture></div>
+  <div class="hx-far" aria-hidden="true"><picture><source media="(max-width: 700px)" type="image/webp" srcset="photos/office/chambers-hero-600.webp 600w, photos/office/chambers-hero-900.webp 900w" sizes="100vw"><source type="image/webp" srcset="photos/office/chambers-wide-1400.webp 1400w, photos/office/chambers-wide-2400.webp 2400w" sizes="100vw"><img src="photos/office/chambers-wide-2400.jpg" srcset="photos/office/chambers-wide-1400.jpg 1400w, photos/office/chambers-wide-2400.jpg 2400w" sizes="100vw" width="2400" height="1359" alt="" fetchpriority="high"></picture></div>
   <div class="hx-light" aria-hidden="true"></div>
   <div class="hx-wrap">
     <div class="hx-mid">
-      <p class="hx-kicker">Advocates · Tirupati, Andhra Pradesh · Since 1995</p>
+      <p class="hx-kicker">Advocates in Tirupati · Since 1995</p>
       <h1 class="hx-h1">Land. Loans. Litigation.<br><span>Built on the record.</span></h1>
       <p class="hx-sub">Title and land disputes. Notices from the bank. Writs before the High Court. The papers behind a property purchase. A Tirupati practice for the matters people here most often need a lawyer for.</p>
       <div class="hero-btns hx-contact">
@@ -804,19 +861,27 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     <div class="section-tag">Start Here</div>
     <h2 class="section-title">What brings you <em>here?</em></h2>
     <p class="section-lead">Pick the situation closest to yours, whichever side you are on. Each one leads to a checklist, a deadline calculator or a plain-language guide.</p>
-    <div class="start-grid">
-      <a class="start-card" href="property-checklist.html?type=flat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><strong>I'm buying a flat</strong><span>Build your checklist →</span></a>
-      <a class="start-card" href="property-checklist.html?type=plot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg><strong>I'm buying a plot or farm land</strong><span>Build your checklist →</span></a>
-      <a class="start-card" href="insight-22a-register-explained.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg><strong>Is this property on the 22A prohibited list?</strong><span>How to check →</span></a>
-      <a class="start-card" href="cheque-bounce-timeline.html#payee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="1.5"/><path d="M6 10h7M6 14h4M15 14h4"/></svg><strong>A cheque I received has bounced</strong><span>See your deadlines →</span></a>
-      <a class="start-card" href="cheque-bounce-timeline.html#drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg><strong>I've received a cheque bounce notice</strong><span>What the 15 days mean →</span></a>
-      <a class="start-card" href="sarfaesi-notice-timeline.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 12 4l9 5H3zM5.5 9v8M10 9v8M14 9v8M18.5 9v8M3 17h18M2.5 20.5h19"/></svg><strong>My bank has sent a SARFAESI notice</strong><span>See the timeline →</span></a>
-      <a class="start-card" href="property-revenue-disputes-tirupati.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V8l2-3 2 3v12M15 20V8l2-3 2 3v12M3 11h18M3 16h18"/></svg><strong>Someone is encroaching on my land</strong><span>Read the guide →</span></a>
-      <a class="start-card" href="insight-revenue-records-explained.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h8.5L19 7v13.5H7z"/><path d="M15.5 3.5V7H19M10 11h6M10 14.5h6M10 18h3.5"/></svg><strong>The patta or revenue records are wrong</strong><span>Understand the records →</span></a>
-      <a class="start-card" href="land-acquisition-lawyer-tirupati.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 21M16 3l4 18M12 5v3M12 11v3M12 17v3"/></svg><strong>My land is being acquired</strong><span>Read about compensation →</span></a>
-      <a class="start-card" href="will-drafting-succession-ap.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c.8-3.6 3.3-5.6 6.5-5.6s5.7 2 6.5 5.6"/><path d="M16 4.7a3.4 3.4 0 0 1 0 6.6M18.2 14.8c1.7.7 2.9 2.4 3.3 5.2"/></svg><strong>A family member has died and property must be divided</strong><span>Read about succession →</span></a>
-      <a class="start-card" href="bail-criminal-lawyer-tirupati.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v17M7.5 20.5h9M4.5 7h15"/><path d="M4.5 7 2 12.5a2.6 2.6 0 0 0 5 0L4.5 7zM19.5 7 17 12.5a2.6 2.6 0 0 0 5 0L19.5 7z"/></svg><strong>A criminal case has been filed against me</strong><span>Read about bail →</span></a>
-      <a class="start-card" href="agreements-contracts-lawyer-ap.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5M8.5 17.5l5.6-5.6 1.6 1.6-5.6 5.6H8.5z"/></svg><strong>I'm about to sign an agreement or a lease</strong><span>What to check →</span></a>
+    <div class="start-groups">
+      <div class="start-group"><h3>Buying property</h3>
+        <a class="start-card" href="property-checklist.html?type=flat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span class="sc-t"><strong>I'm buying a flat</strong><span>Build your checklist →</span></span></a>
+        <a class="start-card" href="property-checklist.html?type=plot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span class="sc-t"><strong>I'm buying a plot or farm land</strong><span>Build your checklist →</span></span></a>
+        <a class="start-card" href="insight-22a-register-explained.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg><span class="sc-t"><strong>Is this property on the 22A prohibited list?</strong><span>How to check →</span></span></a>
+      </div>
+      <div class="start-group"><h3>Land & records</h3>
+        <a class="start-card" href="property-revenue-disputes-tirupati.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V8l2-3 2 3v12M15 20V8l2-3 2 3v12M3 11h18M3 16h18"/></svg><span class="sc-t"><strong>Someone is encroaching on my land</strong><span>Read the guide →</span></span></a>
+        <a class="start-card" href="insight-revenue-records-explained.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h8.5L19 7v13.5H7z"/><path d="M15.5 3.5V7H19M10 11h6M10 14.5h6M10 18h3.5"/></svg><span class="sc-t"><strong>The patta or revenue records are wrong</strong><span>Understand the records →</span></span></a>
+        <a class="start-card" href="land-acquisition-lawyer-tirupati.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 21M16 3l4 18M12 5v3M12 11v3M12 17v3"/></svg><span class="sc-t"><strong>My land is being acquired</strong><span>Read about compensation →</span></span></a>
+      </div>
+      <div class="start-group"><h3>Money & banking</h3>
+        <a class="start-card" href="cheque-bounce-timeline.html#payee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="1.5"/><path d="M6 10h7M6 14h4M15 14h4"/></svg><span class="sc-t"><strong>A cheque I received has bounced</strong><span>See your deadlines →</span></span></a>
+        <a class="start-card" href="cheque-bounce-timeline.html#drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg><span class="sc-t"><strong>I've received a cheque bounce notice</strong><span>What the 15 days mean →</span></span></a>
+        <a class="start-card" href="sarfaesi-notice-timeline.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 12 4l9 5H3zM5.5 9v8M10 9v8M14 9v8M18.5 9v8M3 17h18M2.5 20.5h19"/></svg><span class="sc-t"><strong>My bank has sent a SARFAESI notice</strong><span>See the timeline →</span></span></a>
+      </div>
+      <div class="start-group"><h3>Family & other matters</h3>
+        <a class="start-card" href="will-drafting-succession-ap.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c.8-3.6 3.3-5.6 6.5-5.6s5.7 2 6.5 5.6"/><path d="M16 4.7a3.4 3.4 0 0 1 0 6.6M18.2 14.8c1.7.7 2.9 2.4 3.3 5.2"/></svg><span class="sc-t"><strong>A family member has died and property must be divided</strong><span>Read about succession →</span></span></a>
+        <a class="start-card" href="bail-criminal-lawyer-tirupati.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v17M7.5 20.5h9M4.5 7h15"/><path d="M4.5 7 2 12.5a2.6 2.6 0 0 0 5 0L4.5 7zM19.5 7 17 12.5a2.6 2.6 0 0 0 5 0L19.5 7z"/></svg><span class="sc-t"><strong>A criminal case has been filed against me</strong><span>Read about bail →</span></span></a>
+        <a class="start-card" href="agreements-contracts-lawyer-ap.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5M8.5 17.5l5.6-5.6 1.6 1.6-5.6 5.6H8.5z"/></svg><span class="sc-t"><strong>I'm about to sign an agreement or a lease</strong><span>What to check →</span></span></a>
+      </div>
     </div>
     <div class="start-more"><a href="resources.html">All tools, guides and games →</a></div>
   </div>
