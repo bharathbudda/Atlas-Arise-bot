@@ -1406,6 +1406,8 @@ document.getElementById('consultForm').addEventListener('submit', async function
       .catch(function(){ st.textContent = 'Sorry, that did not go through. Please call +91 7337079411 or use WhatsApp.'; })
       .finally(function(){ btn.disabled = false; });
   });
+  var MAP = {land:'Land or property dispute', buy:'Buying a flat, plot or land', bank:'Bank notice, SARFAESI or DRT', cheque:'Cheque bounce', revenue:'Revenue records, patta or mutation', hc:'High Court or writ petition', family:'Family property, will or succession', criminal:'Criminal case or bail', agreement:'Agreement, lease or other'};
+  try { var mt = new URLSearchParams(location.search).get('matter'); if (mt && MAP[mt]) { f.querySelector('select[name=matter]').value = MAP[mt]; var nm = f.querySelector('input[name=name]'); setTimeout(function(){ nm && nm.focus({preventScroll:true}); }, 600); } } catch(e) {}
   if (location.hash === '#enquire' && typeof openModal === 'function') openModal();
 })();
 </script>

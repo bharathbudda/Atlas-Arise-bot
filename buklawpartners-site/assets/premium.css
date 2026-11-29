@@ -44,3 +44,24 @@ h1 em, h2 em, h3 em, .section-title em { font-style: normal !important; }
   body.has-cbar { padding-bottom: 4.5rem; }
 }
 @media print { .cbar { display: none !important; } }
+
+/* funnel blocks on service pages and articles */
+.who { background: #fff; border: 1px solid rgba(11,22,38,.08); border-left: 3px solid #C9A84C; border-radius: 12px; padding: 1.25rem 1.5rem; margin: 0 0 2.25rem; box-shadow: 6px 10px 24px -16px rgba(11,22,38,.25); }
+.ns-k { display: block; font-size: .7rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #7A5E14; margin-bottom: .6rem; }
+.who ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .45rem; }
+.who li { position: relative; padding-left: 1.4rem; font-size: .98rem; color: #0B1626; line-height: 1.5; }
+.who li::before { content: ''; position: absolute; left: 0; top: .55em; width: .55rem; height: .55rem; border-radius: 50%; border: 2px solid #C9A84C; }
+.nextstep { margin: 3rem 0 1rem; display: grid; gap: 1rem; }
+.ns-tool { display: block; background: #fff; border: 1px solid rgba(11,22,38,.08); border-radius: 12px; padding: 1.1rem 1.4rem; text-decoration: none; box-shadow: 6px 10px 24px -16px rgba(11,22,38,.25); transition: transform .2s, border-color .2s; }
+.ns-tool:hover { transform: translateY(-2px); border-color: #C9A84C; }
+.ns-tool strong { display: block; color: #0B1626; font-size: 1.1rem; letter-spacing: -0.02em; }
+.ns-d { color: #3B4656; font-size: .9rem; }
+.ns-talk { background: #0B1F3A; color: #F4F6F9; border-radius: 16px; padding: 1.9rem 2rem; box-shadow: 14px 22px 50px -26px rgba(0,0,0,.6); }
+.ns-talk h2 { font-size: 1.7rem !important; font-weight: 600; letter-spacing: -0.03em; color: #F4F6F9 !important; margin: 0 0 .5rem !important; }
+.ns-talk p { color: rgba(238,241,246,.85) !important; font-size: .98rem; margin-bottom: 1.25rem !important; }
+.ns-btns { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1rem; }
+.ns-btns a { padding: .75rem 1.25rem; border-radius: 999px; border: 1px solid rgba(238,241,246,.35); color: #F4F6F9; text-decoration: none !important; font-size: .9rem; font-weight: 500; }
+.ns-btns a:hover { border-color: #fff; }
+.ns-btns .ns-primary { background: #C9A84C; border-color: #C9A84C; color: #0B1626; }
+.ns-btns .ns-primary:hover { background: #E3C77A; }
+.ns-talk small { color: rgba(238,241,246,.7); font-size: .76rem; }

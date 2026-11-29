@@ -12,3 +12,10 @@
     upd(); window.addEventListener('scroll', upd, {passive: true});
   });
 })();
+
+document.addEventListener('click', function(e){
+  var a = e.target.closest && e.target.closest('[data-ev], .cbar a, .start-card, .hx-contact a');
+  if (!a || typeof gtag !== 'function') return;
+  var ev = a.getAttribute('data-ev') || (a.closest('.cbar') ? 'contact_bar' : a.classList.contains('start-card') ? 'start_here' : 'hero_contact');
+  gtag('event', ev, { label: a.getAttribute('data-ev-label') || a.textContent.trim().slice(0, 60), page: location.pathname });
+});
