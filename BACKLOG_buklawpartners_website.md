@@ -28,6 +28,8 @@ For full background, see `HANDOFF_BUK_Website_and_Video_Content.md`. Newest item
 
 ## Next to build
 
+- [ ] Optional: automatic WhatsApp alert to the office for every enquiry (WhatsApp Business Platform + a Netlify function + an approved message template). Today the visitor taps send in their own WhatsApp, and a copy is saved in Netlify Forms either way.
+- [ ] Startup guides: founders' agreement checklist, company vs LLP explainer, trademark basics. Legal content to be checked independently before publishing.
 - [ ] AP stamp duty and registration fee calculator. Verify the current AP rates first, with an independent legal check.
 - [ ] Cheque bounce story game (choose-your-path, both sides).
 - [ ] "Spot the mistakes" in a will and in a rental agreement (original AP scenarios).
@@ -38,6 +40,12 @@ For full background, see `HANDOFF_BUK_Website_and_Video_Content.md`. Newest item
 
 ## Done (recent)
 
+- [x] 8 Dec 2026: three kinds of work (court, advisory and non-litigation, startups):
+  - new hero line "Courtroom. Counsel. Company.";
+  - a "How the firm can help" section;
+  - two new Start Here groups;
+  - new pages `startup-legal-services-ap.html` and `legal-advisory-opinions-ap.html`;
+  - the contact form replaced by a four-step guided enquiry that ends in a WhatsApp message to the office and also saves to Netlify Forms (`quick-enquiry`, new fields `kind`, `matter`, `stage`, `reply_by`).
 - [x] 29 Nov 2026: mobile and desktop polish:
   - portrait office photo in the phone hero, with the address card moved off the first screen;
   - Start Here grouped into four headed columns;
