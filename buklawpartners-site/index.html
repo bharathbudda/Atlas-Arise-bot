@@ -771,6 +771,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .mb-call { align-self: center; }
 }
 
+/* hero: one question, one rotating line */
+.hx-rot { font-size: clamp(1.35rem, 2.4vw, 1.9rem); font-weight: 500; letter-spacing: -0.02em; color: #C9A84C; height: 1.3em; line-height: 1.3em; overflow: hidden; margin: 0 0 .6rem; }
+.hx-rot span { display: block; animation: hxRot 15s cubic-bezier(.7,0,.3,1) infinite; }
+.hx-rot b { display: block; font-weight: 500; height: 1.3em; }
+@keyframes hxRot { 0%,13%{transform:translateY(0)} 16.6%,29.6%{transform:translateY(-1.3em)} 33.3%,46.3%{transform:translateY(-2.6em)} 50%,63%{transform:translateY(-3.9em)} 66.6%,79.6%{transform:translateY(-5.2em)} 83.3%,96.3%{transform:translateY(-6.5em)} 100%{transform:translateY(0)} }
+@media (prefers-reduced-motion: reduce) { .hx-rot span { animation: none; } }
+.hx-sub { max-width: 34ch; }
+@media (max-width: 700px) { .hx-rot { font-size: 1.3rem; } .hx-sub { font-size: 1rem !important; margin-bottom: 1.5rem !important; } }
+
 /* scroll reveal (respects reduced motion) */
 .js-reveal .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.2,.7,.2,1); }
 .js-reveal .reveal.in { opacity: 1; transform: none; }
@@ -897,8 +906,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   <div class="hx-wrap">
     <div class="hx-mid">
       <p class="hx-kicker">Advocates in Tirupati · Since 1995</p>
-      <h1 class="hx-h1">Courtroom. Counsel. Company.<br><span>Built on the record.</span></h1>
-      <p class="hx-sub">Representation before the courts and tribunals of Andhra Pradesh. Opinions, due diligence and drafting before you act. End-to-end legal support for startups and businesses. A Tirupati practice since 1995.</p>
+      <h1 class="hx-h1">What’s the paper<br><span>in your hand?</span></h1>
+      <p class="hx-rot" aria-label="A notice from the bank, a sale deed, a court summons, a term sheet, a legal notice, a will."><span aria-hidden="true"><b>A notice from the bank.</b><b>A sale deed.</b><b>A court summons.</b><b>A term sheet.</b><b>A legal notice.</b><b>A will.</b></span></p>
+      <p class="hx-sub">Start with it. The firm reads the record first.</p>
       <div class="hero-btns hx-contact">
         <a href="tel:+917337079411" class="btn-primary">Call the office</a>
         <a href="https://wa.me/917337079411?text=Hello%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20a%20legal%20matter." class="btn-secondary" target="_blank" rel="noopener">WhatsApp</a>
