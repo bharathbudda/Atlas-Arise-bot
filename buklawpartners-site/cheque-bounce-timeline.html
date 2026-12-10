@@ -109,6 +109,10 @@ body { font-family:'DM Sans',sans-serif; background:var(--ivory); color:var(--in
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/tools.css">
 <link rel="stylesheet" href="assets/premium.css">
+<link rel="stylesheet" href="assets/enquiry.css">
+<link rel="stylesheet" href="assets/page.css">
+<script src="assets/page.js" defer></script>
+<script src="assets/enquiry.js" defer></script>
 <script src="assets/contact-bar.js" defer></script>
 </head>
 <body>
@@ -151,9 +155,10 @@ body { font-family:'DM Sans',sans-serif; background:var(--ivory); color:var(--in
 
 <nav id="navbar">
   <a href="index.html" class="nav-logo">BUK LAW PARTNERS<span>Advocates &amp; Legal Consultants · AP</span></a>
-  <a href="index.html" class="nav-back">← Home</a>
+  <div class="pn-links"><a href="index.html#start">Practice areas</a><a href="resources.html">Tools &amp; guides</a><a href="insights.html">Insights</a><a href="index.html#about">The firm</a><a class="pn-cta" href="#ask" data-ev="enquiry_start" data-ev-label="nav">Talk to the office</a></div>
 </nav>
-<header class="lp-hero tool-hero">
+<div class="pg-progress" aria-hidden="true"><i></i></div>
+<header class="lp-hero tool-hero ph-lite">
   <div class="lp-hero-inner">
     <div>
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> · <a href="resources.html">Resources</a> · Cheque bounce timeline</nav>
@@ -164,6 +169,7 @@ body { font-family:'DM Sans',sans-serif; background:var(--ivory); color:var(--in
     <figure class="hero-illus"><img src="assets/illustrations/cheque-calendar.svg" alt="Illustration of a cheque and a calendar" width="1200" height="800"></figure>
   </div>
 </header>
+<div class="pw pw-tool">
 <main id="main">
 <div class="tw">
 <div class="tnote"><strong>General information, not legal advice.</strong> The dates below follow the statute; holidays, the exact date of service and the facts of a particular case can change the position.</div>
@@ -199,10 +205,41 @@ body { font-family:'DM Sans',sans-serif; background:var(--ivory); color:var(--in
 <section class="tfaq"><h2>Frequently asked questions</h2><details><summary>When is a bounced cheque an offence?</summary><p>Under Section 138 of the Negotiable Instruments Act, 1881, when a cheque given for a legally enforceable debt or liability is returned unpaid for insufficient funds or because it exceeds the arranged amount (courts have applied this also to returns such as "account closed", "payment stopped by drawer" and "signature differs"), and the drawer does not pay within 15 days of receiving a written demand sent within 30 days of the payee receiving the bank's information about the dishonour. The cheque must also have been presented within its validity, which is three months from its date.</p></details><details><summary>What is the punishment?</summary><p>Imprisonment for up to two years, or a fine of up to twice the cheque amount, or both. The court may also order the drawer to pay interim compensation of up to 20% of the cheque amount while the case is pending (Section 143A).</p></details><details><summary>Where is the complaint filed?</summary><p>If the cheque was deposited for collection through the payee's account, before the court within whose local limits the branch where the payee maintains that account is situated, even if the cheque was deposited at another branch. If it was presented for payment otherwise than through an account, before the court where the drawer's bank branch is situated (Section 142(2)).</p></details><details><summary>I missed the one-month deadline for the complaint. Is it too late?</summary><p>Not necessarily. The court may take a complaint filed after the one month if the complainant shows sufficient cause for the delay (proviso to Section 142(1)(b)).</p></details><details><summary>Can a cheque bounce case be settled?</summary><p>Yes. The offence is compoundable (Section 147), and parties often settle through payment, including in mediation or Lok Adalat.</p></details><details><summary>The cheque was issued by a company. Who is liable?</summary><p>The company, and every person who was in charge of and responsible to the company for the conduct of its business when the offence was committed (Section 141(1)). A director or officer whose consent, connivance or neglect led to the offence is also liable (Section 141(2)). A person is not liable if they prove the offence was committed without their knowledge or that they exercised all due diligence to prevent it.</p></details></section>
 <section class="trel"><h2>Related reading</h2><div class="cards"><a class="rcard" href="civil-disputes-lawyer-tirupati.html"><img src="assets/illustrations/title-keys.svg" alt="" width="1200" height="800" loading="lazy"><div class="b"><span class="k">Practice area</span><strong>Civil disputes</strong><span class="s">Money recovery, contract disputes and civil suits in Tirupati.</span></div></a><a class="rcard" href="agreements-contracts-lawyer-ap.html"><img src="assets/illustrations/land-documents.svg" alt="" width="1200" height="800" loading="lazy"><div class="b"><span class="k">Practice area</span><strong>Agreements and contracts</strong><span class="s">What to check before you sign an agreement in Andhra Pradesh.</span></div></a><a class="rcard" href="resources.html"><img src="assets/illustrations/resources.svg" alt="" width="1200" height="800" loading="lazy"><div class="b"><span class="k">Resources</span><strong>All tools and guides</strong><span class="s">Checklists, timelines and plain-language guides.</span></div></a></div></section>
 </div>
-</main>
 <div class="related">
   <h4>More from BUK Law Partners</h4>
   <div class="related-links"><a href="resources.html">All tools and guides</a><a href="property-checklist.html">Property Document Checklist</a><a href="index.html#contact">Contact the office</a></div>
+</div>
+</main>
+<aside class="pw-aside" aria-label="Enquiry"><div class="ask-card" id="ask"><p class="ask-k">If this is your situation</p><h2 class="ask-h">Tell the office in four taps.</h2><p class="ask-s">Your answers become a WhatsApp message to the office. Nothing is sent until you tap send.</p>
+<form class="qform mb" id="quickForm" data-anchor="ask" data-preset="cheque" name="quick-enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+        <input type="hidden" name="form-name" value="quick-enquiry">
+        <p hidden><label>Leave empty <input name="bot-field"></label></p>
+        <input type="hidden" name="kind"><input type="hidden" name="matter"><input type="hidden" name="stage"><input type="hidden" name="reply_by" value="WhatsApp">
+        <div class="mb-top"><span class="mb-count" id="mbCount">Step 1 of 4</span></div>
+        <div class="mb-bar" aria-hidden="true"><i id="mbBar"></i></div>
+        <fieldset class="mb-step is-on" data-step="1"><legend>What do you need help with?</legend><div class="mb-chips mb-big"><button type="button" class="mb-chip" data-set="kind" data-val="A case in court or a tribunal" data-k="court">A case in court or a tribunal</button><button type="button" class="mb-chip" data-set="kind" data-val="Advice or a legal opinion" data-k="advice">Advice or a legal opinion</button><button type="button" class="mb-chip" data-set="kind" data-val="Drafting or a transaction" data-k="draft">Drafting or a transaction</button><button type="button" class="mb-chip" data-set="kind" data-val="Startup or business support" data-k="startup">Startup or business support</button></div></fieldset>
+        <fieldset class="mb-step" data-step="2"><legend>What is it about?</legend><div class="mb-chips"><button type="button" class="mb-chip" data-set="matter" data-val="Land or property" data-for="court advice draft">Land or property</button><button type="button" class="mb-chip" data-set="matter" data-val="Buying a flat, plot or land" data-for="advice draft">Buying a flat, plot or land</button><button type="button" class="mb-chip" data-set="matter" data-val="Bank loan, SARFAESI or DRT" data-for="court advice">Bank loan, SARFAESI or DRT</button><button type="button" class="mb-chip" data-set="matter" data-val="Cheque bounce or money owed" data-for="court advice startup">Cheque bounce or money owed</button><button type="button" class="mb-chip" data-set="matter" data-val="Revenue records or patta" data-for="court advice">Revenue records or patta</button><button type="button" class="mb-chip" data-set="matter" data-val="A government order or writ" data-for="court advice">A government order or writ</button><button type="button" class="mb-chip" data-set="matter" data-val="Family property, will or succession" data-for="court advice draft">Family property, will or succession</button><button type="button" class="mb-chip" data-set="matter" data-val="Criminal case or bail" data-for="court">Criminal case or bail</button><button type="button" class="mb-chip" data-set="matter" data-val="Lease or rent" data-for="court advice draft">Lease or rent</button><button type="button" class="mb-chip" data-set="matter" data-val="Starting a company or LLP" data-for="startup draft advice">Starting a company or LLP</button><button type="button" class="mb-chip" data-set="matter" data-val="Founders, shareholders or investors" data-for="startup draft advice court">Founders, shareholders or investors</button><button type="button" class="mb-chip" data-set="matter" data-val="Contracts and agreements" data-for="startup draft advice court">Contracts and agreements</button><button type="button" class="mb-chip" data-set="matter" data-val="Trademark or IP" data-for="startup advice court">Trademark or IP</button><button type="button" class="mb-chip" data-set="matter" data-val="Employment or HR" data-for="startup advice draft court">Employment or HR</button><button type="button" class="mb-chip" data-set="matter" data-val="Something else" data-for="court advice draft startup">Something else</button></div></fieldset>
+        <fieldset class="mb-step" data-step="3"><legend>Where does it stand today?</legend><div class="mb-chips"><button type="button" class="mb-chip" data-set="stage" data-val="I have received a notice or summons" data-for="court advice">I have received a notice or summons</button><button type="button" class="mb-chip" data-set="stage" data-val="A case is already going on" data-for="court">A case is already going on</button><button type="button" class="mb-chip" data-set="stage" data-val="I want to file a case" data-for="court">I want to file a case</button><button type="button" class="mb-chip" data-set="stage" data-val="There is an order I want to challenge" data-for="court">There is an order I want to challenge</button><button type="button" class="mb-chip" data-set="stage" data-val="I am about to buy, sign or reply" data-for="advice draft">I am about to buy, sign or reply</button><button type="button" class="mb-chip" data-set="stage" data-val="I want to know where I stand" data-for="advice">I want to know where I stand</button><button type="button" class="mb-chip" data-set="stage" data-val="A bank, buyer or investor wants an opinion" data-for="advice">A bank, buyer or investor wants an opinion</button><button type="button" class="mb-chip" data-set="stage" data-val="I need a document drafted" data-for="draft">I need a document drafted</button><button type="button" class="mb-chip" data-set="stage" data-val="I have a draft to review" data-for="draft advice">I have a draft to review</button><button type="button" class="mb-chip" data-set="stage" data-val="Still an idea" data-for="startup">Still an idea</button><button type="button" class="mb-chip" data-set="stage" data-val="Recently incorporated" data-for="startup">Recently incorporated</button><button type="button" class="mb-chip" data-set="stage" data-val="Bringing in investors or co-founders" data-for="startup">Bringing in investors or co-founders</button><button type="button" class="mb-chip" data-set="stage" data-val="Running and growing" data-for="startup">Running and growing</button><button type="button" class="mb-chip" data-set="stage" data-val="A dispute has come up" data-for="startup">A dispute has come up</button></div>
+</fieldset>
+        <fieldset class="mb-step" data-step="4"><legend>Where can the office reach you?</legend>
+          <div class="mb-summary" id="mbSummary" aria-live="polite"></div>
+          <label class="mb-note">Anything else, in a line <span>(optional)</span><textarea name="message" rows="2" placeholder="Please do not send confidential details here."></textarea></label>
+          <div class="qrow">
+            <label>Your name<input name="name" autocomplete="name"></label>
+            <label>Mobile number (WhatsApp)<input name="phone" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile"></label>
+          </div>
+          <label class="qcheck"><input type="checkbox" name="consent"><span>I understand that this does not create an advocate–client relationship, and I have read the <a href="privacy.html">privacy notice</a>.</span></label>
+          <div class="mb-send">
+            <button type="submit" class="btn-primary mb-wa" data-via="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>Send on WhatsApp</button>
+            <button type="submit" class="mb-call" data-via="Call back">Request a call back instead</button>
+          </div>
+          <p class="mb-fine">WhatsApp opens with your message ready to send to +91 73370 79411. Tap send there to deliver it.</p>
+        </fieldset>
+        <div class="mb-nav"><button type="button" class="mb-back" id="mbBack" hidden>← Back</button></div>
+        <p class="qstatus" id="quickStatus" role="status"></p>
+        <noscript><p class="mb-fine">Please call +91 73370 79411 or message on WhatsApp.</p></noscript>
+      </form>
+<div class="ask-alt"><a href="tel:+917337079411" data-ev="call" data-ev-label="cheque-bounce-timeline-aside">Or call +91 73370 79411</a></div></div></aside>
 </div>
 <footer class="lp-footer">
   <p>BUK Law Partners · Flat No. 103, VV Plaza, RR Colony, Tirupati, 517 501 · <a href="tel:+917337079411">+91 7337079411</a> · <a href="mailto:buklawoffice@gmail.com">buklawoffice@gmail.com</a></p>

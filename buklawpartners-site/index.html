@@ -1411,7 +1411,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     </div>
 
     <div class="talk-panel reveal">
-      <form class="qform mb" id="quickForm" name="quick-enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <form class="qform mb" id="quickForm" data-anchor="talk" name="quick-enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
         <input type="hidden" name="form-name" value="quick-enquiry">
         <p hidden><label>Leave empty <input name="bot-field"></label></p>
         <input type="hidden" name="kind"><input type="hidden" name="matter"><input type="hidden" name="stage"><input type="hidden" name="reply_by" value="WhatsApp">
@@ -1653,81 +1653,8 @@ document.getElementById('consultForm').addEventListener('submit', async function
 
 </script>
 <script src="assets/disclaimer.js"></script>
-<script>
-(function(){
-  var f = document.getElementById('quickForm'); if (!f) return;
-  var WA = '917337079411', step = 1, st = document.getElementById('quickStatus');
-  var steps = f.querySelectorAll('.mb-step'), back = document.getElementById('mbBack');
-  var ev = function(n, p){ if (typeof gtag === 'function') gtag('event', n, p || {}); };
-  function val(n){ return (f.elements[n] && f.elements[n].value || '').trim(); }
-  function filter(){ var k = f.dataset.k || '';
-    f.querySelectorAll('.mb-chip[data-for]').forEach(function(c){ c.hidden = k && c.dataset.for.split(' ').indexOf(k) < 0; }); }
-  function go(n){ step = n;
-    steps.forEach(function(x){ x.classList.toggle('is-on', +x.dataset.step === n); });
-    document.getElementById('mbCount').textContent = 'Step ' + n + ' of 4';
-    document.getElementById('mbBar').style.width = (n * 25) + '%';
-    back.hidden = n === 1;
-    if (n === 4) summary();
-    var top = f.getBoundingClientRect().top; if (top < 70 || top > window.innerHeight * 0.6) window.scrollTo({top: window.scrollY + top - 84, behavior: 'smooth'});
-    var first = f.querySelector('.mb-step.is-on legend'); if (first) { first.setAttribute('tabindex', '-1'); first.focus({preventScroll: true}); }
-    ev('enquiry_step', {step: n, kind: f.dataset.k || ''}); }
-  function pick(name, v, k){ f.elements[name].value = v;
-    f.querySelectorAll('.mb-chip[data-set="' + name + '"]').forEach(function(c){ c.classList.toggle('on', c.dataset.val === v); c.setAttribute('aria-pressed', c.dataset.val === v); });
-    if (name === 'kind') { f.dataset.k = k; filter(); } }
-  function msg(){ var L = ['Hello, I would like to make an enquiry through buklawpartners.com.', '',
-      'Need: ' + val('kind'), 'About: ' + val('matter'), 'Stage: ' + val('stage')];
-    if (val('message')) L.push('Note: ' + val('message'));
-    L.push('', 'Name: ' + val('name'), 'Mobile: ' + val('phone'));
-    return L.join('\n'); }
-  function summary(){ var d = document.getElementById('mbSummary'); d.innerHTML = '';
-    [['Need', 'kind', 1], ['About', 'matter', 2], ['Stage', 'stage', 3]].forEach(function(r){ if (!val(r[1])) return;
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'mb-pill'; b.title = 'Change';
-      b.innerHTML = '<small>' + r[0] + '</small>'; b.appendChild(document.createTextNode(val(r[1])));
-      b.addEventListener('click', function(){ go(r[2]); }); d.appendChild(b); }); }
-  f.addEventListener('click', function(e){
-    var c = e.target.closest('.mb-chip'); if (c) { pick(c.dataset.set, c.dataset.val, c.dataset.k); setTimeout(function(){ go(step + 1); }, 180); return; }
-    var n = e.target.closest('.mb-next'); if (n) { if (!val('stage')) { st.textContent = 'Please choose where it stands, or add a line about it.'; if (!val('message')) return; } st.textContent = ''; go(4); } });
-  back.addEventListener('click', function(){ if (step > 1) go(step - 1); });
-  var via = 'WhatsApp';
-  f.querySelectorAll('button[type=submit]').forEach(function(b){ b.addEventListener('click', function(){ via = b.dataset.via; }); });
-  f.addEventListener('submit', function(e){
-    e.preventDefault();
-    var phone = val('phone').replace(/[^\d+]/g, ''), digits = phone.replace(/\D/g, '');
-    if (!val('name')) { st.textContent = 'Please add your name.'; f.elements.name.focus(); return; }
-    if (digits.length < 10) { st.textContent = 'Please add a 10-digit mobile number.'; f.elements.phone.focus(); return; }
-    if (!f.elements.consent.checked) { st.textContent = 'Please tick the box to confirm you have read the note.'; f.elements.consent.focus(); return; }
-    f.elements.reply_by.value = via;
-    var body = new URLSearchParams(new FormData(f)).toString();
-    var save = fetch('/', { method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: body, keepalive: true });
-    if (via === 'WhatsApp') {
-      var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg());
-      var w = window.open(url, '_blank'); if (w) { try { w.opener = null; } catch(x) {} } else location.href = url;
-      st.textContent = 'WhatsApp has opened with your message. Tap send there to deliver it. If WhatsApp did not open, please call +91 7337079411.';
-      ev('quick_enquiry', {via: 'whatsapp', kind: f.dataset.k || ''}); ev('whatsapp', {label: 'enquiry_builder'});
-      save.catch(function(){});
-    } else {
-      st.textContent = 'Sending…';
-      save.then(function(r){ if (!r.ok) throw new Error(r.status);
-        st.textContent = 'Thank you. The office will call you on ' + val('phone') + '.';
-        ev('quick_enquiry', {via: 'callback', kind: f.dataset.k || ''}); })
-      .catch(function(){ st.textContent = 'Sorry, that did not go through. Please call +91 7337079411 or use WhatsApp.'; });
-    }
-  });
-  // preselect from service pages (?matter=) and from "ask" buttons on this page
-  var K = {court: 'A case in court or a tribunal', advice: 'Advice or a legal opinion', draft: 'Drafting or a transaction', startup: 'Startup or business support'};
-  var MAP = {land: ['court', 'Land or property'], buy: ['advice', 'Buying a flat, plot or land'], bank: ['court', 'Bank loan, SARFAESI or DRT'],
-    cheque: ['court', 'Cheque bounce or money owed'], revenue: ['court', 'Revenue records or patta'], hc: ['court', 'A government order or writ'],
-    family: ['advice', 'Family property, will or succession'], criminal: ['court', 'Criminal case or bail'], agreement: ['draft', 'Contracts and agreements'],
-    court: ['court'], advice: ['advice'], draft: ['draft'], startup: ['startup']};
-  function preset(key){ var m = MAP[key]; if (!m) return;
-    pick('kind', K[m[0]], m[0]); if (m[1]) { pick('matter', m[1]); go(3); } else go(2); }
-  document.addEventListener('click', function(e){ var a = e.target.closest('a[data-kind]'); if (!a) return;
-    e.preventDefault(); preset(a.dataset.kind); document.getElementById('talk').scrollIntoView({behavior: 'smooth'});
-    try { history.replaceState(null, '', '#talk'); } catch(x) {} });
-  try { var mt = new URLSearchParams(location.search).get('matter'); if (mt) preset(mt); } catch(e) {}
-  if (location.hash === '#enquire' && typeof openModal === 'function') openModal();
-})();
-</script>
+<script src="assets/enquiry.js"></script>
+<script>if (location.hash === '#enquire' && typeof openModal === 'function') openModal();</script>
 <script>
 (function(){
   // live status from the real office hours, in Indian time

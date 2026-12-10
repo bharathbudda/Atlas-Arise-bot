@@ -164,6 +164,10 @@ html { scroll-padding-top: 84px; }
 <link rel="stylesheet" href="assets/disclaimer.css">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/premium.css">
+<link rel="stylesheet" href="assets/enquiry.css">
+<link rel="stylesheet" href="assets/page.css">
+<script src="assets/page.js" defer></script>
+<script src="assets/enquiry.js" defer></script>
 <script src="assets/contact-bar.js" defer></script>
 </head>
 <body>
@@ -206,15 +210,17 @@ html { scroll-padding-top: 84px; }
 
 <nav id="navbar">
   <a href="index.html" class="nav-logo">BUK LAW PARTNERS<span>Advocates &amp; Legal Consultants · AP</span></a>
-  <a href="index.html" class="nav-back">← Home</a>
+  <div class="pn-links"><a href="index.html#start">Practice areas</a><a href="resources.html">Tools &amp; guides</a><a href="insights.html">Insights</a><a href="index.html#about">The firm</a><a class="pn-cta" href="#ask" data-ev="enquiry_start" data-ev-label="nav">Talk to the office</a></div>
 </nav>
-<header class="lp-hero">
+<div class="pg-progress" aria-hidden="true"><i></i></div>
+<header class="lp-hero ph-lite">
   <div class="lp-hero-inner">
     <div class="lp-tag">Buyer's Toolkit · Andhra Pradesh</div>
     <h1>Property <em>Document Checklist</em></h1>
     <p>Answer four questions about the property you are buying. The checklist lists the documents to examine before you pay, with a plain-language note on what each one should show. You can tick items off as you go and print or save the list.</p>
   </div>
 </header>
+<div class="pw pw-tool">
 <main id="main">
 <form class="ck" id="ckForm" novalidate>
   <fieldset class="ck-q"><legend><b>01</b> What are you buying?</legend>
@@ -268,10 +274,41 @@ html { scroll-padding-top: 84px; }
   </div>
   <p class="ck-note"><strong>General information, not legal advice.</strong> This checklist shows which documents to look at; it cannot tell you whether a particular title is sound. That depends on what the documents actually say, read together, and on current government records. For enquiries about the firm's property practice, you are welcome to <a href="index.html#contact">contact the office</a>.</p>
 </section>
-</main>
 <div class="related">
   <h4>Guides Behind This Checklist</h4>
   <div class="related-links"><a href="buying-a-flat-tirupati.html">Buying a Flat</a><a href="buying-land-tirupati.html">Buying Land</a><a href="insight-documents-before-buying-land.html">7 Documents Before Buying Land</a><a href="insight-encumbrance-certificate.html">The Encumbrance Certificate</a><a href="insight-22a-register-explained.html">22A Register Explained</a><a href="insight-buffer-zone-water-bodies.html">Buffer Zones &amp; Water Bodies</a></div>
+</div>
+</main>
+<aside class="pw-aside" aria-label="Enquiry"><div class="ask-card" id="ask"><p class="ask-k">If this is your situation</p><h2 class="ask-h">Tell the office in four taps.</h2><p class="ask-s">Your answers become a WhatsApp message to the office. Nothing is sent until you tap send.</p>
+<form class="qform mb" id="quickForm" data-anchor="ask" data-preset="buy" name="quick-enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+        <input type="hidden" name="form-name" value="quick-enquiry">
+        <p hidden><label>Leave empty <input name="bot-field"></label></p>
+        <input type="hidden" name="kind"><input type="hidden" name="matter"><input type="hidden" name="stage"><input type="hidden" name="reply_by" value="WhatsApp">
+        <div class="mb-top"><span class="mb-count" id="mbCount">Step 1 of 4</span></div>
+        <div class="mb-bar" aria-hidden="true"><i id="mbBar"></i></div>
+        <fieldset class="mb-step is-on" data-step="1"><legend>What do you need help with?</legend><div class="mb-chips mb-big"><button type="button" class="mb-chip" data-set="kind" data-val="A case in court or a tribunal" data-k="court">A case in court or a tribunal</button><button type="button" class="mb-chip" data-set="kind" data-val="Advice or a legal opinion" data-k="advice">Advice or a legal opinion</button><button type="button" class="mb-chip" data-set="kind" data-val="Drafting or a transaction" data-k="draft">Drafting or a transaction</button><button type="button" class="mb-chip" data-set="kind" data-val="Startup or business support" data-k="startup">Startup or business support</button></div></fieldset>
+        <fieldset class="mb-step" data-step="2"><legend>What is it about?</legend><div class="mb-chips"><button type="button" class="mb-chip" data-set="matter" data-val="Land or property" data-for="court advice draft">Land or property</button><button type="button" class="mb-chip" data-set="matter" data-val="Buying a flat, plot or land" data-for="advice draft">Buying a flat, plot or land</button><button type="button" class="mb-chip" data-set="matter" data-val="Bank loan, SARFAESI or DRT" data-for="court advice">Bank loan, SARFAESI or DRT</button><button type="button" class="mb-chip" data-set="matter" data-val="Cheque bounce or money owed" data-for="court advice startup">Cheque bounce or money owed</button><button type="button" class="mb-chip" data-set="matter" data-val="Revenue records or patta" data-for="court advice">Revenue records or patta</button><button type="button" class="mb-chip" data-set="matter" data-val="A government order or writ" data-for="court advice">A government order or writ</button><button type="button" class="mb-chip" data-set="matter" data-val="Family property, will or succession" data-for="court advice draft">Family property, will or succession</button><button type="button" class="mb-chip" data-set="matter" data-val="Criminal case or bail" data-for="court">Criminal case or bail</button><button type="button" class="mb-chip" data-set="matter" data-val="Lease or rent" data-for="court advice draft">Lease or rent</button><button type="button" class="mb-chip" data-set="matter" data-val="Starting a company or LLP" data-for="startup draft advice">Starting a company or LLP</button><button type="button" class="mb-chip" data-set="matter" data-val="Founders, shareholders or investors" data-for="startup draft advice court">Founders, shareholders or investors</button><button type="button" class="mb-chip" data-set="matter" data-val="Contracts and agreements" data-for="startup draft advice court">Contracts and agreements</button><button type="button" class="mb-chip" data-set="matter" data-val="Trademark or IP" data-for="startup advice court">Trademark or IP</button><button type="button" class="mb-chip" data-set="matter" data-val="Employment or HR" data-for="startup advice draft court">Employment or HR</button><button type="button" class="mb-chip" data-set="matter" data-val="Something else" data-for="court advice draft startup">Something else</button></div></fieldset>
+        <fieldset class="mb-step" data-step="3"><legend>Where does it stand today?</legend><div class="mb-chips"><button type="button" class="mb-chip" data-set="stage" data-val="I have received a notice or summons" data-for="court advice">I have received a notice or summons</button><button type="button" class="mb-chip" data-set="stage" data-val="A case is already going on" data-for="court">A case is already going on</button><button type="button" class="mb-chip" data-set="stage" data-val="I want to file a case" data-for="court">I want to file a case</button><button type="button" class="mb-chip" data-set="stage" data-val="There is an order I want to challenge" data-for="court">There is an order I want to challenge</button><button type="button" class="mb-chip" data-set="stage" data-val="I am about to buy, sign or reply" data-for="advice draft">I am about to buy, sign or reply</button><button type="button" class="mb-chip" data-set="stage" data-val="I want to know where I stand" data-for="advice">I want to know where I stand</button><button type="button" class="mb-chip" data-set="stage" data-val="A bank, buyer or investor wants an opinion" data-for="advice">A bank, buyer or investor wants an opinion</button><button type="button" class="mb-chip" data-set="stage" data-val="I need a document drafted" data-for="draft">I need a document drafted</button><button type="button" class="mb-chip" data-set="stage" data-val="I have a draft to review" data-for="draft advice">I have a draft to review</button><button type="button" class="mb-chip" data-set="stage" data-val="Still an idea" data-for="startup">Still an idea</button><button type="button" class="mb-chip" data-set="stage" data-val="Recently incorporated" data-for="startup">Recently incorporated</button><button type="button" class="mb-chip" data-set="stage" data-val="Bringing in investors or co-founders" data-for="startup">Bringing in investors or co-founders</button><button type="button" class="mb-chip" data-set="stage" data-val="Running and growing" data-for="startup">Running and growing</button><button type="button" class="mb-chip" data-set="stage" data-val="A dispute has come up" data-for="startup">A dispute has come up</button></div>
+</fieldset>
+        <fieldset class="mb-step" data-step="4"><legend>Where can the office reach you?</legend>
+          <div class="mb-summary" id="mbSummary" aria-live="polite"></div>
+          <label class="mb-note">Anything else, in a line <span>(optional)</span><textarea name="message" rows="2" placeholder="Please do not send confidential details here."></textarea></label>
+          <div class="qrow">
+            <label>Your name<input name="name" autocomplete="name"></label>
+            <label>Mobile number (WhatsApp)<input name="phone" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile"></label>
+          </div>
+          <label class="qcheck"><input type="checkbox" name="consent"><span>I understand that this does not create an advocate–client relationship, and I have read the <a href="privacy.html">privacy notice</a>.</span></label>
+          <div class="mb-send">
+            <button type="submit" class="btn-primary mb-wa" data-via="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>Send on WhatsApp</button>
+            <button type="submit" class="mb-call" data-via="Call back">Request a call back instead</button>
+          </div>
+          <p class="mb-fine">WhatsApp opens with your message ready to send to +91 73370 79411. Tap send there to deliver it.</p>
+        </fieldset>
+        <div class="mb-nav"><button type="button" class="mb-back" id="mbBack" hidden>← Back</button></div>
+        <p class="qstatus" id="quickStatus" role="status"></p>
+        <noscript><p class="mb-fine">Please call +91 73370 79411 or message on WhatsApp.</p></noscript>
+      </form>
+<div class="ask-alt"><a href="tel:+917337079411" data-ev="call" data-ev-label="property-checklist-aside">Or call +91 73370 79411</a></div></div></aside>
 </div>
 <footer class="lp-footer">
   <p>BUK Law Partners · Flat No. 103, VV Plaza, RR Colony, Tirupati, 517 501 · <a href="tel:+917337079411">+91 7337079411</a> · <a href="mailto:buklawoffice@gmail.com">buklawoffice@gmail.com</a></p>

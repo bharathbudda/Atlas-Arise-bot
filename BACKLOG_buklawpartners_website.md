@@ -59,3 +59,5 @@ For full background, see `HANDOFF_BUK_Website_and_Video_Content.md`. Newest item
 - [x] 29 Nov 2026: homepage copy rewrite ("Land. Loans. Litigation. Built on the record."), the "Talk to the office" form, and the contact bar on every page.
 - [x] 29 Nov 2026: premium redesign: layered full-bleed hero, single typeface, cool palette.
 - [x] 27–28 Nov 2026: Start Here paths, Resources hub, cheque and SARFAESI timelines, the Spot the Mistakes game, illustrations, and the property checklist (PR #2).
+
+- 10 Dec: office walk-through (scroll-scrubbed, 3 clips). Inner pages rebuilt on one aligned grid: hero with 'this page is for you if' card, on-this-page bar, reading progress, numbered sections, service cards, FAQ accordions, guided WhatsApp enquiry beside every practice page, article and tool (preset per page), enquiry band on Insights and Resources. Shared assets/enquiry.js now also drives the homepage.

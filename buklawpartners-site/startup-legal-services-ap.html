@@ -112,6 +112,10 @@ body { font-family:'DM Sans',sans-serif; background:var(--ivory); color:var(--in
 <link rel="stylesheet" href="assets/disclaimer.css">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/premium.css">
+<link rel="stylesheet" href="assets/enquiry.css">
+<link rel="stylesheet" href="assets/page.css">
+<script src="assets/page.js" defer></script>
+<script src="assets/enquiry.js" defer></script>
 <script src="assets/contact-bar.js" defer></script>
 </head>
 <body>
@@ -153,22 +157,26 @@ body { font-family:'DM Sans',sans-serif; background:var(--ivory); color:var(--in
 
 <nav id="navbar">
   <a href="index.html" class="nav-logo">BUK LAW PARTNERS<span>Advocates &amp; Legal Consultants &middot; AP</span></a>
-  <a href="index.html" class="nav-back">← Home</a>
+  <div class="pn-links"><a href="index.html#start">Practice areas</a><a href="resources.html">Tools &amp; guides</a><a href="insights.html">Insights</a><a href="index.html#about">The firm</a><a class="pn-cta" href="#ask" data-ev="enquiry_start" data-ev-label="nav">Talk to the office</a></div>
 </nav>
-<header class="lp-hero">
+<div class="pg-progress" aria-hidden="true"><i></i></div>
+<header class="lp-hero ph">
+  <div class="ph-photo" aria-hidden="true"><picture><source type="image/webp" media="(max-width: 900px)" srcset="photos/tour/conference-p750.webp"><source type="image/webp" srcset="photos/tour/conference-l1600.webp"><img src="photos/tour/conference-l1280.jpg" alt="" width="1600" height="900" fetchpriority="high"></picture></div>
+  <div class="ph-in">
   <div class="lp-hero-inner">
+    <nav class="ph-crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="index.html#start">Practice areas</a><span>/</span>Startups &amp; Businesses &middot; Across Andhra Pradesh</nav>
     <div class="lp-tag">Startups &amp; Businesses &middot; Across Andhra Pradesh</div>
     <h1>Legal support for startups, <em>from founding to scale</em></h1>
     <p>One office for the legal side of building a company: choosing the structure, the agreement between founders, contracts with customers and vendors, protecting the brand, raising money, and the disputes that come with growth. The papers are kept in order from the first day, so they hold up when an investor, a bank or a court reads them.</p>
-    <div class="lp-btns">
-      <a href="index.html?matter=startup#talk" class="btn-primary">Send an enquiry</a>
-      <a href="tel:+917337079411" class="btn-secondary">+91 7337079411</a>
-    </div>
+    <div class="ph-btns"><a class="ph-go" href="#ask" data-ev="enquiry_start" data-ev-label="startup-legal-services-ap-hero">Tell us in four taps</a><a href="https://wa.me/917337079411?text=Hello%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20a%20legal%20matter." target="_blank" rel="noopener" data-ev="whatsapp" data-ev-label="startup-legal-services-ap-hero"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8.5 8.5 0 1 1 8 18.8z"/></svg>WhatsApp</a><a href="tel:+917337079411" data-ev="call" data-ev-label="startup-legal-services-ap-hero"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h3.5l2 5-2.4 1.5a11.5 11.5 0 0 0 5.9 5.9l1.5-2.4 5 2v3.5a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3 5.5a2 2 0 0 1 2-2z"/></svg>Call</a></div>
+  </div>
+  <aside class="ph-card" aria-label="Who this page is for"><span class="ph-k">This page is for you if</span><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg><span>You are founders deciding between a private limited company, an LLP or a partnership</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg><span>You are about to bring in an investor, a new co-founder or your first employees</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg><span>A customer, vendor or former partner has stopped honouring an agreement</span></li></ul><a class="ph-more" href="#ask">Start with your situation →</a></aside>
   </div>
 </header>
+<nav class="ph-jump" aria-label="On this page"><div class="in"><a href="#the-legal-side-of-a-company-stage-by-stage">The legal side of a company, stage by stage</a><a href="#work-commonly-handled-for-founders">Work commonly handled for founders</a><a href="#working-with-founders-outside-tirupati">Working with founders outside Tirupati</a><a href="#frequently-asked-questions">Frequently Asked Questions</a></div></nav>
+<div class="pw">
 <main class="lp-body">
-  <section class="who" aria-label="Who this page is for"><span class="ns-k">This page is for you if</span><ul><li>You are founders deciding between a private limited company, an LLP or a partnership</li><li>You are about to bring in an investor, a new co-founder or your first employees</li><li>A customer, vendor or former partner has stopped honouring an agreement</li></ul></section>
-  <h2>The legal side of a company, stage by stage</h2>
+  <h2 id="the-legal-side-of-a-company-stage-by-stage">The legal side of a company, stage by stage</h2>
   <p>Most early legal problems in a business are not court cases. They are gaps: an equity split that was agreed over a call, a product built by a freelancer who never assigned the code, a brand name that someone else registered first. The work below is arranged by the stage at which each gap usually appears.</p>
   <div class="steps">
     <div class="step"><div class="step-n">1</div><div class="step-t"><h4>Founding</h4><p>Choosing between a private limited company under the Companies Act, 2013, an LLP under the Limited Liability Partnership Act, 2008, or a partnership; incorporation; and a founders&#8217; agreement covering equity, vesting, roles, decision-making, ownership of what is built, and what happens if a founder leaves.</p></div></div>
@@ -177,7 +185,7 @@ body { font-family:'DM Sans',sans-serif; background:var(--ivory); color:var(--in
     <div class="step"><div class="step-n">4</div><div class="step-t"><h4>Protecting</h4><p>Trademark search and filing under the Trade Marks Act, 1999, replies to examination reports and oppositions, and agreements that keep confidential information and code with the company.</p></div></div>
     <div class="step"><div class="step-n">5</div><div class="step-t"><h4>Resolving</h4><p>Notices and recovery of dues, contract disputes, arbitration, cheque bounce cases, and company law and insolvency proceedings before the NCLT.</p></div></div>
   </div>
-  <h2>Work commonly handled for founders</h2>
+  <h2 id="work-commonly-handled-for-founders">Work commonly handled for founders</h2>
   <div class="lp-services">
     <div class="lp-service"><h3>Structure &amp; Incorporation</h3><p>Company, LLP or partnership: the choice, the filings, and the constitutional documents.</p></div>
     <div class="lp-service"><h3>Founders&#8217; Agreement</h3><p>Equity, vesting, roles, deadlock, ownership of work, and exit, written down while everyone still agrees.</p></div>
@@ -190,35 +198,56 @@ body { font-family:'DM Sans',sans-serif; background:var(--ivory); color:var(--in
     <div class="callout-label">Start with the founders&#8217; agreement</div>
     <p>Disputes between founders usually arise over things that were never written down: who owns what, what happens when someone leaves, and who has the final say. Settling these in writing at the start costs far less than settling them later.</p>
   </div>
-  <h2>Working with founders outside Tirupati</h2>
+  <h2 id="working-with-founders-outside-tirupati">Working with founders outside Tirupati</h2>
   <p>Most of this work is done on documents, so it does not depend on where you are. Founders across Andhra Pradesh, and those based elsewhere with a company or interests in the State, can share papers electronically and meet by phone or video. Meetings at the chambers in Tirupati are by appointment.</p>
-  <h2>Frequently Asked Questions</h2>
+  <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
   <div class="faq-block">
-    <div class="faq-item"><h3 class="faq-q">Should we register a private limited company or an LLP?</h3><p class="faq-a">It depends on your plans. A private limited company can issue shares and stock options, which is why most founders who expect to raise equity investment choose it. An LLP generally has lighter compliance and suits professional or closely held businesses, but it does not issue shares. The right choice depends on funding plans, the number of founders and the nature of the business.</p></div>
-    <div class="faq-item"><h3 class="faq-q">Do we really need a founders&#8217; agreement?</h3><p class="faq-a">If there is more than one founder, yes. The company&#8217;s articles deal with the company; a founders&#8217; agreement deals with the people: vesting, roles, commitments, ownership of work done before incorporation, and what happens on exit.</p></div>
-    <div class="faq-item"><h3 class="faq-q">What is Startup India recognition?</h3><p class="faq-a">It is recognition by the Department for Promotion of Industry and Internal Trade (DPIIT) for entities that meet its conditions, including limits on age and turnover. Recognition can give access to certain government schemes and tax benefits, each of which has its own separate conditions.</p></div>
-    <div class="faq-item"><h3 class="faq-q">Can you file our trademark?</h3><p class="faq-a">Yes. The work includes a search for conflicting marks, the application before the Trade Marks Registry, and replies to examination reports or oppositions if they arise.</p></div>
-    <div class="faq-item"><h3 class="faq-q">Can you also act if the dispute goes to court?</h3><p class="faq-a">Yes. The same office handles advisory and transactional work and appears in civil courts, commercial disputes, arbitration and before the NCLT, so the file does not have to change hands if a matter becomes contentious.</p></div>
+    <details class="faq-item" open><summary><h3 class="faq-q">Should we register a private limited company or an LLP?</h3></summary><p class="faq-a">It depends on your plans. A private limited company can issue shares and stock options, which is why most founders who expect to raise equity investment choose it. An LLP generally has lighter compliance and suits professional or closely held businesses, but it does not issue shares. The right choice depends on funding plans, the number of founders and the nature of the business.</p></details>
+    <details class="faq-item"><summary><h3 class="faq-q">Do we really need a founders&#8217; agreement?</h3></summary><p class="faq-a">If there is more than one founder, yes. The company&#8217;s articles deal with the company; a founders&#8217; agreement deals with the people: vesting, roles, commitments, ownership of work done before incorporation, and what happens on exit.</p></details>
+    <details class="faq-item"><summary><h3 class="faq-q">What is Startup India recognition?</h3></summary><p class="faq-a">It is recognition by the Department for Promotion of Industry and Internal Trade (DPIIT) for entities that meet its conditions, including limits on age and turnover. Recognition can give access to certain government schemes and tax benefits, each of which has its own separate conditions.</p></details>
+    <details class="faq-item"><summary><h3 class="faq-q">Can you file our trademark?</h3></summary><p class="faq-a">Yes. The work includes a search for conflicting marks, the application before the Trade Marks Registry, and replies to examination reports or oppositions if they arise.</p></details>
+    <details class="faq-item"><summary><h3 class="faq-q">Can you also act if the dispute goes to court?</h3></summary><p class="faq-a">Yes. The same office handles advisory and transactional work and appears in civil courts, commercial disputes, arbitration and before the NCLT, so the file does not have to change hands if a matter becomes contentious.</p></details>
   </div>
 <section class="nextstep" aria-labelledby="ns-startup-legal-services-ap">
   <a class="ns-tool" href="legal-advisory-opinions-ap.html" data-ev="next_step" data-ev-label="startup-legal-services-ap"><span class="ns-k">A useful next step</span><strong>Advice before you act &rarr;</strong><span class="ns-d">How advisory and non-litigation work is done</span></a>
-  <div class="ns-talk">
-    <h2 id="ns-startup-legal-services-ap">If this is your situation</h2>
-    <p>Share a brief outline with the office. An advocate will look at it with you, at the chambers in Tirupati or by phone, with your documents.</p>
-    <div class="ns-btns">
-      <a class="ns-primary" href="index.html?matter=startup#talk" data-ev="enquiry_start" data-ev-label="startup-legal-services-ap">Send an enquiry</a>
-      <a href="tel:+917337079411" data-ev="call" data-ev-label="startup-legal-services-ap">Call +91 73370 79411</a>
-      <a href="https://wa.me/917337079411?text=Hello%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20a%20legal%20matter." target="_blank" rel="noopener" data-ev="whatsapp" data-ev-label="startup-legal-services-ap">WhatsApp</a>
-    </div>
-    <small>This page is general information, not legal advice. Contacting the office does not create an advocate–client relationship.</small>
-  </div>
 </section>
-</main>
 <div class="related">
   <h4>Related Services</h4>
   <div class="related-links">
     <a href="agreements-contracts-lawyer-ap.html">Agreements &amp; Contracts</a><a href="legal-advisory-opinions-ap.html">Advisory &amp; Opinions</a><a href="civil-disputes-lawyer-tirupati.html">Civil Disputes</a><a href="high-court-lawyer-tirupati.html">High Court Practice</a>
   </div>
+</div>
+</main>
+<aside class="pw-aside" aria-label="Enquiry"><div class="ask-card" id="ask"><p class="ask-k">If this is your situation</p><h2 class="ask-h">Tell the office in four taps.</h2><p class="ask-s">Your answers become a WhatsApp message to the office. Nothing is sent until you tap send.</p>
+<form class="qform mb" id="quickForm" data-anchor="ask" data-preset="startup" name="quick-enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+        <input type="hidden" name="form-name" value="quick-enquiry">
+        <p hidden><label>Leave empty <input name="bot-field"></label></p>
+        <input type="hidden" name="kind"><input type="hidden" name="matter"><input type="hidden" name="stage"><input type="hidden" name="reply_by" value="WhatsApp">
+        <div class="mb-top"><span class="mb-count" id="mbCount">Step 1 of 4</span></div>
+        <div class="mb-bar" aria-hidden="true"><i id="mbBar"></i></div>
+        <fieldset class="mb-step is-on" data-step="1"><legend>What do you need help with?</legend><div class="mb-chips mb-big"><button type="button" class="mb-chip" data-set="kind" data-val="A case in court or a tribunal" data-k="court">A case in court or a tribunal</button><button type="button" class="mb-chip" data-set="kind" data-val="Advice or a legal opinion" data-k="advice">Advice or a legal opinion</button><button type="button" class="mb-chip" data-set="kind" data-val="Drafting or a transaction" data-k="draft">Drafting or a transaction</button><button type="button" class="mb-chip" data-set="kind" data-val="Startup or business support" data-k="startup">Startup or business support</button></div></fieldset>
+        <fieldset class="mb-step" data-step="2"><legend>What is it about?</legend><div class="mb-chips"><button type="button" class="mb-chip" data-set="matter" data-val="Land or property" data-for="court advice draft">Land or property</button><button type="button" class="mb-chip" data-set="matter" data-val="Buying a flat, plot or land" data-for="advice draft">Buying a flat, plot or land</button><button type="button" class="mb-chip" data-set="matter" data-val="Bank loan, SARFAESI or DRT" data-for="court advice">Bank loan, SARFAESI or DRT</button><button type="button" class="mb-chip" data-set="matter" data-val="Cheque bounce or money owed" data-for="court advice startup">Cheque bounce or money owed</button><button type="button" class="mb-chip" data-set="matter" data-val="Revenue records or patta" data-for="court advice">Revenue records or patta</button><button type="button" class="mb-chip" data-set="matter" data-val="A government order or writ" data-for="court advice">A government order or writ</button><button type="button" class="mb-chip" data-set="matter" data-val="Family property, will or succession" data-for="court advice draft">Family property, will or succession</button><button type="button" class="mb-chip" data-set="matter" data-val="Criminal case or bail" data-for="court">Criminal case or bail</button><button type="button" class="mb-chip" data-set="matter" data-val="Lease or rent" data-for="court advice draft">Lease or rent</button><button type="button" class="mb-chip" data-set="matter" data-val="Starting a company or LLP" data-for="startup draft advice">Starting a company or LLP</button><button type="button" class="mb-chip" data-set="matter" data-val="Founders, shareholders or investors" data-for="startup draft advice court">Founders, shareholders or investors</button><button type="button" class="mb-chip" data-set="matter" data-val="Contracts and agreements" data-for="startup draft advice court">Contracts and agreements</button><button type="button" class="mb-chip" data-set="matter" data-val="Trademark or IP" data-for="startup advice court">Trademark or IP</button><button type="button" class="mb-chip" data-set="matter" data-val="Employment or HR" data-for="startup advice draft court">Employment or HR</button><button type="button" class="mb-chip" data-set="matter" data-val="Something else" data-for="court advice draft startup">Something else</button></div></fieldset>
+        <fieldset class="mb-step" data-step="3"><legend>Where does it stand today?</legend><div class="mb-chips"><button type="button" class="mb-chip" data-set="stage" data-val="I have received a notice or summons" data-for="court advice">I have received a notice or summons</button><button type="button" class="mb-chip" data-set="stage" data-val="A case is already going on" data-for="court">A case is already going on</button><button type="button" class="mb-chip" data-set="stage" data-val="I want to file a case" data-for="court">I want to file a case</button><button type="button" class="mb-chip" data-set="stage" data-val="There is an order I want to challenge" data-for="court">There is an order I want to challenge</button><button type="button" class="mb-chip" data-set="stage" data-val="I am about to buy, sign or reply" data-for="advice draft">I am about to buy, sign or reply</button><button type="button" class="mb-chip" data-set="stage" data-val="I want to know where I stand" data-for="advice">I want to know where I stand</button><button type="button" class="mb-chip" data-set="stage" data-val="A bank, buyer or investor wants an opinion" data-for="advice">A bank, buyer or investor wants an opinion</button><button type="button" class="mb-chip" data-set="stage" data-val="I need a document drafted" data-for="draft">I need a document drafted</button><button type="button" class="mb-chip" data-set="stage" data-val="I have a draft to review" data-for="draft advice">I have a draft to review</button><button type="button" class="mb-chip" data-set="stage" data-val="Still an idea" data-for="startup">Still an idea</button><button type="button" class="mb-chip" data-set="stage" data-val="Recently incorporated" data-for="startup">Recently incorporated</button><button type="button" class="mb-chip" data-set="stage" data-val="Bringing in investors or co-founders" data-for="startup">Bringing in investors or co-founders</button><button type="button" class="mb-chip" data-set="stage" data-val="Running and growing" data-for="startup">Running and growing</button><button type="button" class="mb-chip" data-set="stage" data-val="A dispute has come up" data-for="startup">A dispute has come up</button></div>
+</fieldset>
+        <fieldset class="mb-step" data-step="4"><legend>Where can the office reach you?</legend>
+          <div class="mb-summary" id="mbSummary" aria-live="polite"></div>
+          <label class="mb-note">Anything else, in a line <span>(optional)</span><textarea name="message" rows="2" placeholder="Please do not send confidential details here."></textarea></label>
+          <div class="qrow">
+            <label>Your name<input name="name" autocomplete="name"></label>
+            <label>Mobile number (WhatsApp)<input name="phone" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile"></label>
+          </div>
+          <label class="qcheck"><input type="checkbox" name="consent"><span>I understand that this does not create an advocate–client relationship, and I have read the <a href="privacy.html">privacy notice</a>.</span></label>
+          <div class="mb-send">
+            <button type="submit" class="btn-primary mb-wa" data-via="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>Send on WhatsApp</button>
+            <button type="submit" class="mb-call" data-via="Call back">Request a call back instead</button>
+          </div>
+          <p class="mb-fine">WhatsApp opens with your message ready to send to +91 73370 79411. Tap send there to deliver it.</p>
+        </fieldset>
+        <div class="mb-nav"><button type="button" class="mb-back" id="mbBack" hidden>← Back</button></div>
+        <p class="qstatus" id="quickStatus" role="status"></p>
+        <noscript><p class="mb-fine">Please call +91 73370 79411 or message on WhatsApp.</p></noscript>
+      </form>
+<div class="ask-alt"><a href="tel:+917337079411" data-ev="call" data-ev-label="startup-legal-services-ap-aside">Or call +91 73370 79411</a></div></div></aside>
 </div>
 <footer class="lp-footer">
   <p>BUK Law Partners &middot; Flat No. 103, VV Plaza, RR Colony, Tirupati, 517 501 &middot; <a href="tel:+917337079411">+91 7337079411</a> &middot; <a href="mailto:buklawoffice@gmail.com">buklawoffice@gmail.com</a></p>

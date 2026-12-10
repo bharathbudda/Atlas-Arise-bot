@@ -125,6 +125,10 @@ body { font-family:'DM Sans',sans-serif; background:var(--ivory); color:var(--in
 <link rel="stylesheet" href="assets/disclaimer.css">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/premium.css">
+<link rel="stylesheet" href="assets/enquiry.css">
+<link rel="stylesheet" href="assets/page.css">
+<script src="assets/page.js" defer></script>
+<script src="assets/enquiry.js" defer></script>
 <script src="assets/contact-bar.js" defer></script>
 </head>
 <body>
@@ -166,25 +170,29 @@ body { font-family:'DM Sans',sans-serif; background:var(--ivory); color:var(--in
 
 <nav id="navbar">
   <a class='nav-logo' href='/'>BUK LAW PARTNERS<span>Advocates &amp; Legal Consultants · AP</span></a>
-  <a class='nav-back' href='/'>← Home</a>
+  <div class="pn-links"><a href="index.html#start">Practice areas</a><a href="resources.html">Tools &amp; guides</a><a href="insights.html">Insights</a><a href="index.html#about">The firm</a><a class="pn-cta" href="#ask" data-ev="enquiry_start" data-ev-label="nav">Talk to the office</a></div>
 </nav>
-<header class="lp-hero">
+<div class="pg-progress" aria-hidden="true"><i></i></div>
+<header class="lp-hero ph">
+  <div class="ph-photo" aria-hidden="true"><picture><source type="image/webp" media="(max-width: 900px)" srcset="photos/tour/library-p750.webp"><source type="image/webp" srcset="photos/tour/library-l1600.webp"><img src="photos/tour/library-l1280.jpg" alt="" width="1600" height="900" fetchpriority="high"></picture></div>
+  <div class="ph-in">
   <div class="lp-hero-inner">
+    <nav class="ph-crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="index.html#start">Practice areas</a><span>/</span>For Companies &amp; Landowners</nav>
     <div class="lp-tag">For Companies &amp; Landowners · Chittoor District</div>
     <h1>Land Acquisition &amp; <em>Compensation</em></h1>
     <p>When the government or an acquiring body moves to acquire land, the statutory procedure and the evidence of market value decide much of the outcome. BUK Law Partners represents companies, industrial owners, and landowners across Tirupati and Chittoor District in acquisition challenges and compensation claims.</p>
-    <div class="lp-btns">
-      <a class='btn-primary' href='/#contact'>Contact Us</a>
-      <a href="tel:+917337079411" class="btn-secondary">+91 7337079411</a>
-    </div>
+    <div class="ph-btns"><a class="ph-go" href="#ask" data-ev="enquiry_start" data-ev-label="land-acquisition-lawyer-tirupati-hero">Tell us in four taps</a><a href="https://wa.me/917337079411?text=Hello%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20a%20legal%20matter." target="_blank" rel="noopener" data-ev="whatsapp" data-ev-label="land-acquisition-lawyer-tirupati-hero"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8.5 8.5 0 1 1 8 18.8z"/></svg>WhatsApp</a><a href="tel:+917337079411" data-ev="call" data-ev-label="land-acquisition-lawyer-tirupati-hero"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h3.5l2 5-2.4 1.5a11.5 11.5 0 0 0 5.9 5.9l1.5-2.4 5 2v3.5a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3 5.5a2 2 0 0 1 2-2z"/></svg>Call</a></div>
+  </div>
+  <aside class="ph-card" aria-label="Who this page is for"><span class="ph-k">This page is for you if</span><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg><span>A notification has been issued for land you own</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg><span>The award undervalues your land</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg><span>Your company's land is affected by a road, corridor or public project</span></li></ul><a class="ph-more" href="#ask">Start with your situation →</a></aside>
   </div>
 </header>
+<nav class="ph-jump" aria-label="On this page"><div class="in"><a href="#land-acquisition-in-tirupati-chittoor-district">Land Acquisition in Tirupati &amp; Chittoor District</a><a href="#areas-of-work">Areas of Work</a><a href="#approach-to-acquisition-matters">Approach to Acquisition Matters</a><a href="#frequently-asked-questions">Frequently Asked Questions</a></div></nav>
+<div class="pw">
 <main class="lp-body">
-  <section class="who" aria-label="Who this page is for"><span class="ns-k">This page is for you if</span><ul><li>A notification has been issued for land you own</li><li>The award undervalues your land</li><li>Your company's land is affected by a road, corridor or public project</li></ul></section>
-  <h2>Land Acquisition in Tirupati &amp; Chittoor District</h2>
+  <h2 id="land-acquisition-in-tirupati-chittoor-district">Land Acquisition in Tirupati &amp; Chittoor District</h2>
   <p>Tirupati and its surrounding areas are developing quickly, and land acquisition for roads, industrial corridors, public projects, and infrastructure is a live issue for landowners and businesses. When acquisition proceedings begin, the amounts at stake are substantial, and the process is heavily procedural.</p>
   <p><strong>BUK Law Partners advises corporate landowners and individual owners on their rights and on compensation</strong> under the Right to Fair Compensation and Transparency in Land Acquisition, Rehabilitation and Resettlement Act, 2013, and related state provisions.</p>
-  <h2>Areas of Work</h2>
+  <h2 id="areas-of-work">Areas of Work</h2>
   <div class="lp-services">
     <div class="lp-service"><h3>Challenging Acquisition Notifications</h3><p>Testing the legality of the acquisition, proper procedure, valid public purpose, and compliance with the statutory process, and challenging defective notifications.</p></div>
     <div class="lp-service"><h3>Enhanced Compensation</h3><p>Seeking higher compensation where the award undervalues the land, through a reference to the Land Acquisition, Rehabilitation and Resettlement Authority under Section 64 of the 2013 Act (or to the civil court under Section 18 of the 1894 Act, for acquisitions still governed by it).</p></div>
@@ -193,7 +201,7 @@ body { font-family:'DM Sans',sans-serif; background:var(--ivory); color:var(--in
     <div class="lp-service"><h3>Interim Protection</h3><p>Securing stay of possession and interim orders where acquisition or dispossession is procedurally improper.</p></div>
     <div class="lp-service"><h3>Corporate Advisory</h3><p>Advising companies on acquisition exposure, land banks, and strategy where projects or industrial land are affected.</p></div>
   </div>
-  <h2>Approach to Acquisition Matters</h2>
+  <h2 id="approach-to-acquisition-matters">Approach to Acquisition Matters</h2>
   <p>Land acquisition matters turn on two things: whether the statutory procedure was followed, and the evidence of market value. The work combines procedural analysis with valuation evidence, whether the land in question is an industrial site, a commercial land parcel, or a landowner's holding.</p>
   <ul class="lp-list">
     <li>Full analysis of the acquisition process for procedural defects</li>
@@ -201,44 +209,53 @@ body { font-family:'DM Sans',sans-serif; background:var(--ivory); color:var(--in
     <li>Representation before the reference authority or court and the High Court of AP</li>
     <li>Advisory for corporates on acquisition risk and land holdings</li>
   </ul>
-  <h2>Frequently Asked Questions</h2>
+  <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
   <div class="faq-block">
-    <div class="faq-item">
-      <h3 class="faq-q">Can a land acquisition notification be challenged?</h3>
-      <p class="faq-a">Yes. An acquisition can be challenged on grounds including lack of a valid public purpose, failure to follow the statutory procedure, improper notice, or non-application of mind. The challenge is typically made through a writ petition before the High Court of Andhra Pradesh.</p>
-    </div>
-    <div class="faq-item">
-      <h3 class="faq-q">How is compensation for acquired land decided?</h3>
-      <p class="faq-a">Compensation is based on the market value of the land, along with statutory components under the 2013 Act. Where the award is inadequate, a landowner can seek enhanced compensation through a reference to the Land Acquisition, Rehabilitation and Resettlement Authority (or, for acquisitions under the 1894 Act, the civil court), supported by valuation evidence.</p>
-    </div>
-    <div class="faq-item">
-      <h3 class="faq-q">We are a company with industrial land being acquired, how can you help?</h3>
-      <p class="faq-a">We advise companies on the full picture: challenging the acquisition where it is legally vulnerable, protecting possession through interim orders, and pursuing enhanced compensation. We also advise on acquisition risk across land holdings.</p>
-    </div>
-    <div class="faq-item">
-      <h3 class="faq-q">Can land be released from acquisition?</h3>
-      <p class="faq-a">In some cases. Under Section 93 of the 2013 Act, the State may withdraw from an acquisition before possession is taken. Under Section 24(2), certain older proceedings begun under the 1894 Act lapse, in the limited circumstances explained by the Supreme Court in <em>Indore Development Authority v. Manoharlal</em> (2020). Release may also be sought where the acquisition is legally unsustainable.</p>
-    </div>
+    <details class="faq-item" open><summary><h3 class="faq-q">Can a land acquisition notification be challenged?</h3></summary><p class="faq-a">Yes. An acquisition can be challenged on grounds including lack of a valid public purpose, failure to follow the statutory procedure, improper notice, or non-application of mind. The challenge is typically made through a writ petition before the High Court of Andhra Pradesh.</p></details>
+    <details class="faq-item"><summary><h3 class="faq-q">How is compensation for acquired land decided?</h3></summary><p class="faq-a">Compensation is based on the market value of the land, along with statutory components under the 2013 Act. Where the award is inadequate, a landowner can seek enhanced compensation through a reference to the Land Acquisition, Rehabilitation and Resettlement Authority (or, for acquisitions under the 1894 Act, the civil court), supported by valuation evidence.</p></details>
+    <details class="faq-item"><summary><h3 class="faq-q">We are a company with industrial land being acquired, how can you help?</h3></summary><p class="faq-a">We advise companies on the full picture: challenging the acquisition where it is legally vulnerable, protecting possession through interim orders, and pursuing enhanced compensation. We also advise on acquisition risk across land holdings.</p></details>
+    <details class="faq-item"><summary><h3 class="faq-q">Can land be released from acquisition?</h3></summary><p class="faq-a">In some cases. Under Section 93 of the 2013 Act, the State may withdraw from an acquisition before possession is taken. Under Section 24(2), certain older proceedings begun under the 1894 Act lapse, in the limited circumstances explained by the Supreme Court in <em>Indore Development Authority v. Manoharlal</em> (2020). Release may also be sought where the acquisition is legally unsustainable.</p></details>
   </div>
 <section class="nextstep" aria-labelledby="ns-land-acquisition-lawyer-tirupati">
   <a class="ns-tool" href="insight-revenue-records-explained.html" data-ev="next_step" data-ev-label="land-acquisition-lawyer-tirupati"><span class="ns-k">A useful next step</span><strong>The revenue records behind a compensation claim →</strong><span class="ns-d">Why the adangal, patta and FMB matter when land is acquired.</span></a>
-  <div class="ns-talk">
-    <h2 id="ns-land-acquisition-lawyer-tirupati">If this is your situation</h2>
-    <p>Share a brief outline with the office. An advocate will look at it with you, at the chambers in Tirupati or by phone, with your documents.</p>
-    <div class="ns-btns">
-      <a class="ns-primary" href="index.html?matter=land#talk" data-ev="enquiry_start" data-ev-label="land-acquisition-lawyer-tirupati">Send an enquiry</a>
-      <a href="tel:+917337079411" data-ev="call" data-ev-label="land-acquisition-lawyer-tirupati">Call +91 73370 79411</a>
-      <a href="https://wa.me/917337079411?text=Hello%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20a%20legal%20matter." target="_blank" rel="noopener" data-ev="whatsapp" data-ev-label="land-acquisition-lawyer-tirupati">WhatsApp</a>
-    </div>
-    <small>This page is general information, not legal advice. Contacting the office does not create an advocate–client relationship.</small>
-  </div>
 </section>
-</main>
 <div class="related">
   <h4>Related Practice Areas</h4>
   <div class="related-links">
     <a href='/property-lawyer-tirupati'>Property Lawyer Tirupati</a><a href='/writ-petition-lawyer-ap'>Writ Petitions</a><a href='/high-court-lawyer-tirupati'>High Court Practice</a>
   </div>
+</div>
+</main>
+<aside class="pw-aside" aria-label="Enquiry"><div class="ask-card" id="ask"><p class="ask-k">If this is your situation</p><h2 class="ask-h">Tell the office in four taps.</h2><p class="ask-s">Your answers become a WhatsApp message to the office. Nothing is sent until you tap send.</p>
+<form class="qform mb" id="quickForm" data-anchor="ask" data-preset="land" name="quick-enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+        <input type="hidden" name="form-name" value="quick-enquiry">
+        <p hidden><label>Leave empty <input name="bot-field"></label></p>
+        <input type="hidden" name="kind"><input type="hidden" name="matter"><input type="hidden" name="stage"><input type="hidden" name="reply_by" value="WhatsApp">
+        <div class="mb-top"><span class="mb-count" id="mbCount">Step 1 of 4</span></div>
+        <div class="mb-bar" aria-hidden="true"><i id="mbBar"></i></div>
+        <fieldset class="mb-step is-on" data-step="1"><legend>What do you need help with?</legend><div class="mb-chips mb-big"><button type="button" class="mb-chip" data-set="kind" data-val="A case in court or a tribunal" data-k="court">A case in court or a tribunal</button><button type="button" class="mb-chip" data-set="kind" data-val="Advice or a legal opinion" data-k="advice">Advice or a legal opinion</button><button type="button" class="mb-chip" data-set="kind" data-val="Drafting or a transaction" data-k="draft">Drafting or a transaction</button><button type="button" class="mb-chip" data-set="kind" data-val="Startup or business support" data-k="startup">Startup or business support</button></div></fieldset>
+        <fieldset class="mb-step" data-step="2"><legend>What is it about?</legend><div class="mb-chips"><button type="button" class="mb-chip" data-set="matter" data-val="Land or property" data-for="court advice draft">Land or property</button><button type="button" class="mb-chip" data-set="matter" data-val="Buying a flat, plot or land" data-for="advice draft">Buying a flat, plot or land</button><button type="button" class="mb-chip" data-set="matter" data-val="Bank loan, SARFAESI or DRT" data-for="court advice">Bank loan, SARFAESI or DRT</button><button type="button" class="mb-chip" data-set="matter" data-val="Cheque bounce or money owed" data-for="court advice startup">Cheque bounce or money owed</button><button type="button" class="mb-chip" data-set="matter" data-val="Revenue records or patta" data-for="court advice">Revenue records or patta</button><button type="button" class="mb-chip" data-set="matter" data-val="A government order or writ" data-for="court advice">A government order or writ</button><button type="button" class="mb-chip" data-set="matter" data-val="Family property, will or succession" data-for="court advice draft">Family property, will or succession</button><button type="button" class="mb-chip" data-set="matter" data-val="Criminal case or bail" data-for="court">Criminal case or bail</button><button type="button" class="mb-chip" data-set="matter" data-val="Lease or rent" data-for="court advice draft">Lease or rent</button><button type="button" class="mb-chip" data-set="matter" data-val="Starting a company or LLP" data-for="startup draft advice">Starting a company or LLP</button><button type="button" class="mb-chip" data-set="matter" data-val="Founders, shareholders or investors" data-for="startup draft advice court">Founders, shareholders or investors</button><button type="button" class="mb-chip" data-set="matter" data-val="Contracts and agreements" data-for="startup draft advice court">Contracts and agreements</button><button type="button" class="mb-chip" data-set="matter" data-val="Trademark or IP" data-for="startup advice court">Trademark or IP</button><button type="button" class="mb-chip" data-set="matter" data-val="Employment or HR" data-for="startup advice draft court">Employment or HR</button><button type="button" class="mb-chip" data-set="matter" data-val="Something else" data-for="court advice draft startup">Something else</button></div></fieldset>
+        <fieldset class="mb-step" data-step="3"><legend>Where does it stand today?</legend><div class="mb-chips"><button type="button" class="mb-chip" data-set="stage" data-val="I have received a notice or summons" data-for="court advice">I have received a notice or summons</button><button type="button" class="mb-chip" data-set="stage" data-val="A case is already going on" data-for="court">A case is already going on</button><button type="button" class="mb-chip" data-set="stage" data-val="I want to file a case" data-for="court">I want to file a case</button><button type="button" class="mb-chip" data-set="stage" data-val="There is an order I want to challenge" data-for="court">There is an order I want to challenge</button><button type="button" class="mb-chip" data-set="stage" data-val="I am about to buy, sign or reply" data-for="advice draft">I am about to buy, sign or reply</button><button type="button" class="mb-chip" data-set="stage" data-val="I want to know where I stand" data-for="advice">I want to know where I stand</button><button type="button" class="mb-chip" data-set="stage" data-val="A bank, buyer or investor wants an opinion" data-for="advice">A bank, buyer or investor wants an opinion</button><button type="button" class="mb-chip" data-set="stage" data-val="I need a document drafted" data-for="draft">I need a document drafted</button><button type="button" class="mb-chip" data-set="stage" data-val="I have a draft to review" data-for="draft advice">I have a draft to review</button><button type="button" class="mb-chip" data-set="stage" data-val="Still an idea" data-for="startup">Still an idea</button><button type="button" class="mb-chip" data-set="stage" data-val="Recently incorporated" data-for="startup">Recently incorporated</button><button type="button" class="mb-chip" data-set="stage" data-val="Bringing in investors or co-founders" data-for="startup">Bringing in investors or co-founders</button><button type="button" class="mb-chip" data-set="stage" data-val="Running and growing" data-for="startup">Running and growing</button><button type="button" class="mb-chip" data-set="stage" data-val="A dispute has come up" data-for="startup">A dispute has come up</button></div>
+</fieldset>
+        <fieldset class="mb-step" data-step="4"><legend>Where can the office reach you?</legend>
+          <div class="mb-summary" id="mbSummary" aria-live="polite"></div>
+          <label class="mb-note">Anything else, in a line <span>(optional)</span><textarea name="message" rows="2" placeholder="Please do not send confidential details here."></textarea></label>
+          <div class="qrow">
+            <label>Your name<input name="name" autocomplete="name"></label>
+            <label>Mobile number (WhatsApp)<input name="phone" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile"></label>
+          </div>
+          <label class="qcheck"><input type="checkbox" name="consent"><span>I understand that this does not create an advocate–client relationship, and I have read the <a href="privacy.html">privacy notice</a>.</span></label>
+          <div class="mb-send">
+            <button type="submit" class="btn-primary mb-wa" data-via="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>Send on WhatsApp</button>
+            <button type="submit" class="mb-call" data-via="Call back">Request a call back instead</button>
+          </div>
+          <p class="mb-fine">WhatsApp opens with your message ready to send to +91 73370 79411. Tap send there to deliver it.</p>
+        </fieldset>
+        <div class="mb-nav"><button type="button" class="mb-back" id="mbBack" hidden>← Back</button></div>
+        <p class="qstatus" id="quickStatus" role="status"></p>
+        <noscript><p class="mb-fine">Please call +91 73370 79411 or message on WhatsApp.</p></noscript>
+      </form>
+<div class="ask-alt"><a href="tel:+917337079411" data-ev="call" data-ev-label="land-acquisition-lawyer-tirupati-aside">Or call +91 73370 79411</a></div></div></aside>
 </div>
 <footer class="lp-footer">
   <p>BUK Law Partners · Flat No. 103, VV Plaza, RR Colony, Tirupati, 517 501 · <a href="tel:+917337079411">+91 7337079411</a> · <a href="mailto:buklawoffice@gmail.com">buklawoffice@gmail.com</a></p>
