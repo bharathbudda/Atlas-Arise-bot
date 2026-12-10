@@ -188,3 +188,7 @@ body > .related { max-width: var(--pw) !important; padding-left: var(--pg) !impo
 .tw-wide .cards { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)) !important; gap: 1.25rem !important; }
 .tw-wide .rcard strong, .insight-card h2, .insight-card h3 { letter-spacing: -0.02em; }
 .ph .byline-avatar { background: #0B1F3A !important; color: #E3C77A !important; border: 1px solid rgba(201,168,76,.6) !important; }
+/* answer-first summary under the hero */
+.in-short { background: #fff; border: 1px solid rgba(11,22,38,.08); border-left: 4px solid #C9A84C; border-radius: 14px; padding: 1.15rem 1.35rem; margin: 0 0 2.5rem; box-shadow: 0 14px 30px -24px rgba(11,22,38,.35); }
+.in-short .ns-k { margin-bottom: .4rem; }
+.in-short p { font-size: 1.06rem !important; line-height: 1.6 !important; color: var(--ink2) !important; margin: 0 !important; text-align: left !important; }
