@@ -812,7 +812,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 #tour { position: relative; background: #08213F; color: var(--parchment); }
 .tour-skip { position: absolute; left: 1rem; top: 1rem; z-index: 5; background: var(--gold); color: var(--navy); padding: .5rem .9rem; border-radius: 3px; font-size: .85rem; transform: translateY(-200%); }
 .tour-skip:focus { transform: none; }
-.tour-track { height: 520vh; position: relative; }
+.tour-track { height: 620vh; position: relative; }
 .tour-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; padding-top: 72px !important; display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 4rem; padding: 0 max(3rem, calc((100vw - 1240px) / 2)); }
 .tour-bg { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); filter: blur(34px) brightness(.38) saturate(.9); opacity: .9; }
 .tour-frame { position: relative; grid-column: 2; grid-row: 1; height: min(calc(100svh - 132px), 860px); aspect-ratio: 9 / 16; border-radius: 18px; overflow: hidden; box-shadow: 0 40px 90px -30px rgba(0,0,0,.7), 0 0 0 1px rgba(201,168,76,.25); background: #0b2442; }
@@ -831,7 +831,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .tour-prog { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,.08); }
 .tour-prog i { display: block; height: 100%; width: 100%; background: var(--gold); transform-origin: 0 50%; transform: scaleX(0); }
 @media (max-width: 860px) {
-  .tour-track { height: 480vh; }
+  .tour-track { height: 580vh; }
   .tour-stage { display: block; padding: 0 !important; }
   .tour-bg { display: none; }
   .tour-frame { position: absolute; inset: 0; height: 100%; width: 100%; aspect-ratio: auto; border-radius: 0; box-shadow: none; }
@@ -1063,16 +1063,17 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     <div class="tour-stage">
       <canvas class="tour-bg" aria-hidden="true"></canvas>
       <div class="tour-frame">
-        <img class="tour-poster" src="photos/tour/seq/d/000.webp" width="720" height="1280" alt="The doorway into the senior chamber at BUK Law Partners, Tirupati">
+        <img class="tour-poster" src="photos/tour/seq/d/000.webp" width="720" height="1280" alt="The working floor at BUK Law Partners, Tirupati, seen from the entrance">
         <canvas class="tour-canvas" aria-hidden="true"></canvas>
         <i class="tour-dip" aria-hidden="true"></i>
       </div>
       <div class="tour-caps">
-        <div class="tour-cap" data-from="0" data-to=".2"><p class="tour-k">Chambers · VV Plaza, Tirupati</p><h2>Come in.<br>Bring the papers.</h2><p class="tour-s">Scroll to walk through the office.</p></div>
-        <div class="tour-cap" data-from=".22" data-to=".42"><p class="tour-k">The senior chamber</p><h2>Your documents are read here, line by line.</h2></div>
-        <div class="tour-cap" data-from=".44" data-to=".56"><p class="tour-k">The library</p><h2>Statutes, reports and commentaries, checked before anything is filed.</h2></div>
-        <div class="tour-cap" data-from=".6" data-to=".82"><p class="tour-k">The conference room</p><h2>A table for families, partners and founders to sit together.</h2></div>
-        <div class="tour-cap" data-from=".84" data-to="1.01"><p class="tour-k">How the firm works</p><h2>Most disputes are decided by the record. This is where it is read.</h2><p class="tour-ctas"><a href="#talk" class="btn-primary">Tell us in four taps</a><a href="#chambers" class="tour-visit">Plan a visit →</a></p></div>
+        <div class="tour-cap" data-from="0" data-to=".13"><p class="tour-k">Chambers · VV Plaza, Tirupati</p><h2>Come in.<br>Bring the papers.</h2><p class="tour-s">Scroll to walk through the office.</p></div>
+        <div class="tour-cap" data-from=".15" data-to=".29"><p class="tour-k">The working floor</p><h2>Drafts, filings and records, prepared and kept in order.</h2></div>
+        <div class="tour-cap" data-from=".32" data-to=".57"><p class="tour-k">The senior chamber</p><h2>Your documents are read here, line by line.</h2></div>
+        <div class="tour-cap" data-from=".59" data-to=".69"><p class="tour-k">The library</p><h2>Statutes, reports and commentaries, checked before anything is filed.</h2></div>
+        <div class="tour-cap" data-from=".72" data-to=".86"><p class="tour-k">The conference room</p><h2>A table for families, partners and founders to sit together.</h2></div>
+        <div class="tour-cap" data-from=".88" data-to="1.01"><p class="tour-k">How the firm works</p><h2>Most disputes are decided by the record. This is where it is read.</h2><p class="tour-ctas"><a href="#talk" class="btn-primary">Tell us in four taps</a><a href="#chambers" class="tour-visit">Plan a visit →</a></p></div>
       </div>
       <div class="tour-prog" aria-hidden="true"><i></i></div>
     </div>
@@ -1764,12 +1765,12 @@ function loadChambersMap(){
 </script>
 <script>
 (function(){
-  // scroll-scrubbed walk-through: 152 frames from two walk-in clips, drawn to canvas
+  // scroll-scrubbed walk-through: 183 frames from three walk-in clips, drawn to canvas
   var sec = document.getElementById('tour'); if (!sec) return;
   var caps = [].slice.call(sec.querySelectorAll('.tour-cap'));
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce || !('IntersectionObserver' in window)) { caps.forEach(function(c){ c.classList.add('on'); }); return; }
-  var N = 152, CUT = 85, frames = new Array(N), started = false;
+  var N = 183, CUTS = [56, 127], frames = new Array(N), started = false;
   var track = sec.querySelector('.tour-track'), cv = sec.querySelector('.tour-canvas'), ctx = cv.getContext('2d');
   var bg = sec.querySelector('.tour-bg'), bx = bg.getContext('2d'), dip = sec.querySelector('.tour-dip'), bar = sec.querySelector('.tour-prog i');
   var c = navigator.connection || {}, dir = (c.saveData || /(^|-)2g|3g/.test(c.effectiveType || '')) ? 'm' : 'd';
@@ -1791,7 +1792,7 @@ function loadChambersMap(){
   function tick(){ raf = 0; var r = track.getBoundingClientRect(), span = r.height - window.innerHeight;
     var p = Math.max(0, Math.min(1, -r.top / span));
     want = Math.min(N - 1, Math.round(p * (N - 1)));
-    dip.style.opacity = Math.max(0, 1 - Math.abs(want - CUT + .5) / 4).toFixed(2);
+    dip.style.opacity = Math.max.apply(null, CUTS.map(function(c){ return Math.max(0, 1 - Math.abs(want - c + .5) / 4); })).toFixed(2);
     bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
     caps.forEach(function(el){ var on = p >= +el.dataset.from && p < +el.dataset.to; if (on !== !!shown[el.dataset.from]) { shown[el.dataset.from] = on; el.classList.toggle('on', on); } });
     paint();
