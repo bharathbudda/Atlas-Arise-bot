@@ -773,10 +773,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 /* hero: one question, one rotating line */
 .hx-rot { font-size: clamp(1.35rem, 2.4vw, 1.9rem); font-weight: 500; letter-spacing: -0.02em; color: #C9A84C; height: 1.3em; line-height: 1.3em; overflow: hidden; margin: 0 0 .6rem; }
-.hx-rot span { display: block; animation: hxRot 15s cubic-bezier(.7,0,.3,1) infinite; }
+.hx-rot span[aria-hidden] { display: block; animation: hxRot 15s cubic-bezier(.7,0,.3,1) infinite; }
 .hx-rot b { display: block; font-weight: 500; height: 1.3em; }
 @keyframes hxRot { 0%,13%{transform:translateY(0)} 16.6%,29.6%{transform:translateY(-1.3em)} 33.3%,46.3%{transform:translateY(-2.6em)} 50%,63%{transform:translateY(-3.9em)} 66.6%,79.6%{transform:translateY(-5.2em)} 83.3%,96.3%{transform:translateY(-6.5em)} 100%{transform:translateY(0)} }
-@media (prefers-reduced-motion: reduce) { .hx-rot span { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .hx-rot span[aria-hidden] { animation: none; } }
 .hx-sub { max-width: 34ch; }
 @media (max-width: 700px) { .hx-rot { font-size: 1.3rem; } .hx-sub { font-size: 1rem !important; margin-bottom: 1.5rem !important; } }
 
@@ -806,6 +806,54 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .footer-links a, .footer-col a { display: inline-block; padding: 0.35rem 0; }
 }
 
+
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+/* ── TOUR (scroll-scrubbed walk-through) ── */
+#tour { position: relative; background: #08213F; color: var(--parchment); }
+.tour-skip { position: absolute; left: 1rem; top: 1rem; z-index: 5; background: var(--gold); color: var(--navy); padding: .5rem .9rem; border-radius: 3px; font-size: .85rem; transform: translateY(-200%); }
+.tour-skip:focus { transform: none; }
+.tour-track { height: 520vh; position: relative; }
+.tour-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; padding-top: 72px !important; display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 4rem; padding: 0 max(3rem, calc((100vw - 1240px) / 2)); }
+.tour-bg { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); filter: blur(34px) brightness(.38) saturate(.9); opacity: .9; }
+.tour-frame { position: relative; grid-column: 2; grid-row: 1; height: min(calc(100svh - 132px), 860px); aspect-ratio: 9 / 16; border-radius: 18px; overflow: hidden; box-shadow: 0 40px 90px -30px rgba(0,0,0,.7), 0 0 0 1px rgba(201,168,76,.25); background: #0b2442; }
+.tour-poster, .tour-canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.tour-canvas { opacity: 0; transition: opacity .4s; }
+.tour-on .tour-canvas { opacity: 1; }
+.tour-dip { position: absolute; inset: 0; background: #08213F; opacity: 0; pointer-events: none; }
+.tour-caps { grid-column: 1; grid-row: 1; position: relative; min-height: 18rem; z-index: 2; }
+.tour-cap { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(calc(-50% + 24px)); opacity: 0; transition: opacity .5s ease, transform .6s cubic-bezier(.2,.7,.2,1); pointer-events: none; }
+.tour-cap.on { opacity: 1; transform: translateY(-50%); pointer-events: auto; }
+.tour-k { font-family: 'JetBrains Mono', monospace; font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+.tour-cap h2 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(2.2rem, 4.2vw, 3.9rem); line-height: 1.08; color: #fff; max-width: 16ch; }
+.tour-s { margin-top: 1.25rem; color: rgba(245,240,232,.7); font-size: .95rem; }
+.tour-ctas { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; }
+.tour-visit { color: var(--gold); text-decoration: none; border-bottom: 1px solid rgba(201,168,76,.5); padding-bottom: 2px; }
+.tour-prog { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,.08); }
+.tour-prog i { display: block; height: 100%; width: 100%; background: var(--gold); transform-origin: 0 50%; transform: scaleX(0); }
+@media (max-width: 860px) {
+  .tour-track { height: 480vh; }
+  .tour-stage { display: block; padding: 0 !important; }
+  .tour-bg { display: none; }
+  .tour-frame { position: absolute; inset: 0; height: 100%; width: 100%; aspect-ratio: auto; border-radius: 0; box-shadow: none; }
+  .tour-frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,33,63,.55) 0%, rgba(8,33,63,0) 30%, rgba(8,33,63,0) 45%, rgba(8,33,63,.92) 100%); }
+  .tour-caps { position: absolute; left: 1.25rem; right: 1.25rem; bottom: 2.25rem; top: auto; min-height: 0; height: 13.5rem; }
+  .tour-cap { top: auto; bottom: 0; transform: translateY(20px); }
+  .tour-cap.on { transform: none; }
+  .tour-cap h2 { font-size: 2.05rem; max-width: none; text-shadow: 0 2px 20px rgba(0,0,0,.45); }
+  .tour-k { margin-bottom: .6rem; }
+}
+/* no pinning, no scrubbing: a calm still with all captions */
+@media (prefers-reduced-motion: reduce) {
+  .tour-track { height: auto; }
+  .tour-stage { position: relative; height: auto; padding-top: 4rem; padding-bottom: 4rem; }
+  .tour-cap { position: static; opacity: 1; transform: none !important; margin-bottom: 2rem; }
+  .tour-cap h2 { font-size: 1.8rem; }
+  .tour-canvas, .tour-dip, .tour-prog { display: none; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 860px) {
+  .tour-frame { position: relative; height: 70svh; }
+  .tour-caps { position: static; height: auto; padding: 2rem 1.25rem; }
+}
 </style>
 <link rel="stylesheet" href="assets/disclaimer.css">
 <link rel="stylesheet" href="assets/premium.css">
@@ -907,7 +955,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     <div class="hx-mid">
       <p class="hx-kicker">Advocates in Tirupati · Since 1995</p>
       <h1 class="hx-h1">What’s the paper<br><span>in your hand?</span></h1>
-      <p class="hx-rot" aria-label="A notice from the bank, a sale deed, a court summons, a term sheet, a legal notice, a will."><span aria-hidden="true"><b>A notice from the bank.</b><b>A sale deed.</b><b>A court summons.</b><b>A term sheet.</b><b>A legal notice.</b><b>A will.</b></span></p>
+      <p class="hx-rot"><span class="sr-only">A notice from the bank, a sale deed, a court summons, a term sheet, a legal notice, a will.</span><span aria-hidden="true"><b>A notice from the bank.</b><b>A sale deed.</b><b>A court summons.</b><b>A term sheet.</b><b>A legal notice.</b><b>A will.</b></span></p>
       <p class="hx-sub">Start with it. The firm reads the record first.</p>
       <div class="hero-btns hx-contact">
         <a href="tel:+917337079411" class="btn-primary">Call the office</a>
@@ -1008,11 +1056,27 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   </div>
 </section>
 
-<!-- QUOTE -->
-<section id="quote" class="quote-photo">
-  <div class="quote-bg" aria-hidden="true"><picture><source type="image/webp" srcset="photos/office/chambers-library-1000.webp 1000w, photos/office/chambers-library-1920.webp 1920w" sizes="100vw"><img src="photos/office/chambers-library-1920.jpg" srcset="photos/office/chambers-library-1000.jpg 1000w, photos/office/chambers-library-1920.jpg 1920w" sizes="100vw" width="1920" height="832" alt="" loading="lazy"></picture></div>
-  <p class="quote-text">Most property disputes in Andhra Pradesh are decided by the record: the deed, the EC, the patta and the survey sketch. That is where the firm's work begins.</p>
-  <div class="quote-attr">How the firm works</div>
+<!-- TOUR: scroll-scrubbed walk through the chambers -->
+<section id="tour" aria-label="A walk through the chambers">
+  <a class="tour-skip" href="#about">Skip the walk-through</a>
+  <div class="tour-track">
+    <div class="tour-stage">
+      <canvas class="tour-bg" aria-hidden="true"></canvas>
+      <div class="tour-frame">
+        <img class="tour-poster" src="photos/tour/seq/d/000.webp" width="720" height="1280" alt="The doorway into the senior chamber at BUK Law Partners, Tirupati">
+        <canvas class="tour-canvas" aria-hidden="true"></canvas>
+        <i class="tour-dip" aria-hidden="true"></i>
+      </div>
+      <div class="tour-caps">
+        <div class="tour-cap" data-from="0" data-to=".2"><p class="tour-k">Chambers · VV Plaza, Tirupati</p><h2>Come in.<br>Bring the papers.</h2><p class="tour-s">Scroll to walk through the office.</p></div>
+        <div class="tour-cap" data-from=".22" data-to=".42"><p class="tour-k">The senior chamber</p><h2>Your documents are read here, line by line.</h2></div>
+        <div class="tour-cap" data-from=".44" data-to=".56"><p class="tour-k">The library</p><h2>Statutes, reports and commentaries, checked before anything is filed.</h2></div>
+        <div class="tour-cap" data-from=".6" data-to=".82"><p class="tour-k">The conference room</p><h2>A table for families, partners and founders to sit together.</h2></div>
+        <div class="tour-cap" data-from=".84" data-to="1.01"><p class="tour-k">How the firm works</p><h2>Most disputes are decided by the record. This is where it is read.</h2><p class="tour-ctas"><a href="#talk" class="btn-primary">Tell us in four taps</a><a href="#chambers" class="tour-visit">Plan a visit →</a></p></div>
+      </div>
+      <div class="tour-prog" aria-hidden="true"><i></i></div>
+    </div>
+  </div>
 </section>
 
 <!-- ABOUT -->
@@ -1697,6 +1761,48 @@ function loadChambersMap(){
   var box = document.getElementById('chMap'); if (!box) return;
   box.innerHTML = '<iframe title="Map: BUK Law Partners, VV Plaza, Tirupati" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=13.636471,79.4198234&z=17&output=embed"></iframe>';
 }
+</script>
+<script>
+(function(){
+  // scroll-scrubbed walk-through: 152 frames from two walk-in clips, drawn to canvas
+  var sec = document.getElementById('tour'); if (!sec) return;
+  var caps = [].slice.call(sec.querySelectorAll('.tour-cap'));
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) { caps.forEach(function(c){ c.classList.add('on'); }); return; }
+  var N = 152, CUT = 85, frames = new Array(N), started = false;
+  var track = sec.querySelector('.tour-track'), cv = sec.querySelector('.tour-canvas'), ctx = cv.getContext('2d');
+  var bg = sec.querySelector('.tour-bg'), bx = bg.getContext('2d'), dip = sec.querySelector('.tour-dip'), bar = sec.querySelector('.tour-prog i');
+  var c = navigator.connection || {}, dir = (c.saveData || /(^|-)2g|3g/.test(c.effectiveType || '')) ? 'm' : 'd';
+  var cur = -1, want = 0, raf = 0, shown = {}, seen = false;
+  function load(i){ if (frames[i]) return; var im = new Image(); im.decoding = 'async';
+    im.onload = function(){ im.ok = 1; if (Math.abs(i - want) < 6) paint(); };
+    im.src = 'photos/tour/seq/' + dir + '/' + ('00' + i).slice(-3) + '.webp'; frames[i] = im; }
+  function start(){ if (started) return; started = true; var i, step;
+    for (step = 16; step >= 1; step = step >> 1) for (i = 0; i < N; i += step) load(i); }
+  function size(){ var r = dpr(); [[cv, cv.parentNode], [bg, bg]].forEach(function(p){ var w = p[1].clientWidth, h = p[1].clientHeight;
+      p[0].width = Math.round(w * (p[0] === bg ? .25 : r)); p[0].height = Math.round(h * (p[0] === bg ? .25 : r)); }); cur = -1; paint(); }
+  function dpr(){ return Math.min(window.devicePixelRatio || 1, 2); }
+  function nearest(i){ for (var d = 0; d < N; d++) { var a = frames[i - d], b = frames[i + d]; if (a && a.ok) return a; if (b && b.ok) return b; } return null; }
+  function cover(x, im, w, h){ var s = Math.max(w / im.naturalWidth, h / im.naturalHeight), iw = im.naturalWidth * s, ih = im.naturalHeight * s;
+    x.drawImage(im, (w - iw) / 2, (h - ih) / 2, iw, ih); }
+  function paint(){ var im = nearest(want); if (!im) return; if (im === cur) return; cur = im;
+    cover(ctx, im, cv.width, cv.height); if (bg.offsetParent) cover(bx, im, bg.width, bg.height);
+    if (!seen) { seen = true; sec.classList.add('tour-on'); } }
+  function tick(){ raf = 0; var r = track.getBoundingClientRect(), span = r.height - window.innerHeight;
+    var p = Math.max(0, Math.min(1, -r.top / span));
+    want = Math.min(N - 1, Math.round(p * (N - 1)));
+    dip.style.opacity = Math.max(0, 1 - Math.abs(want - CUT + .5) / 4).toFixed(2);
+    bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    caps.forEach(function(el){ var on = p >= +el.dataset.from && p < +el.dataset.to; if (on !== !!shown[el.dataset.from]) { shown[el.dataset.from] = on; el.classList.toggle('on', on); } });
+    paint();
+    if (p > .02 && !sec.dataset.g) { sec.dataset.g = 1; try { gtag('event', 'tour_start'); } catch(e) {} }
+    if (p > .97 && !sec.dataset.e) { sec.dataset.e = 1; try { gtag('event', 'tour_complete'); } catch(e) {} } }
+  function onScroll(){ if (!raf) raf = requestAnimationFrame(tick); }
+  new IntersectionObserver(function(es){ if (es[0].isIntersecting) { start(); size(); } }, { rootMargin: '150% 0px' }).observe(sec);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function(){ if (started) size(); onScroll(); });
+  tick();
+})();
 </script>
 </body>
 </html>

@@ -7,10 +7,11 @@
     + '<a class="cbar-main" href="' + (onHome ? '#talk' : 'index.html#talk') + '"><span>Send an enquiry</span></a>';
   document.addEventListener('DOMContentLoaded', function(){
     document.body.appendChild(bar); document.body.classList.add('has-cbar');
-    var hero = document.querySelector('.hero-x'), panel = document.querySelector('.talk-panel');
-    if (!hero && !panel) return;
+    var hero = document.querySelector('.hero-x'), panel = document.querySelector('.talk-panel'), tour = document.querySelector('.tour-track');
+    if (!hero && !panel && !tour) return;
     function upd(){ var inHero = hero && window.scrollY < hero.offsetHeight * 0.7, inPanel = false;
       if (panel) { var r = panel.getBoundingClientRect(); inPanel = r.top < window.innerHeight * 0.85 && r.bottom > 80; }
+      if (tour) { var t = tour.getBoundingClientRect(); if (t.top < window.innerHeight * 0.5 && t.bottom > window.innerHeight * 0.6) inPanel = true; }
       bar.classList.toggle('cbar-hide', !!(inHero || inPanel)); }
     upd(); window.addEventListener('scroll', upd, {passive: true});
   });
