@@ -47,10 +47,12 @@
     }
 
     /* ── long sections: first paragraph shown, the rest behind "Read more" (text stays on the page) ── */
-    var body = document.querySelector('main.lp-body');
+    var body = document.querySelector('main.lp-body, .article-body'), art = body && body.classList.contains('article-body');
     if (body) [].forEach.call(body.querySelectorAll(':scope > h2'), function(h){
       var ps = [], n = h.nextElementSibling;
-      while (n && n.tagName === 'P') { ps.push(n); n = n.nextElementSibling; }
+      /* practice pages fold extra paragraphs; articles fold everything after the key sentence up to the next heading */
+      while (n && (art ? n.tagName !== 'H2' && !n.classList.contains('glance') : n.tagName === 'P')) { ps.push(n); n = n.nextElementSibling; }
+      if (ps.length < 2 || !ps[0].classList.contains('lead-pt') && art) return;
       if (ps.length < 2) return;
       var box = document.createElement('div'); box.className = 'more'; box.id = h.id + '-more';
       ps[0].after(box); ps.slice(1).forEach(function(p){ box.appendChild(p); });
@@ -60,6 +62,13 @@
       b.addEventListener('click', function(){ var on = box.classList.toggle('is-open');
         b.setAttribute('aria-expanded', on); b.textContent = on ? 'Show less' : 'Read more';
         if (on) ev('read_more', {section: h.textContent.slice(0, 60), page: location.pathname}); });
+    });
+
+    /* ── phones: service cards show two lines; tap a card for the rest ── */
+    if (window.matchMedia('(max-width: 640px)').matches) [].forEach.call(document.querySelectorAll('.lp-service'), function(c){
+      c.setAttribute('tabindex', '0'); c.setAttribute('role', 'button'); c.setAttribute('aria-expanded', 'false');
+      function t(){ var on = c.classList.toggle('open'); c.setAttribute('aria-expanded', on); }
+      c.addEventListener('click', t); c.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } });
     });
 
     /* ── progress + current section ── */
