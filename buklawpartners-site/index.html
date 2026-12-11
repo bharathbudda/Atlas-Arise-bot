@@ -67,8 +67,10 @@
   "areaServed": { "@type": "State", "name": "Andhra Pradesh" },
   "serviceType": ["Property Law","Civil Litigation","Constitutional Law","Debt Recovery","Commercial Litigation","Startup Legal Counsel","IBC/NCLT","Arbitration","Revenue Law"],
   "founder": [
-    { "@type": "Person", "name": "Budda Udaya Kumar", "jobTitle": "Founding & Senior Partner" },
-    { "@type": "Person", "name": "Bharath Budda", "jobTitle": "Advocate" }
+    { "@type": "Person", "name": "Budda Udaya Kumar", "jobTitle": "Founding & Senior Partner" }
+  ],
+  "employee": [
+    { "@type": "Person", "name": "Bharath Budda", "jobTitle": "Partner" }
   ]
 }
 </script>
@@ -845,6 +847,21 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .cg-tile b, .cg-a b { font-size: 1.5rem; }
 }
 @media (prefers-reduced-motion: reduce) { .cg-tile img { transition: none; transform: none !important; } }
+
+/* team profiles v2 */
+#people .junior-associates-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+#people .junior-card { text-align: left; padding: 1.25rem; display: flex; flex-direction: column; }
+#people .jc-head { display: flex; align-items: center; gap: .85rem; margin-bottom: .85rem; }
+#people .junior-card .avatar-wrap { margin: 0; flex-shrink: 0; }
+#people .junior-name { font-size: 1.05rem; }
+#people .junior-badge { margin-bottom: 0; }
+#people .junior-bio, #people .sa-bio { font-size: .82rem; line-height: 1.65; color: rgba(232,213,163,0.86); margin: 0 0 .9rem; }
+#people .jc-tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: auto; }
+#people .jc-tag { font-family: 'JetBrains Mono', monospace; font-size: .6rem; letter-spacing: .06em; text-transform: uppercase; color: #E3C77A; border: 1px solid rgba(201,168,76,.4); border-radius: 100px; padding: .2rem .55rem; }
+#people .senior-associate-card { display: flex; flex-direction: column; }
+#people .partner-bio + .partner-bio { margin-top: .5rem; }
+@media (max-width: 600px) { #people .junior-associates-grid { grid-template-columns: 1fr; } }
+#people .partner-bio, #people .sa-bio, #people .junior-bio { text-align: left; hyphens: manual; }
 </style>
 <link rel="stylesheet" href="assets/disclaimer.css">
 <link rel="stylesheet" href="assets/premium.css">
@@ -1191,15 +1208,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   <div class="section-wrap">
     <div class="section-tag">The Advocates</div>
     <h2 class="section-title light">The Advocates</h2>
-    <p class="section-lead light">Two founding partners and seven advocates, working together from VV Plaza in Tirupati.</p>
+    <p class="section-lead light">Two partners, two senior associates and five associates, working from VV Plaza in Tirupati.</p>
 
-    <!-- FOUNDING PARTNERS -->
+    <!-- PARTNERS -->
     <div class="partners-grid">
       <div class="partner-card">
         <div class="partner-portrait"><img src="photos/udaya-kumar.jpg" alt="Budda Udaya Kumar" width="780" height="1040" loading="lazy"></div>
         <h3>Budda Udaya Kumar</h3>
         <div class="partner-title">Founding &amp; Senior Partner · In practice since 1995</div>
-        <p class="partner-bio">Budda Udaya Kumar has practised since 1995 in constitutional and civil litigation before the High Court of Andhra Pradesh. The practice spans writ petitions, civil appeals, and property matters, with a focus on procedural law and complex fact patterns, and covers the High Court at Amaravati, the DRT at Hyderabad, and district courts across AP.</p>
+        <p class="partner-bio">Budda Udaya Kumar has practised since 1995 in constitutional and civil litigation before the High Court of Andhra Pradesh, the Debt Recovery Tribunal at Hyderabad and district courts across the State. The practice centres on procedural law and on matters with long documentary records.</p>
+        <p class="partner-bio">At the High Court, the work covers writ petitions against revenue and administrative orders, civil appeals and revisions, and applications for stay and injunction. Before the Debt Recovery Tribunal, it covers securitisation applications under the SARFAESI Act. Land acquisition work includes objections to notifications and references on compensation, and the trial court work extends to execution of decrees.</p>
         <div class="expertise-label">Areas of Practice</div>
         <div class="partner-tags">
           <span class="tag-rect">High Court Writ Petitions</span>
@@ -1215,9 +1233,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
       <div class="partner-card">
         <div class="partner-portrait"><img src="photos/bharath-budda.jpg" alt="Bharath Budda" width="780" height="1040" loading="lazy"></div>
         <h3>Bharath Budda</h3>
-        <div class="partner-title">Founding Partner &amp; Advocate · High Court of A.P.</div>
-        <p class="partner-bio">Bharath Budda is a litigation advocate and legal technologist with a practice covering civil and commercial litigation, title disputes, revenue matters, and administrative law across the High Court of Andhra Pradesh, district courts in Tirupati, and the NCLT. His work spans constitutional challenges, insolvency and IBC proceedings, intellectual property, and arbitration.</p>
-        <p class="partner-bio" style="margin-top:0.75rem;">Prior to BUK Law Partners, Bharath was an Associate (Strategic Initiatives) at Spice Route Legal, Bengaluru. He is co-founder of LegalE Innovation Pvt. Ltd., an AI-driven litigation management platform, advises startups on IP and commercial structuring, and works as a legal analyst for Solomonic, a UK-based litigation analytics platform.</p>
+        <div class="partner-title">Partner · Advocate, High Court of A.P.</div>
+        <p class="partner-bio">Bharath Budda practises civil and commercial litigation before the High Court of Andhra Pradesh, the district courts at Tirupati and the National Company Law Tribunal. The litigation covers title and revenue disputes, writ petitions on administrative and constitutional questions, insolvency proceedings under the IBC, intellectual property and arbitration.</p>
+        <p class="partner-bio">He also handles the firm’s advisory and startup work: title opinions and property due diligence, incorporation, founder and shareholder agreements, protection of trademarks and copyright, and commercial contracts.</p>
         <div class="expertise-label">Areas of Practice</div>
         <div class="partner-tags">
           <span class="tag-rect">Civil &amp; Commercial Litigation</span>
@@ -1226,9 +1244,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
           <span class="tag-rect">Constitutional Law</span>
           <span class="tag-rect">Arbitration</span>
           <span class="tag-rect">Intellectual Property</span>
-          <span class="tag-rect">Startup Legal Counsel</span>
+          <span class="tag-rect">Startup &amp; Advisory</span>
           <span class="tag-rect">Revenue Law</span>
-          <span class="tag-rect">Legal Technology</span>
         </div>
         <div class="partner-edu">
           <p>MSc Social Innovation &amp; Entrepreneurship, London School of Economics (2022–23) · LLM (Laws), Queen Mary University of London (Distinction, 2017–18) · BA LLB (Hons.), O.P. Jindal Global University (2012–17) · Enrolled with the Bar Council of Andhra Pradesh, AP/2224/2018</p>
@@ -1250,12 +1267,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
             <div class="sa-title-row"><span class="sa-title">Senior Associate</span><span class="sa-exp">20+ Years</span></div>
           </div>
         </div>
-        <div class="sa-expertise">Civil litigation, property matters, trial court proceedings and revenue law across Chittoor District. With the firm for two decades.</div>
+        <p class="sa-bio">A. Venkatesulu has worked with the firm for over two decades on civil and property litigation in the trial courts of the Tirupati region. The work covers suits for declaration of title, possession, injunction and partition, the recording of evidence at trial, and proceedings before revenue authorities on patta, mutation and survey questions.</p>
+        <div class="jc-tags"><span class="jc-tag">Title &amp; Partition Suits</span><span class="jc-tag">Trial Proceedings</span><span class="jc-tag">Revenue Matters</span><span class="jc-tag">Injunctions</span></div>
       </div>
       <div class="senior-associate-card">
         <div class="sa-top">
           <div class="avatar-wrap" style="margin-bottom:0;flex-shrink:0;">
-            
             <div class="avatar-fallback avatar-md">TK</div>
           </div>
           <div class="sa-info">
@@ -1263,7 +1280,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
             <div class="sa-title-row"><span class="sa-title">Senior Associate</span><span class="sa-exp">10+ Years</span></div>
           </div>
         </div>
-        <div class="sa-expertise">Civil suits, execution proceedings, family law matters and local court representation in Tirupati. In practice for over ten years.</div>
+        <p class="sa-bio">T. Kiran Kumar practises civil and family law before the courts at Tirupati. The work covers civil suits and their execution, including execution petitions for possession and recovery of money, and family matters such as maintenance, divorce and custody before the Family Court.</p>
+        <div class="jc-tags"><span class="jc-tag">Civil Suits</span><span class="jc-tag">Execution</span><span class="jc-tag">Family Law</span><span class="jc-tag">Local Courts</span></div>
       </div>
     </div>
 
@@ -1271,34 +1289,29 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     <div class="tier-divider"><span class="tier-label">Associates</span></div>
     <div class="junior-associates-grid">
       <div class="junior-card">
-        <div class="avatar-wrap"><div class="avatar-fallback avatar-sm">KP</div></div>
-        <div class="junior-name">K. Pramod Kumar Reddy</div>
-        <div class="junior-badge">Associate · 2+ Yrs</div>
-        <div class="junior-expertise">Civil litigation, property disputes and revenue court matters.</div>
+        <div class="jc-head"><div class="avatar-wrap"><div class="avatar-fallback avatar-sm">KP</div></div><div><div class="junior-name">K. Pramod Kumar Reddy</div><div class="junior-badge">Associate · 2+ Yrs</div></div></div>
+        <p class="junior-bio">Civil and property litigation at Tirupati: suits for title and injunction, preparation of pleadings and filings, and appearances before revenue authorities.</p>
+        <div class="jc-tags"><span class="jc-tag">Civil</span><span class="jc-tag">Property</span><span class="jc-tag">Revenue</span></div>
       </div>
       <div class="junior-card">
-        <div class="avatar-wrap"><img class="avatar-img avatar-sm" src="photos/tejaswi-sreenivas.jpg" alt="Suda Tejaswi Sreenivas" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="avatar-fallback avatar-sm" style="display:none">ST</div></div>
-        <div class="junior-name">Suda Tejaswi Sreenivas</div>
-        <div class="junior-badge">Associate · 2+ Yrs</div>
-        <div class="junior-expertise">Commercial contracts, civil suits and trial court advocacy.</div>
+        <div class="jc-head"><div class="avatar-wrap"><img class="avatar-img avatar-sm" src="photos/tejaswi-sreenivas.jpg" alt="Suda Tejaswi Sreenivas" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="avatar-fallback avatar-sm" style="display:none">ST</div></div><div><div class="junior-name">Suda Tejaswi Sreenivas</div><div class="junior-badge">Associate · 2+ Yrs</div></div></div>
+        <p class="junior-bio">Commercial contracts and civil suits: drafting and review of agreements, and the conduct of suits at trial, from pleadings and interlocutory applications to evidence.</p>
+        <div class="jc-tags"><span class="jc-tag">Contracts</span><span class="jc-tag">Civil Suits</span><span class="jc-tag">Trial Work</span></div>
       </div>
       <div class="junior-card">
-        <div class="avatar-wrap"><img class="avatar-img avatar-sm" src="photos/venkat-sai.jpg" alt="Majjiga Venkat Sai" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="avatar-fallback avatar-sm" style="display:none">MV</div></div>
-        <div class="junior-name">Majjiga Venkat Sai</div>
-        <div class="junior-badge">Associate · 2+ Yrs</div>
-        <div class="junior-expertise">Civil and criminal litigation, local court proceedings.</div>
+        <div class="jc-head"><div class="avatar-wrap"><img class="avatar-img avatar-sm" src="photos/venkat-sai.jpg" alt="Majjiga Venkat Sai" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="avatar-fallback avatar-sm" style="display:none">MV</div></div><div><div class="junior-name">Majjiga Venkat Sai</div><div class="junior-badge">Associate · 2+ Yrs</div></div></div>
+        <p class="junior-bio">Civil and criminal matters before the courts at Tirupati: bail applications, appearances in criminal trials, and civil suits at the filing, interim and evidence stages.</p>
+        <div class="jc-tags"><span class="jc-tag">Criminal</span><span class="jc-tag">Bail</span><span class="jc-tag">Civil</span></div>
       </div>
       <div class="junior-card">
-        <div class="avatar-wrap"><img class="avatar-img avatar-sm" src="photos/muni-sekhar.jpg" alt="T. Muni Sekhar" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="avatar-fallback avatar-sm" style="display:none">TM</div></div>
-        <div class="junior-name">T. Muni Sekhar</div>
-        <div class="junior-badge">Associate · 2+ Yrs</div>
-        <div class="junior-expertise">Property law, revenue matters and documentation work.</div>
+        <div class="jc-head"><div class="avatar-wrap"><img class="avatar-img avatar-sm" src="photos/muni-sekhar.jpg" alt="T. Muni Sekhar" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="avatar-fallback avatar-sm" style="display:none">TM</div></div><div><div class="junior-name">T. Muni Sekhar</div><div class="junior-badge">Associate · 2+ Yrs</div></div></div>
+        <p class="junior-bio">Property documentation and revenue work: sale, gift and settlement deeds, collection of encumbrance certificates and revenue records for title review, and mutation and patta applications.</p>
+        <div class="jc-tags"><span class="jc-tag">Documentation</span><span class="jc-tag">Title Review</span><span class="jc-tag">Revenue Records</span></div>
       </div>
       <div class="junior-card">
-        <div class="avatar-wrap"><img class="avatar-img avatar-sm" src="photos/yaswanth-reddy.jpg" alt="A. Yaswanth Kumar Reddy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="avatar-fallback avatar-sm" style="display:none">YR</div></div>
-        <div class="junior-name">A. Yaswanth Kumar Reddy</div>
-        <div class="junior-badge">Associate · 1 Yr</div>
-        <div class="junior-expertise">Civil and property matters.</div>
+        <div class="jc-head"><div class="avatar-wrap"><img class="avatar-img avatar-sm" src="photos/yaswanth-reddy.jpg" alt="A. Yaswanth Kumar Reddy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="avatar-fallback avatar-sm" style="display:none">YR</div></div><div><div class="junior-name">A. Yaswanth Kumar Reddy</div><div class="junior-badge">Associate · 1 Yr</div></div></div>
+        <p class="junior-bio">Civil and property matters: legal research, drafting of pleadings, and preparation of documents and records for title review and hearings.</p>
+        <div class="jc-tags"><span class="jc-tag">Civil</span><span class="jc-tag">Property</span><span class="jc-tag">Research</span></div>
       </div>
     </div>
   </div>
@@ -1338,7 +1351,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
         </div>
       </div>
       <div class="startup-right">
-        <p>Bharath Budda advises founders on company structure, IP and commercial contracts. He has co-founded a legal technology company and advised early-stage ventures on corporate strategy and commercial structuring.</p>
+        <p>Bharath Budda handles the firm’s startup work: company structure, intellectual property and commercial contracts.</p>
         <p>The startup practice covers incorporation in Andhra Pradesh, first institutional contracts, protection of intellectual property and commercial disputes.</p>
         <p>The startup practice covers the pre-incorporation stage, the seed stage and early commercial operations, on matters ranging from <strong>MoU drafting and equity structuring</strong> to regulatory compliance and investor-facing due diligence.</p>
         <div class="su-ctas"><a href="?matter=startup#talk" data-kind="startup" class="btn-primary work-ask">Enquiry form</a><a href="startup-legal-services-ap.html" class="su-more">See the full startup practice →</a></div>
