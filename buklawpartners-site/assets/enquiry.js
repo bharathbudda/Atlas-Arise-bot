@@ -17,19 +17,21 @@
       f.querySelectorAll('.mb-chip[data-for]').forEach(function(c){ c.hidden = !!k && c.dataset.for.split(' ').indexOf(k) < 0; }); }
     function go(n, quiet){ step = n; if (n <= base) base = 0;
       steps.forEach(function(x){ x.classList.toggle('is-on', +x.dataset.step === n); });
-      cnt.textContent = 'Step ' + (n - base) + ' of ' + (4 - base);
+      cnt.textContent = 4 - base === 1 ? 'Last step' : 'Step ' + (n - base) + ' of ' + (4 - base);
       bar.style.width = Math.round((n - base) / (4 - base) * 100) + '%';
       back.hidden = n === 1;
       if (n === 4) summary();
       if (quiet) return;
-      var top = f.getBoundingClientRect().top; if (top < 70 || top > window.innerHeight * 0.6) window.scrollTo({top: window.scrollY + top - 130, behavior: 'smooth'});
+      var sh = f.closest('.sheet-panel');
+      if (sh) sh.scrollTo({top: 0, behavior: 'smooth'});
+      else { var top = f.getBoundingClientRect().top; if (top < 70 || top > window.innerHeight * 0.6) window.scrollTo({top: window.scrollY + top - 130, behavior: 'smooth'}); }
       var first = f.querySelector('.mb-step.is-on legend'); if (first) { first.setAttribute('tabindex', '-1'); first.focus({preventScroll: true}); }
       ev('enquiry_step', {step: n, kind: f.dataset.k || '', page: location.pathname}); }
     function pick(name, v, k){ f.elements[name].value = v;
       f.querySelectorAll('.mb-chip[data-set="' + name + '"]').forEach(function(c){ c.classList.toggle('on', c.dataset.val === v); c.setAttribute('aria-pressed', c.dataset.val === v); });
       if (name === 'kind') { f.dataset.k = k; filter(); } }
-    function msg(){ var L = ['Hello, I would like to make an enquiry through buklawpartners.com.', '',
-        'Need: ' + val('kind'), 'About: ' + val('matter'), 'Stage: ' + val('stage')];
+    function msg(){ var L = ['Hello, I would like to make an enquiry through buklawpartners.com.', ''];
+      [['Need', 'kind'], ['About', 'matter'], ['Situation', 'stage']].forEach(function(r){ if (val(r[1])) L.push(r[0] + ': ' + val(r[1])); });
       if (val('message')) L.push('Note: ' + val('message'));
       if (f.dataset.anchor === 'ask') L.push('Page: ' + document.title.split('|')[0].trim());
       L.push('', 'Name: ' + val('name'), 'Mobile: ' + val('phone'));
@@ -71,10 +73,18 @@
       }
     });
     f._preset = preset;
+    // hero situation picker: one tap fills the situation and goes straight to name and number
+    f._situ = function(t){
+      if (t) { pick('stage', t); base = 3; go(4, true); }
+      else if (f.dataset.preset) { base = 0; preset(f.dataset.preset, true); }
+      else { base = 0; go(1, true); }
+      ev('enquiry_start', {via: t ? 'situation' : 'something_else', page: location.pathname}); };
     var anchor = document.getElementById(f.dataset.anchor || 'ask') || f;
     // "ask" buttons anywhere on the page preset the form and bring it into view
     document.addEventListener('click', function(e){ var a = e.target.closest('a[data-kind]'); if (!a) return;
-      e.preventDefault(); preset(a.dataset.kind); anchor.scrollIntoView({behavior: 'smooth'});
+      e.preventDefault(); preset(a.dataset.kind);
+      if (window.bukOpenAsk && f.closest('.sheet')) { window.bukOpenAsk(); return; }
+      anchor.scrollIntoView({behavior: 'smooth'});
       try { history.replaceState(null, '', '#' + anchor.id); } catch(x) {} });
     var mt = null; try { mt = new URLSearchParams(location.search).get('matter'); } catch(x) {}
     if (!(mt && preset(mt)) && f.dataset.preset) preset(f.dataset.preset, true);

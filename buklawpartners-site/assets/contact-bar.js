@@ -7,7 +7,7 @@
     + '<a class="cbar-main" href="' + (onHome ? '#talk' : (document.getElementById('ask') ? '#ask' : 'index.html#talk')) + '"><span>Send an enquiry</span></a>';
   document.addEventListener('DOMContentLoaded', function(){
     document.body.appendChild(bar); document.body.classList.add('has-cbar');
-    var hero = document.querySelector('.hero-x, .ph'), panel = document.querySelector('.talk-panel, .ask-card'), tour = document.querySelector('.tour-track');
+    var hero = document.querySelector('.hero-x, .ph'), panel = document.querySelector('.talk-panel, .cta-end, .ask-band'), tour = document.querySelector('.tour-track');
     if (!hero && !panel && !tour) return;
     function upd(){ var inHero = hero && window.scrollY < hero.offsetHeight * 0.7, inPanel = false;
       if (panel) { var r = panel.getBoundingClientRect(); inPanel = r.top < window.innerHeight * 0.85 && r.bottom > 80; }
