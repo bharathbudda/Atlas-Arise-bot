@@ -4,7 +4,7 @@
   var bar = document.createElement('nav'); bar.className = 'cbar'; bar.setAttribute('aria-label', 'Contact the office');
   bar.innerHTML = '<a href="tel:+917337079411"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h3.5l2 5-2.4 1.5a11.5 11.5 0 0 0 5.9 5.9l1.5-2.4 5 2v3.5a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3 5.5a2 2 0 0 1 2-2z"/></svg><span>Call</span></a>'
     + '<a href="' + wa + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8.5 8.5 0 1 1 8 18.8z"/></svg><span>WhatsApp</span></a>'
-    + '<a class="cbar-main" href="' + (onHome ? '#talk' : (document.getElementById('ask') ? '#ask' : 'index.html#talk')) + '"><span>Send an enquiry</span></a>';
+    + '<a class="cbar-main" href="' + (onHome ? '#talk' : (document.getElementById('ask') ? '#ask' : 'index.html#talk')) + '"><span>Enquiry form</span></a>';
   document.addEventListener('DOMContentLoaded', function(){
     document.body.appendChild(bar); document.body.classList.add('has-cbar');
     var hero = document.querySelector('.hero-x, .ph'), panel = document.querySelector('.talk-panel, .cta-end, .ask-band'), tour = document.querySelector('.tour-track');

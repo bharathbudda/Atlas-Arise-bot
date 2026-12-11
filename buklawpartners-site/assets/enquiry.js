@@ -31,7 +31,7 @@
       f.querySelectorAll('.mb-chip[data-set="' + name + '"]').forEach(function(c){ c.classList.toggle('on', c.dataset.val === v); c.setAttribute('aria-pressed', c.dataset.val === v); });
       if (name === 'kind') { f.dataset.k = k; filter(); } }
     function msg(){ var L = ['Hello, I would like to make an enquiry through buklawpartners.com.', ''];
-      [['Need', 'kind'], ['About', 'matter'], ['Situation', 'stage']].forEach(function(r){ if (val(r[1])) L.push(r[0] + ': ' + val(r[1])); });
+      [['Need', 'kind'], ['About', 'matter'], ['Topic', 'stage']].forEach(function(r){ if (val(r[1])) L.push(r[0] + ': ' + val(r[1])); });
       if (val('message')) L.push('Note: ' + val('message'));
       if (f.dataset.anchor === 'ask') L.push('Page: ' + document.title.split('|')[0].trim());
       L.push('', 'Name: ' + val('name'), 'Mobile: ' + val('phone'));
