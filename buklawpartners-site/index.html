@@ -823,7 +823,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .cg-facts .ic { color: var(--gold); width: 16px; height: 16px; }
 .cg-grid { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: 250px; gap: 14px; }
 .cg-tile { position: relative; margin: 0; overflow: hidden; border-radius: 18px; background: #0d2a4d; box-shadow: 0 30px 60px -35px rgba(0,0,0,.8); }
-.cg-a { grid-column: span 7; grid-row: span 2; } .cg-b { grid-column: span 5; } .cg-c { grid-column: span 5; } .cg-d { grid-column: span 6; } .cg-e { grid-column: span 6; }
+.cg-a { grid-column: span 7; grid-row: span 2; } .cg-b { grid-column: span 5; } .cg-f { grid-column: span 5; } .cg-c, .cg-d, .cg-e { grid-column: span 4; }
 .cg-tile picture, .cg-tile img { display: block; width: 100%; height: 100%; }
 .cg-tile img { object-fit: cover; transform: scale(1.02); transition: transform 1.2s cubic-bezier(.2,.7,.2,1), filter .6s; filter: saturate(.92); }
 .cg-tile:hover img { transform: scale(1.07); filter: saturate(1); }
@@ -1075,12 +1075,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     </div>
     <div class="cg-grid" tabindex="0" role="region" aria-label="Photos of the chambers">
     <figure class="cg-tile cg-a reveal">
-      <picture><source type="image/webp" srcset="photos/chambers/library-640.webp 640w, photos/chambers/library-1100.webp 1100w" sizes="(max-width: 860px) 84vw, 50vw"><img src="photos/chambers/library-1100.jpg" width="1100" height="880" loading="lazy" decoding="async" alt="Glass-fronted bookcases of law reports beside a desk in the BUK Law Partners office, Tirupati"></picture>
-      <figcaption><span class="cg-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-book-open"/></svg></span><span><b>The library</b><small>Statutes, law reports and commentaries.</small></span></figcaption>
+      <picture><source type="image/webp" srcset="photos/chambers/library-640.webp 640w, photos/chambers/library-1100.webp 1100w" sizes="(max-width: 860px) 84vw, 50vw"><img src="photos/chambers/library-1100.jpg" width="1100" height="1100" loading="lazy" decoding="async" alt="The law library at BUK Law Partners, Tirupati: wall-to-wall glass-fronted cabinets of law reports and digests, with a sofa and reading chairs"></picture>
+      <figcaption><span class="cg-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-book-open"/></svg></span><span><b>The library</b><small>Law reports, digests, statutes and commentaries.</small></span></figcaption>
     </figure>
     <figure class="cg-tile cg-b reveal">
-      <picture><source type="image/webp" srcset="photos/chambers/senior-640.webp 640w, photos/chambers/senior-1100.webp 1100w" sizes="(max-width: 860px) 84vw, 50vw"><img src="photos/chambers/senior-1100.jpg" width="1100" height="1100" loading="lazy" decoding="async" alt="The senior advocate’s desk with case files and visitor chairs"></picture>
+      <picture><source type="image/webp" srcset="photos/chambers/senior-640.webp 640w, photos/chambers/senior-1100.webp 1100w" sizes="(max-width: 860px) 84vw, 50vw"><img src="photos/chambers/senior-1100.jpg" width="1100" height="880" loading="lazy" decoding="async" alt="The senior advocate’s chamber, with glass-fronted bookcases beside the desk"></picture>
       <figcaption><span class="cg-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-scale"/></svg></span><span><b>The senior chamber</b><small>The senior advocate’s chamber.</small></span></figcaption>
+    </figure>
+    <figure class="cg-tile cg-f reveal">
+      <picture><source type="image/webp" srcset="photos/chambers/consult-640.webp 640w, photos/chambers/consult-1100.webp 1100w" sizes="(max-width: 860px) 84vw, 50vw"><img src="photos/chambers/consult-1100.jpg" width="1100" height="1100" loading="lazy" decoding="async" alt="The consultation desk with case files and visitor chairs"></picture>
+      <figcaption><span class="cg-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-message-square"/></svg></span><span><b>The consultation desk</b><small>Where documents are read through.</small></span></figcaption>
     </figure>
     <figure class="cg-tile cg-c reveal">
       <picture><source type="image/webp" srcset="photos/chambers/conference-640.webp 640w, photos/chambers/conference-1100.webp 1100w" sizes="(max-width: 860px) 84vw, 50vw"><img src="photos/chambers/conference-1100.jpg" width="1100" height="880" loading="lazy" decoding="async" alt="A conference table with chairs in the BUK Law Partners office"></picture>
