@@ -862,10 +862,18 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 #people .partner-bio + .partner-bio { margin-top: .5rem; }
 @media (max-width: 600px) { #people .junior-associates-grid { grid-template-columns: 1fr; } }
 #people .partner-bio, #people .sa-bio, #people .junior-bio { text-align: left; hyphens: manual; }
+
+/* mobile swipe: why-items as stacked cards */
+@media (max-width: 760px) {
+  .why-grid.swipe { border: 0 !important; border-radius: 0 !important; overflow-x: auto !important; }
+  .why-grid.swipe .why-item { flex-direction: column; gap: .5rem; padding: 1.4rem 1.3rem !important; border: 1px solid rgba(201,168,76,.35) !important; border-radius: 16px; }
+  .why-grid.swipe .why-num { font-size: 2rem; min-width: 0; }
+}
 </style>
 <link rel="stylesheet" href="assets/disclaimer.css">
 <link rel="stylesheet" href="assets/premium.css">
 <script src="assets/contact-bar.js" defer></script>
+<link rel="stylesheet" href="assets/swipe.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -996,7 +1004,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     <div class="section-tag">Start Here</div>
     <h2 class="section-title">What brings you <em>here?</em></h2>
     <p class="section-lead">Pick the situation closest to yours, whichever side you are on: a dispute, a decision you are about to make, or a business you are building. Each one leads to a checklist, a deadline calculator or a plain-language guide.</p>
-    <div class="start-groups">
+    <div class="start-groups swipe" data-label="Where to start">
       <div class="start-group"><h3>Buying property</h3>
         <a class="start-card" href="property-checklist.html?type=flat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span class="sc-t"><strong>I'm buying a flat</strong><span>Build your checklist →</span></span></a>
         <a class="start-card" href="property-checklist.html?type=plot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span class="sc-t"><strong>I'm buying a plot or farm land</strong><span>Build your checklist →</span></span></a>
@@ -1038,7 +1046,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     <div class="section-tag">Areas of work</div>
     <h2 class="section-title">Litigation, advisory <em>and startup work.</em></h2>
     <p class="section-lead">Three kinds of work from one office.</p>
-    <div class="work-grid">
+    <div class="work-grid swipe" data-label="Areas of work">
       <article class="work-card">
         <span class="work-k">01 · Representation</span>
         <h3>In court</h3>
@@ -1073,7 +1081,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
       <p class="cg-s">A working office with its own law library, a senior chamber and a room to sit down together.</p>
       <ul class="cg-facts"><li><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-book-open"/></svg>Law library on site</li><li><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-users"/></svg>Conference room</li><li><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-map-pin"/></svg>RR Colony, Tirupati</li></ul>
     </div>
-    <div class="cg-grid" tabindex="0" role="region" aria-label="Photos of the chambers">
+    <div class="cg-grid swipe" tabindex="0" role="region" aria-label="Photos of the chambers">
     <figure class="cg-tile cg-a reveal">
       <picture><source type="image/webp" srcset="photos/chambers/library-640.webp 640w, photos/chambers/library-1100.webp 1100w" sizes="(max-width: 860px) 84vw, 50vw"><img src="photos/chambers/library-1100.jpg" width="1100" height="1100" loading="lazy" decoding="async" alt="The law library at BUK Law Partners, Tirupati: wall-to-wall glass-fronted cabinets of law reports and digests, with a sofa and reading chairs"></picture>
       <figcaption><span class="cg-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-book-open"/></svg></span><span><b>The library</b><small>Law reports, digests, statutes and commentaries.</small></span></figcaption>
@@ -1138,7 +1146,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     <div class="section-tag">Practice Areas</div>
     <h2 class="section-title light">What the firm handles</h2>
     <p class="section-lead light">Nine areas, most of them anchored in land, money and public law. Each card opens a plain-language page on that area.</p>
-    <div class="practice-grid">
+    <div class="practice-grid swipe" data-label="Practice areas">
       <div class="practice-card"><div class="practice-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 12 4l9 5H3zM5 9v8.5M9.7 9v8.5M14.3 9v8.5M19 9v8.5M3.5 17.5h17M2.5 20.5h19"/></svg></div><h3>Property &amp; Land Law</h3><ul><li>Title disputes &amp; declaration suits</li><li>Ryotwari patta claims &amp; estate abolition</li><li>Encumbrance challenges &amp; title verification</li><li>Revenue court proceedings &amp; mutation disputes</li><li>Registered sale deed challenges &amp; GPA disputes</li></ul>
         <a class='practice-more' href='/property-lawyer-tirupati'>View details →</a></div>
       <div class="practice-card"><div class="practice-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v17M7.5 20.5h9M4.5 7h15M12 5.5l0 0"/><path d="M4.5 7 2 12.5a2.6 2.6 0 0 0 5 0L4.5 7zM19.5 7 17 12.5a2.6 2.6 0 0 0 5 0L19.5 7z"/></svg></div><h3>Constitutional &amp; Administrative Law</h3><ul><li>Writ of Mandamus &amp; Certiorari</li><li>Challenges to government orders &amp; GOs</li><li>Violations of Articles 14, 19, 21 &amp; 300-A</li><li>Implead petitions &amp; caveat proceedings</li><li>Stay applications &amp; interim injunctions</li></ul>
@@ -1180,7 +1188,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     <div class="section-tag">Approach</div>
     <h2 class="section-title">How a matter runs</h2>
     <p class="section-lead">How a matter proceeds, from the first document to the final order.</p>
-    <div class="why-grid">
+    <div class="why-grid swipe sw-narrow" data-label="How the firm works">
       <div class="why-item"><div class="why-num">I</div><div class="why-text"><h4>Case Analysis</h4><p>Each matter begins with a review of the documents and facts, and an assessment of the risks, before any step is taken in court.</p></div></div>
       <div class="why-item"><div class="why-num">II</div><div class="why-text"><h4>Focus on AP Law</h4><p>The firm's practice is rooted in the statutes, government orders and judgments that govern Andhra Pradesh, from the Estates Abolition Act to SARFAESI and beyond.</p></div></div>
       <div class="why-item"><div class="why-num">III</div><div class="why-text"><h4>Interim Relief</h4><p>The early stage of a case often decides what happens to the property or account while it is pending. Applications for stays, temporary injunctions and ad-interim orders are made at that stage where the facts call for them.</p></div></div>
@@ -1259,7 +1267,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
     <!-- SENIOR ASSOCIATES -->
     <div class="tier-divider"><span class="tier-label">Senior Associates</span></div>
-    <div class="senior-associates-grid">
+    <div class="senior-associates-grid swipe" data-label="Senior associates">
       <div class="senior-associate-card">
         <div class="sa-top">
           <div class="avatar-wrap" style="margin-bottom:0;flex-shrink:0;">
@@ -1291,7 +1299,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
     <!-- ASSOCIATES -->
     <div class="tier-divider"><span class="tier-label">Associates</span></div>
-    <div class="junior-associates-grid">
+    <div class="junior-associates-grid swipe" data-label="Associates">
       <div class="junior-card">
         <div class="jc-head"><div class="avatar-wrap"><div class="avatar-fallback avatar-sm">KP</div></div><div><div class="junior-name">K. Pramod Kumar Reddy</div><div class="junior-badge">Associate · 2+ Yrs</div></div></div>
         <p class="junior-bio">Civil and property litigation at Tirupati: suits for title and injunction, preparation of pleadings and filings, and appearances before revenue authorities.</p>
@@ -1327,7 +1335,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     <div class="section-tag">Courts &amp; Tribunals</div>
     <h2 class="section-title">Where the firm appears</h2>
     <p class="section-lead">From the district courts in Tirupati to the High Court at Amaravati and the tribunals in Hyderabad.</p>
-    <div class="courts-grid">
+    <div class="courts-grid swipe" data-label="Courts and tribunals">
       <div class="court-card"><div class="court-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 12 4l9 5H3zM5 9v8.5M9.7 9v8.5M14.3 9v8.5M19 9v8.5M3.5 17.5h17M2.5 20.5h19"/></svg></div><h3>High Court of Andhra Pradesh</h3><div class="court-location">Amaravati</div><ul><li>Writ Petitions (Article 226)</li><li>Civil Appeals &amp; CMAs</li><li>Letters Patent Appeals</li><li>Civil Revision Petitions</li></ul></div>
       <div class="court-card"><div class="court-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 12 4l9 5H3zM5.5 9v8M10 9v8M14 9v8M18.5 9v8M3 17h18M2.5 20.5h19"/><circle cx="12" cy="6.8" r="0.9"/></svg></div><h3>Debt Recovery Tribunal</h3><div class="court-location">Hyderabad</div><ul><li>SA Proceedings</li><li>Recovery Applications</li><li>Securitisation Matters</li><li>DRAT Appeals</li></ul></div>
       <div class="court-card"><div class="court-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v17M7.5 20.5h9M4.5 7h15M12 5.5l0 0"/><path d="M4.5 7 2 12.5a2.6 2.6 0 0 0 5 0L4.5 7zM19.5 7 17 12.5a2.6 2.6 0 0 0 5 0L19.5 7z"/></svg></div><h3>District &amp; Sub-ordinate Courts</h3><div class="court-location">Tirupati &amp; Chittoor District</div><ul><li>Civil Suits &amp; OS matters</li><li>Family Court proceedings</li><li>Execution proceedings</li><li>Criminal matters</li></ul></div>
@@ -1345,7 +1353,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
       <div>
         <div class="section-tag">For Founders &amp; Businesses</div>
         <h2 class="section-title light">Startup Legal Counsel in Andhra Pradesh</h2>
-        <div class="startup-services">
+        <div class="startup-services swipe sw-narrow" data-label="Startup services">
           <div class="startup-card"><div class="s-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8.5 7h2M13.5 7h2M8.5 10.5h2M13.5 10.5h2M8.5 14h2M13.5 14h2M10.5 21v-3.5h3V21"/></svg></div><h4>Company Incorporation</h4><p>Private limited, LLP, OPC, structure advice and registration support.</p></div>
           <div class="startup-card"><div class="s-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5M8.5 17.5l5.6-5.6 1.6 1.6-5.6 5.6H8.5z"/></svg></div><h4>Founder Agreements</h4><p>Shareholder agreements, vesting schedules, co-founder dispute resolution.</p></div>
           <div class="startup-card"><div class="s-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.1v.1h5v-.1c0-.8.4-1.6 1.1-2.1A6 6 0 0 0 12 3z"/></svg></div><h4>IP Protection</h4><p>Trademark filing, copyright, trade secrets, IP assignment clauses.</p></div>
@@ -1708,5 +1716,6 @@ function loadChambersMap(){
   box.innerHTML = '<iframe title="Map: BUK Law Partners, VV Plaza, Tirupati" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=13.636471,79.4198234&z=17&output=embed"></iframe>';
 }
 </script>
+<script src="assets/swipe.js" defer></script>
 </body>
 </html>

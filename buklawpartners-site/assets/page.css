@@ -414,3 +414,13 @@ body > .related { max-width: var(--pw) !important; padding-left: var(--pg) !impo
 .gl2 .gl2-step p { font-size: .95rem !important; line-height: 1.45 !important; }
 .gl2 .gl2-pts p { font-size: .98rem !important; line-height: 1.45 !important; }
 @media (max-width: 640px) { .gl2 .gl2-h { font-size: 1.32rem !important; } }
+
+/* service cards in mobile swipe rows: full text, no tap-to-expand */
+@media (max-width: 760px) {
+  .lp-services.swipe .lp-service { cursor: default !important; padding: 1.15rem 1.15rem 1.25rem !important; display: block !important; }
+  .lp-services.swipe .lp-service .svc-ic { margin: 0 0 .75rem !important; }
+  .lp-services.swipe .lp-service h3 { margin-top: 0 !important; }
+  .lp-services.swipe .lp-service p { display: block !important; -webkit-line-clamp: unset !important; overflow: visible !important; }
+  .lp-services.swipe .lp-service h3::after { content: none !important; }
+  .related-links.swipe > a { flex-basis: 74% !important; }
+}

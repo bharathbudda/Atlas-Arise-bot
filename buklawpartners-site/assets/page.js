@@ -64,13 +64,6 @@
         if (on) ev('read_more', {section: h.textContent.slice(0, 60), page: location.pathname}); });
     });
 
-    /* ── phones: service cards show two lines; tap a card for the rest ── */
-    if (window.matchMedia('(max-width: 640px)').matches) [].forEach.call(document.querySelectorAll('.lp-service'), function(c){
-      c.setAttribute('tabindex', '0'); c.setAttribute('role', 'button'); c.setAttribute('aria-expanded', 'false');
-      function t(){ var on = c.classList.toggle('open'); c.setAttribute('aria-expanded', on); }
-      c.addEventListener('click', t); c.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } });
-    });
-
     /* ── progress + current section ── */
     var bar = document.querySelector('.pg-progress i'), raf = 0, cur = -1;
     var groups = [].slice.call(document.querySelectorAll('.ph-jump a, .toc a'));

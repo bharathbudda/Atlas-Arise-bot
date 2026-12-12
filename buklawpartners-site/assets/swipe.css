@@ -1,0 +1,39 @@
+/* Shared mobile swipe rows: one pattern for every card row on the site.
+   Desktop keeps each container's own grid; at phone width the row scrolls
+   sideways with snap, a peek of the next card, and position dots. */
+@media (max-width: 760px) {
+  .swipe {
+    display: flex !important; flex-wrap: nowrap !important; grid-template-columns: none !important;
+    overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding-inline: var(--sw-l, 1.25rem);
+    gap: 12px !important;
+    margin-left: calc(-1 * var(--sw-l, 1.25rem)) !important; margin-right: calc(-1 * var(--sw-r, 1.25rem)) !important;
+    padding: 4px var(--sw-r, 1.25rem) 6px var(--sw-l, 1.25rem) !important;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .swipe::-webkit-scrollbar { display: none; }
+  .swipe > * { flex: 0 0 var(--sw-w, 84%) !important; max-width: none !important; min-width: 0; margin: 0 !important; scroll-snap-align: start !important; transform: none; }
+  .swipe > [hidden], .swipe > .is-hidden { display: none !important; }
+  .swipe.sw-narrow { --sw-w: 72%; }
+  .swipe.sw-wide { --sw-w: 88%; }
+  .swipe-dots { display: flex; justify-content: center; align-items: center; gap: 6px; margin: .6rem 0 0; color: var(--sw-dot, #7A5E14); }
+  .swipe-dots i { display: block; width: 6px; height: 6px; border-radius: 3px; background: currentColor; opacity: .3; transition: width .25s, opacity .25s; }
+  .swipe-dots i.on { width: 20px; opacity: 1; }
+  .swipe-dots.dark { --sw-dot: #E3C77A; }
+  .swipe-count { font: 600 .62rem/1 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .08em; margin-left: .5rem; color: currentColor; }
+
+  /* footer: link columns side by side instead of one long stack */
+  .footer-grid { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 1.75rem 1.25rem !important; }
+  .footer-grid > :first-child, .footer-grid > :last-child { grid-column: 1 / -1; }
+
+  /* listing pages: compact rows instead of tall cards */
+  .rcard { display: grid !important; grid-template-columns: 92px 1fr; align-items: center; gap: .85rem; padding: .7rem !important; }
+  .rcard img { width: 92px !important; height: 72px !important; object-fit: cover; border-radius: 10px; margin: 0 !important; aspect-ratio: auto !important; }
+  .rcard .b { padding: 0 !important; }
+  .rcard .s { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .insight-card { padding: 1.1rem 1.2rem !important; }
+  .insight-img { width: calc(100% + 2.4rem) !important; margin: -1.1rem -1.2rem 1rem !important; aspect-ratio: 16 / 7 !important; }
+  .insight-card p, .insight-card .insight-excerpt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+}
+@media (min-width: 761px) { .swipe-dots { display: none; } }
+@media (prefers-reduced-motion: reduce) { .swipe { scroll-behavior: auto; } .swipe-dots i { transition: none; } }
