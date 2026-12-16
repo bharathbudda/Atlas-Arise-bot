@@ -1,0 +1,67 @@
+/* Motion layer (Dec 2026). Restrained, purposeful transitions borrowed from the
+   "high-craft transitions" set and filtered for a law firm's site:
+   a chosen chip glides instead of jumping, the enquiry sheet grows from the
+   button that opened it, the call-back button becomes its own progress bar,
+   the mobile menu opens from the menu button, and the main call-to-action
+   leans gently toward the pointer on desktop. Transform and opacity only, one
+   easing family, and all of it stops under prefers-reduced-motion. */
+@property --gl { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --gr { syntax: '<length>'; inherits: false; initial-value: 0px; }
+:root { --m-ease: cubic-bezier(.22, 1, .36, 1); --m-fast: 150ms; --m-base: 220ms; --m-slow: 300ms; }
+
+/* ── Tab pill glide: one pill slides to the chosen chip, front edge first ── */
+.m-glide { position: relative; }
+.m-glide > :not(.m-pill) { position: relative; z-index: 1; }
+.m-pill { position: absolute; z-index: 0; left: var(--gl); width: calc(var(--gr) - var(--gl)); border-radius: 999px; pointer-events: none; opacity: 0; transition: --gl var(--m-slow) var(--m-ease), --gr var(--m-slow) var(--m-ease), top 0s, opacity var(--m-fast); }
+.m-pill.is-on { opacity: 1; }
+.m-pill[data-dir="right"] { transition: --gl var(--m-slow) var(--m-ease), --gr var(--m-fast) var(--m-ease), top 0s, opacity var(--m-fast); }
+.m-pill[data-dir="left"] { transition: --gl var(--m-fast) var(--m-ease), --gr var(--m-slow) var(--m-ease), top 0s, opacity var(--m-fast); }
+.m-pill.no-anim { transition: opacity var(--m-fast); }
+.ph-jump .m-pill { background: var(--navy2, #0c2d5a); }
+.ph-jump .m-glide a.on { background: transparent; }
+.chips.m-glide .m-pill { background: #1B3A5C; }
+.chips.m-glide .chip { background: transparent; transition: color var(--m-base), border-color var(--m-base); }
+.chips.m-glide .chip[aria-pressed="true"] { background: transparent; border-color: transparent; }
+
+/* ── Origin-aware sheet (wider screens): grows out of the button that opened it ── */
+@media (min-width: 901px) {
+  .has-sheet .sheet-panel.m-origin { transform: scale(.9); opacity: .4; transition: transform var(--m-slow) var(--m-ease), opacity var(--m-base) linear; }
+  .has-sheet .sheet.open .sheet-panel.m-origin { transform: none; opacity: 1; }
+}
+
+/* ── Button to progress: the call-back button fills while the request is sent ── */
+.m-progress { position: relative; overflow: hidden; isolation: isolate; }
+.m-progress::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(201, 168, 76, .32); transform: scaleX(0); transform-origin: left; opacity: 0; }
+.m-progress.is-sending::before { opacity: 1; transform: scaleX(.85); transition: transform 2.4s cubic-bezier(.1, .7, .2, 1); }
+.m-progress.is-sent::before { opacity: 0; transform: scaleX(1); transition: transform var(--m-fast) var(--m-ease), opacity var(--m-slow) linear 200ms; }
+.m-progress.is-failed::before { opacity: 0; transform: scaleX(0); transition: transform var(--m-slow) var(--m-ease), opacity var(--m-slow) linear; }
+/* the call-back control is styled as an underlined link, so its underline is the bar */
+.mb-call.m-progress::before { top: auto; bottom: 0; height: 2px; background: var(--gold, #C9A84C); }
+.mb-call.m-progress[aria-busy="true"] { cursor: progress; }
+
+/* ── Magnetic call-to-action (mouse only; set up by motion.js) ── */
+.m-magnet { transition: translate var(--m-slow) var(--m-ease); }
+.m-magnet .m-label { display: inline-block; transition: translate var(--m-slow) var(--m-ease); }
+.m-magnet.is-near, .m-magnet.is-near .m-label { transition-duration: 90ms; }
+
+/* ── Mobile menu on the home page: opens from the menu button, bars turn into a cross ── */
+.hamburger { background: none; border: 0; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; padding: 10px; border-radius: 8px; }
+.hamburger:focus-visible { outline: 2px solid var(--gold, #C9A84C); outline-offset: 2px; }
+.hamburger span { transform-origin: center; transition: transform var(--m-base) var(--m-ease), opacity var(--m-fast); }
+.hamburger[aria-expanded="true"] span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.hamburger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.hamburger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+@media (max-width: 900px) {
+  .nav-links { display: flex; visibility: hidden; opacity: 0; transform: scale(.97); transform-origin: calc(100% - 2.2rem) 0; pointer-events: none; transition: opacity var(--m-base) linear, transform var(--m-slow) var(--m-ease), visibility 0s var(--m-slow); }
+  .nav-links.open { visibility: visible; opacity: 1; transform: none; pointer-events: auto; transition: opacity var(--m-base) linear, transform var(--m-slow) var(--m-ease); }
+  .nav-links li { opacity: 0; transform: translateY(-6px); transition: opacity var(--m-base), transform var(--m-base) var(--m-ease); }
+  .nav-links.open li { opacity: 1; transform: none; }
+  .nav-links.open li:nth-child(2) { transition-delay: 25ms; } .nav-links.open li:nth-child(3) { transition-delay: 50ms; }
+  .nav-links.open li:nth-child(4) { transition-delay: 75ms; } .nav-links.open li:nth-child(n+5) { transition-delay: 100ms; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-pill, .m-pill[data-dir], .m-progress::before, .m-magnet, .m-magnet .m-label, .hamburger span,
+  .nav-links, .nav-links.open, .nav-links li, .has-sheet .sheet-panel.m-origin { transition: none !important; }
+  .m-magnet, .m-magnet .m-label { translate: none !important; }
+}
