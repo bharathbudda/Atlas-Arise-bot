@@ -29,7 +29,11 @@
       last = { l: l, t: t };
     }
     place();
-    new MutationObserver(place).observe(box, { subtree: true, attributes: true, attributeFilter: ['class', 'aria-pressed'] });
+    // Watch the chips only: the pill's own class changes must not re-trigger
+    // place(), or the observer would feed itself.
+    new MutationObserver(function (ms) {
+      for (var i = 0; i < ms.length; i++) if (ms[i].target !== pill) { place(); return; }
+    }).observe(box, { subtree: true, attributes: true, attributeFilter: ['class', 'aria-pressed'] });
     addEventListener('resize', function () { last = null; place(); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { last = null; place(); });
   }
@@ -47,11 +51,18 @@
       var t = e.target.closest && e.target.closest('[data-situ], [data-open-ask], a[href="#ask"], a[data-kind]');
       if (t) from = t.getBoundingClientRect();
     }, true);
+    var wasOpen = false;
     new MutationObserver(function () {
-      if (!sheet.classList.contains('open') || !from) return;
-      var p = panel.getBoundingClientRect();
-      var x = Math.min(Math.max(from.left + from.width / 2 - p.left, 0), p.width);
-      var y = Math.min(Math.max(from.top + from.height / 2 - p.top, 0), p.height);
+      var open = sheet.classList.contains('open');
+      if (open === wasOpen) return; wasOpen = open;
+      if (!open) return;
+      panel.style.transformOrigin = ''; // opened without a click (link to #ask): grow from the centre
+      if (!from) return;
+      // the panel may already be scaled about its centre; measure the unscaled box
+      var r = panel.getBoundingClientRect(), w = panel.offsetWidth, h = panel.offsetHeight;
+      var left = r.left + (r.width - w) / 2, top = r.top + (r.height - h) / 2;
+      var x = Math.min(Math.max(from.left + from.width / 2 - left, 0), w);
+      var y = Math.min(Math.max(from.top + from.height / 2 - top, 0), h);
       panel.style.transformOrigin = Math.round(x) + 'px ' + Math.round(y) + 'px';
       from = null;
     }).observe(sheet, { attributes: true, attributeFilter: ['class'] });
@@ -66,17 +77,19 @@
     var label = document.createElement('span'); label.className = 'm-label';
     while (el.firstChild) label.appendChild(el.firstChild);
     el.appendChild(label); el.classList.add('m-magnet');
+    // keep the button's own hover transitions and add the lean to them
+    var own = getComputedStyle(el).transition;
+    el.style.transition = (own && own !== 'all 0s ease 0s' ? own + ', ' : '') + 'translate 280ms cubic-bezier(.22, 1, .36, 1)';
     var R = 70, MAX = 6;
     function move(e) {
       var b = el.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height / 2;
       var dx = e.clientX - cx, dy = e.clientY - cy, reach = Math.max(b.width, b.height) / 2 + R;
       if (Math.abs(dx) > reach || Math.abs(dy) > reach) { reset(); return; }
       var k = MAX / reach;
-      el.classList.add('is-near');
       el.style.translate = (dx * k).toFixed(1) + 'px ' + (dy * k).toFixed(1) + 'px';
       label.style.translate = (dx * k * 0.6).toFixed(1) + 'px ' + (dy * k * 0.6).toFixed(1) + 'px';
     }
-    function reset() { el.classList.remove('is-near'); el.style.translate = ''; label.style.translate = ''; }
+    function reset() { el.style.translate = ''; label.style.translate = ''; }
     var raf = 0, ev = null;
     document.addEventListener('pointermove', function (e) {
       if (e.pointerType !== 'mouse') return; ev = e;

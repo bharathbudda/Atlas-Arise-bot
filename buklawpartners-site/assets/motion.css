@@ -7,10 +7,14 @@
    easing family, and all of it stops under prefers-reduced-motion. */
 @property --gl { syntax: '<length>'; inherits: false; initial-value: 0px; }
 @property --gr { syntax: '<length>'; inherits: false; initial-value: 0px; }
-:root { --m-ease: cubic-bezier(.22, 1, .36, 1); --m-fast: 150ms; --m-base: 220ms; --m-slow: 300ms; }
+:root { --m-ease: cubic-bezier(.22, 1, .36, 1); --m-fast: 140ms; --m-base: 200ms; --m-slow: 280ms; }
 
 /* ── Tab pill glide: one pill slides to the chosen chip, front edge first ── */
-.m-glide { position: relative; }
+/* Layout exception (documented): the pill's left and width are animated. It is
+   absolutely positioned in a box with contain: layout, so only the pill itself
+   re-lays out. On practice pages the pill moves when the reader scrolls into a
+   new section: that is a change of state, not decoration tied to scrolling. */
+.m-glide { position: relative; contain: layout; }
 .m-glide > :not(.m-pill) { position: relative; z-index: 1; }
 .m-pill { position: absolute; z-index: 0; left: var(--gl); width: calc(var(--gr) - var(--gl)); border-radius: 999px; pointer-events: none; opacity: 0; transition: --gl var(--m-slow) var(--m-ease), --gr var(--m-slow) var(--m-ease), top 0s, opacity var(--m-fast); }
 .m-pill.is-on { opacity: 1; }
@@ -29,20 +33,22 @@
   .has-sheet .sheet.open .sheet-panel.m-origin { transform: none; opacity: 1; }
 }
 
-/* ── Button to progress: the call-back button fills while the request is sent ── */
-.m-progress { position: relative; overflow: hidden; isolation: isolate; }
-.m-progress::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(201, 168, 76, .32); transform: scaleX(0); transform-origin: left; opacity: 0; }
-.m-progress.is-sending::before { opacity: 1; transform: scaleX(.85); transition: transform 2.4s cubic-bezier(.1, .7, .2, 1); }
-.m-progress.is-sent::before { opacity: 0; transform: scaleX(1); transition: transform var(--m-fast) var(--m-ease), opacity var(--m-slow) linear 200ms; }
-.m-progress.is-failed::before { opacity: 0; transform: scaleX(0); transition: transform var(--m-slow) var(--m-ease), opacity var(--m-slow) linear; }
-/* the call-back control is styled as an underlined link, so its underline is the bar */
-.mb-call.m-progress::before { top: auto; bottom: 0; height: 2px; background: var(--gold, #C9A84C); }
-.mb-call.m-progress[aria-busy="true"] { cursor: progress; }
+/* ── Button to progress: the call-back control's underline becomes the bar ──
+   A network send reports no percent, so the bar does not pretend to fill: a
+   short segment runs along the underline while sending, the whole underline
+   fills gold when the office has the request, and it fades back on failure. */
+.m-progress { position: relative; overflow: hidden; }
+.m-progress::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--gold, #C9A84C); transform: scaleX(0); transform-origin: left; opacity: 0; pointer-events: none; }
+.m-progress.is-sending, .m-progress.is-sent { border-bottom-color: transparent; }
+.m-progress.is-sending::before { opacity: 1; transform: scaleX(.3); animation: m-run 1.1s var(--m-ease) infinite; }
+.m-progress.is-sent::before { opacity: 1; transform: scaleX(1); transition: transform var(--m-slow) var(--m-ease); }
+.m-progress.is-failed::before { opacity: 0; transform: scaleX(0); transition: opacity var(--m-slow) linear; }
+.m-progress[aria-busy="true"] { cursor: progress; }
+@keyframes m-run { from { translate: -100% 0; } to { translate: 340% 0; } }
 
-/* ── Magnetic call-to-action (mouse only; set up by motion.js) ── */
-.m-magnet { transition: translate var(--m-slow) var(--m-ease); }
+/* ── Magnetic call-to-action (mouse only; set up by motion.js, which adds the
+   translate transition inline so the button keeps its own hover transitions) ── */
 .m-magnet .m-label { display: inline-block; transition: translate var(--m-slow) var(--m-ease); }
-.m-magnet.is-near, .m-magnet.is-near .m-label { transition-duration: 90ms; }
 
 /* ── Mobile menu on the home page: opens from the menu button, bars turn into a cross ── */
 .hamburger { background: none; border: 0; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; padding: 10px; border-radius: 8px; }
@@ -61,7 +67,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .m-pill, .m-pill[data-dir], .m-progress::before, .m-magnet, .m-magnet .m-label, .hamburger span,
+  .m-pill, .m-pill[data-dir], .m-progress::before, .m-magnet .m-label, .hamburger span,
   .nav-links, .nav-links.open, .nav-links li, .has-sheet .sheet-panel.m-origin { transition: none !important; }
   .m-magnet, .m-magnet .m-label { translate: none !important; }
+  .m-progress.is-sending::before { animation: none; transform: scaleX(1); opacity: .5; }
 }

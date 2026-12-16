@@ -66,10 +66,10 @@
         save.catch(function(){});
       } else {
         st.textContent = 'Sending…';
-        // the call-back button becomes its own progress bar while the request goes out (motion.css)
+        // the call-back control's underline becomes the progress bar while the request goes out (motion.css)
         var cb = f.querySelector('button[data-via="Call back"]');
         if (cb) { cb.classList.add('m-progress'); cb.classList.remove('is-sent', 'is-failed'); cb.classList.add('is-sending'); cb.setAttribute('aria-busy', 'true'); cb.disabled = true; }
-        var settle = function(ok){ if (!cb) return; cb.classList.remove('is-sending'); cb.classList.add(ok ? 'is-sent' : 'is-failed'); cb.removeAttribute('aria-busy'); cb.disabled = false; };
+        var settle = function(ok){ if (!cb) return; cb.classList.remove('is-sending'); cb.classList.add(ok ? 'is-sent' : 'is-failed'); cb.removeAttribute('aria-busy'); cb.disabled = ok; }; // stays off once sent, so the request is not sent twice
         save.then(function(r){ if (!r.ok) throw new Error(r.status);
           settle(true);
           st.textContent = 'Thank you. The office will call you on ' + val('phone') + '.';
