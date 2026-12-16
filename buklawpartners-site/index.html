@@ -124,7 +124,7 @@ h1,h2,h3,h4 { font-family: 'Cormorant Garamond', serif; line-height: 1.15; }
 .hamburger span { display: block; width: 24px; height: 1.5px; background: var(--gold); transition: all 0.3s; }
 
 /* ── HERO ── */
-#hero { min-height: 100vh; background: var(--navy); display: flex; align-items: center; position: relative; overflow: hidden; padding: 8rem 3rem 5rem; }
+#hero { min-height: 100vh; min-height: 100svh; background: var(--navy); display: flex; align-items: center; position: relative; overflow: hidden; padding: 8rem 3rem 5rem; }
 .hero-texture { position: absolute; inset: 0; background-image: repeating-linear-gradient(-45deg, transparent, transparent 60px, rgba(201,168,76,0.03) 60px, rgba(201,168,76,0.03) 61px); }
 .hero-glow { position: absolute; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(ellipse, rgba(27,58,92,0.6) 0%, transparent 70%); right: -100px; top: 50%; transform: translateY(-50%); }
 .hero-inner { position: relative; z-index: 2; max-width: 1100px; margin: 0 auto; width: 100%; display: grid; grid-template-columns: 1fr 380px; gap: 5rem; align-items: center; }
@@ -339,7 +339,7 @@ h1,h2,h3,h4 { font-family: 'Cormorant Garamond', serif; line-height: 1.15; }
 /* ── MODAL ── */
 .modal-overlay { display: none; position: fixed; inset: 0; z-index: 2000; background: rgba(8,18,35,0.85); backdrop-filter: blur(6px); align-items: center; justify-content: center; padding: 1.5rem; }
 .modal-overlay.open { display: flex; }
-.modal-box { background: var(--ivory); border-radius: 8px; width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; box-shadow: 0 30px 80px rgba(0,0,0,0.5); animation: modalIn 0.3s ease; }
+.modal-box { background: var(--ivory); border-radius: 8px; width: 100%; max-width: 560px; max-height: 90vh; max-height: 90dvh; overflow-y: auto; box-shadow: 0 30px 80px rgba(0,0,0,0.5); animation: modalIn 0.3s ease; }
 @keyframes modalIn { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
 .modal-header { background: var(--navy); padding: 2rem 2rem 1.5rem; border-radius: 8px 8px 0 0; position: relative; }
 .modal-header h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 400; color: var(--gold); margin-bottom: 0.25rem; }
@@ -384,7 +384,7 @@ h1,h2,h3,h4 { font-family: 'Cormorant Garamond', serif; line-height: 1.15; }
 /* ── RESPONSIVE ── */
 @media (max-width: 900px) {
   #navbar { padding: 0 1.5rem; }
-  .nav-links { display: none; flex-direction: column; position: fixed; top: 64px; left: 0; right: 0; bottom: 0; height: calc(100vh - 64px); background: rgba(12,45,90,0.99); backdrop-filter: blur(12px); padding: 1.5rem 2rem 3rem; gap: 1.25rem; z-index: 999; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; align-items: flex-start; }
+  .nav-links { display: none; flex-direction: column; position: fixed; top: 64px; left: 0; right: 0; bottom: 0; height: calc(100vh - 64px); height: calc(100dvh - 64px); background: rgba(12,45,90,0.99); backdrop-filter: blur(12px); padding: 1.5rem 2rem 3rem; gap: 1.25rem; z-index: 999; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; align-items: flex-start; }
   .nav-links.open { display: flex; }
   body.menu-open { overflow: hidden; }
   .hamburger { display: flex; }
@@ -422,7 +422,7 @@ h1,h2,h3,h4 { font-family: 'Cormorant Garamond', serif; line-height: 1.15; }
   .junior-name { font-size: 0.85rem; }
   .partner-card { padding: 1.5rem; }
   .modal-overlay { padding: 0; align-items: flex-end; }
-  .modal-box { max-width: 100%; width: 100%; border-radius: 16px 16px 0 0; max-height: 92vh; }
+  .modal-box { max-width: 100%; width: 100%; border-radius: 16px 16px 0 0; max-height: 92vh; max-height: 92dvh; }
   .modal-header { padding: 1.5rem 1.25rem 1.25rem; }
   .modal-header h3 { font-size: 1.35rem; padding-right: 2.5rem; }
   .modal-body { padding: 1.25rem; }

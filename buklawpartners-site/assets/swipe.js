@@ -45,6 +45,9 @@
     var start = row.getBoundingClientRect().left + parseFloat(getComputedStyle(row).paddingLeft), idx = 0, best = 1e9;
     kids.forEach(function (k, i) { var dx = Math.abs(k.getBoundingClientRect().left - start); if (dx < best) { best = dx; idx = i; } });
     if (row.scrollLeft + row.clientWidth >= row.scrollWidth - 4) idx = kids.length - 1;
+    var max = row.scrollWidth - row.clientWidth;
+    row.classList.toggle('sw-more-l', mq.matches && row.scrollLeft > 4);
+    row.classList.toggle('sw-more-r', mq.matches && max > 4 && row.scrollLeft < max - 4);
     var ds = d.querySelectorAll('i'); [].forEach.call(ds, function (x, i) { x.classList.toggle('on', i === idx); });
     var c = d.querySelector('.swipe-count'); if (c) c.textContent = (idx + 1) + ' / ' + kids.length;
   }

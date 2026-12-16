@@ -7,7 +7,8 @@
    headline is revealed through a mask once, a sent call-back pulses once to
    confirm, FAQ answers grow out of their own question, and the section chips
    get full-size touch targets. Transform and opacity first, one easing family,
-   and all of it stops under prefers-reduced-motion. */
+   and all of it stops under prefers-reduced-motion. The visual-craft rules at
+   the end (third set) are static and are not motion. */
 @property --gl { syntax: '<length>'; inherits: false; initial-value: 0px; }
 @property --gr { syntax: '<length>'; inherits: false; initial-value: 0px; }
 :root { --m-ease: cubic-bezier(.22, 1, .36, 1); --m-fast: 140ms; --m-base: 200ms; --m-slow: 280ms; }
@@ -111,3 +112,14 @@
   .m-progress.is-sent, .m-progress.is-sent::after, .hx-h1 .m-line, .hx-h1 .m-in, details.faq-item[open] .faq-a { animation: none !important; }
   details.faq-item::details-content { transition: none !important; }
 }
+
+/* ── Visual craft (third set, 16 Dec 2026). Static rules, not motion. ──
+   Icon weight follows its label: the sprite draws at 1.6, right beside body
+   text, too thin beside a 600-weight heading or a 700 eyebrow. */
+.h2-ic .ic { stroke-width: 1.9; }
+.gl2-k .ic { stroke-width: 2.2; }
+/* Gradients mix in OKLCH so the gold and navy badges keep their colour
+   through the middle instead of going grey. Browsers without colour-space
+   interpolation drop these lines and keep page.css's sRGB gradients. */
+.svc-ic { background: linear-gradient(145deg in oklch, #0B1F3A, #17345C); }
+.lp-service:hover .svc-ic { background: linear-gradient(145deg in oklch, #C9A84C, #B08D35); }

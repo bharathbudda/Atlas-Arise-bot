@@ -12,6 +12,15 @@
     scrollbar-width: none; -webkit-overflow-scrolling: touch;
   }
   .swipe::-webkit-scrollbar { display: none; }
+  /* Soft edges (design tip, 16 Dec 2026): the row fades out where more cards
+     wait, and stays hard where it ends, so the first card never looks clipped.
+     A mask, not a gradient overlay, so it works on navy and parchment alike.
+     swipe.js sets sw-more-l / sw-more-r from the scroll position. */
+  .swipe { --sw-fl: 0px; --sw-fr: 0px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--sw-fl), #000 calc(100% - var(--sw-fr)), transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 var(--sw-fl), #000 calc(100% - var(--sw-fr)), transparent); }
+  .swipe.sw-more-l { --sw-fl: 28px; }
+  .swipe.sw-more-r { --sw-fr: 28px; }
   .swipe > * { flex: 0 0 var(--sw-w, 84%) !important; max-width: none !important; min-width: 0; margin: 0 !important; scroll-snap-align: start !important; transform: none; }
   .swipe > [hidden], .swipe > .is-hidden { display: none !important; }
   .swipe.sw-narrow { --sw-w: 72%; }
@@ -27,8 +36,9 @@
   .footer-grid > :first-child, .footer-grid > :last-child { grid-column: 1 / -1; }
 
   /* listing pages: compact rows instead of tall cards */
-  .rcard { display: grid !important; grid-template-columns: 92px 1fr; align-items: center; gap: .85rem; padding: .7rem !important; }
-  .rcard img { width: 92px !important; height: 72px !important; object-fit: cover; border-radius: 10px; margin: 0 !important; aspect-ratio: auto !important; }
+  /* Nested corners: inner radius = outer radius - padding (16px - .7rem). */
+  .rcard { display: grid !important; grid-template-columns: 92px 1fr; align-items: center; gap: .85rem; padding: .7rem !important; border-radius: 16px !important; }
+  .rcard img { width: 92px !important; height: 72px !important; object-fit: cover; border-radius: calc(16px - .7rem); margin: 0 !important; aspect-ratio: auto !important; }
   .rcard .b { padding: 0 !important; }
   .rcard .s { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
   .insight-card { padding: 1.1rem 1.2rem !important; }
