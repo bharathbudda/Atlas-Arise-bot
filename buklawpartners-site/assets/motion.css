@@ -3,8 +3,11 @@
    a chosen chip glides instead of jumping, the enquiry sheet grows from the
    button that opened it, the call-back button becomes its own progress bar,
    the mobile menu opens from the menu button, and the main call-to-action
-   leans gently toward the pointer on desktop. Transform and opacity only, one
-   easing family, and all of it stops under prefers-reduced-motion. */
+   leans gently toward the pointer on desktop. Second set (Dec 2026): the hero
+   headline is revealed through a mask once, a sent call-back pulses once to
+   confirm, FAQ answers grow out of their own question, and the section chips
+   get full-size touch targets. Transform and opacity first, one easing family,
+   and all of it stops under prefers-reduced-motion. */
 @property --gl { syntax: '<length>'; inherits: false; initial-value: 0px; }
 @property --gr { syntax: '<length>'; inherits: false; initial-value: 0px; }
 :root { --m-ease: cubic-bezier(.22, 1, .36, 1); --m-fast: 140ms; --m-base: 200ms; --m-slow: 280ms; }
@@ -45,6 +48,38 @@
 .m-progress.is-failed::before { opacity: 0; transform: scaleX(0); transition: opacity var(--m-slow) linear; }
 .m-progress[aria-busy="true"] { cursor: progress; }
 @keyframes m-run { from { translate: -100% 0; } to { translate: 340% 0; } }
+/* Pulse to confirm: once, when the office has the request. No loop, no ring
+   that keeps drawing the eye after the fact. */
+.m-progress.is-sent { animation: m-pulse var(--m-slow) var(--m-ease) 80ms 1 both; }
+.m-progress.is-sent::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--gold, #C9A84C); opacity: 0; pointer-events: none; animation: m-glow 600ms var(--m-ease) 1; }
+@keyframes m-pulse { 40% { transform: scale(1.04); } }
+@keyframes m-glow { 30% { opacity: .18; } }
+
+/* ── Reveal with masks: the home headline rises into view through its own line
+   box, once, on load. The mask is dropped when it ends (fill backwards only), so
+   descenders are never clipped at rest. ── */
+.hx-h1 .m-line { display: inline-block; color: inherit; animation: m-reveal 460ms var(--m-ease) backwards; }
+.hx-h1 .m-line + br + .m-line { animation-delay: 70ms; }
+@keyframes m-reveal {
+  from { clip-path: inset(-.2em -.1em 100% -.1em); transform: translateY(.45em); }
+  to { clip-path: inset(-.2em -.1em -.35em -.1em); transform: none; }
+}
+
+/* ── Expand the same element: an FAQ answer grows out of its own question.
+   Layout exception (documented): the disclosure's height is animated, which
+   only browsers with ::details-content do; everywhere else it opens at once as
+   before. Short, clipped, and on one small box. ── */
+@supports selector(::details-content) {
+  details.faq-item { interpolate-size: allow-keywords; }
+  details.faq-item::details-content { block-size: 0; overflow: clip; transition: block-size var(--m-slow) var(--m-ease), content-visibility var(--m-slow) allow-discrete; }
+  details.faq-item[open]::details-content { block-size: auto; }
+  details.faq-item[open] .faq-a { animation: m-rise var(--m-slow) var(--m-ease) 40ms backwards; }
+}
+@keyframes m-rise { from { opacity: 0; transform: translateY(-4px); } }
+
+/* ── Fitts: section chips are reached by thumb on phones, so they get a full
+   44 px target there; the pill measures the chip, so it follows. ── */
+@media (pointer: coarse) { .ph-jump a { min-height: 44px; } }
 
 /* ── Magnetic call-to-action (mouse only; set up by motion.js, which adds the
    translate transition inline so the button keeps its own hover transitions) ── */
@@ -71,4 +106,6 @@
   .nav-links, .nav-links.open, .nav-links li, .has-sheet .sheet-panel.m-origin { transition: none !important; }
   .m-magnet, .m-magnet .m-label { translate: none !important; }
   .m-progress.is-sending::before { animation: none; transform: scaleX(1); opacity: .5; }
+  .m-progress.is-sent, .m-progress.is-sent::after, .hx-h1 .m-line, details.faq-item[open] .faq-a { animation: none !important; }
+  details.faq-item::details-content { transition: none !important; }
 }
