@@ -110,7 +110,7 @@
     originSheet();
     menu();
     if (!reduce && window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      [].forEach.call(document.querySelectorAll('.hx-contact .btn-primary, .nav-cta, .pn-cta'), magnet);
+      [].forEach.call(document.querySelectorAll('.hx-contact .btn-primary, .pn-cta'), magnet);
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
