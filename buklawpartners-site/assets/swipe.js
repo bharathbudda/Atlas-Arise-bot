@@ -33,7 +33,7 @@
 
   function build(row) {
     var n = visible(row).length, d = row._dots, html = '';
-    if (n < 2) { d.innerHTML = ''; return; }
+    if (n < 2) { d.innerHTML = ''; row.classList.remove('sw-more-l', 'sw-more-r'); return; }
     for (var i = 0; i < n; i++) html += '<i></i>';
     d.innerHTML = html + (n > 7 ? '<span class="swipe-count"></span>' : '');
     if (n > 7) [].forEach.call(d.querySelectorAll('i'), function (x) { x.style.display = 'none'; });

@@ -36,9 +36,8 @@
   .footer-grid > :first-child, .footer-grid > :last-child { grid-column: 1 / -1; }
 
   /* listing pages: compact rows instead of tall cards */
-  /* Nested corners: inner radius = outer radius - padding (16px - .7rem). */
-  .rcard { display: grid !important; grid-template-columns: 92px 1fr; align-items: center; gap: .85rem; padding: .7rem !important; border-radius: 16px !important; }
-  .rcard img { width: 92px !important; height: 72px !important; object-fit: cover; border-radius: calc(16px - .7rem); margin: 0 !important; aspect-ratio: auto !important; }
+  .rcard { display: grid !important; grid-template-columns: 92px 1fr; align-items: center; gap: .85rem; padding: .7rem !important; }
+  .rcard img { width: 92px !important; height: 72px !important; object-fit: cover; border-radius: 10px; margin: 0 !important; aspect-ratio: auto !important; }
   .rcard .b { padding: 0 !important; }
   .rcard .s { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
   .insight-card { padding: 1.1rem 1.2rem !important; }
