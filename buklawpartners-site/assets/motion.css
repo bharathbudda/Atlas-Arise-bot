@@ -55,21 +55,23 @@
 @keyframes m-pulse { 40% { transform: scale(1.04); } }
 @keyframes m-glow { 30% { opacity: .18; } }
 
-/* ── Reveal with masks (the one page-entrance allowed up to 500ms): the home headline rises into view through its own line
-   box, once, on load. The mask is dropped when it ends (fill backwards only), so
-   descenders are never clipped at rest. ── */
-.hx-h1 .m-line { display: inline-block; color: inherit; animation: m-reveal 460ms var(--m-ease) backwards; }
-.hx-h1 .m-line + br + .m-line { animation-delay: 70ms; }
-@keyframes m-reveal {
-  from { clip-path: inset(-.2em -.1em 100% -.1em); transform: translateY(.45em); }
-  to { clip-path: inset(-.2em -.1em -.35em -.1em); transform: none; }
-}
+/* ── Reveal with masks (the one page-entrance allowed up to 500ms): each
+   headline line rises from below through a fixed mask, once, on load. The
+   outer span holds the mask still while the inner span travels; both are
+   dropped when it ends (fill backwards only), so descenders are never clipped
+   at rest. ── */
+.hx-h1 .m-line, .hx-h1 .m-in { display: inline-block; color: inherit; }
+.hx-h1 .m-line { animation: m-mask 460ms linear backwards; }
+.hx-h1 .m-in { animation: m-reveal 460ms var(--m-ease) backwards; }
+.hx-h1 .m-line + br + .m-line, .hx-h1 .m-line + br + .m-line .m-in { animation-delay: 70ms; }
+@keyframes m-mask { from, to { clip-path: inset(-.25em -.1em -.3em -.1em); } }
+@keyframes m-reveal { from { transform: translateY(1.35em); } }
 
 /* ── Expand the same element: an FAQ answer grows out of its own question.
    Layout exception (documented): the disclosure's height is animated, which
-   only browsers with ::details-content do; everywhere else it opens at once as
+   only browsers with ::details-content and interpolate-size do; everywhere else it opens at once as
    before. Short, clipped, and on one small box. ── */
-@supports selector(::details-content) {
+@supports selector(::details-content) and (interpolate-size: allow-keywords) {
   details.faq-item { interpolate-size: allow-keywords; }
   details.faq-item::details-content { block-size: 0; overflow: clip; transition: block-size var(--m-slow) var(--m-ease), content-visibility var(--m-slow) allow-discrete; }
   details.faq-item[open]::details-content { block-size: auto; }
@@ -106,6 +108,6 @@
   .nav-links, .nav-links.open, .nav-links li, .has-sheet .sheet-panel.m-origin { transition: none !important; }
   .m-magnet, .m-magnet .m-label { translate: none !important; }
   .m-progress.is-sending::before { animation: none; transform: scaleX(1); opacity: .5; }
-  .m-progress.is-sent, .m-progress.is-sent::after, .hx-h1 .m-line, details.faq-item[open] .faq-a { animation: none !important; }
+  .m-progress.is-sent, .m-progress.is-sent::after, .hx-h1 .m-line, .hx-h1 .m-in, details.faq-item[open] .faq-a { animation: none !important; }
   details.faq-item::details-content { transition: none !important; }
 }
