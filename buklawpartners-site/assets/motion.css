@@ -51,11 +51,11 @@
 /* Pulse to confirm: once, when the office has the request. No loop, no ring
    that keeps drawing the eye after the fact. */
 .m-progress.is-sent { animation: m-pulse var(--m-slow) var(--m-ease) 80ms 1 both; }
-.m-progress.is-sent::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--gold, #C9A84C); opacity: 0; pointer-events: none; animation: m-glow 600ms var(--m-ease) 1; }
+.m-progress.is-sent::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--gold, #C9A84C); opacity: 0; pointer-events: none; animation: m-glow var(--m-slow) var(--m-ease) 80ms 1 backwards; }
 @keyframes m-pulse { 40% { transform: scale(1.04); } }
 @keyframes m-glow { 30% { opacity: .18; } }
 
-/* ── Reveal with masks: the home headline rises into view through its own line
+/* ── Reveal with masks (the one page-entrance allowed up to 500ms): the home headline rises into view through its own line
    box, once, on load. The mask is dropped when it ends (fill backwards only), so
    descenders are never clipped at rest. ── */
 .hx-h1 .m-line { display: inline-block; color: inherit; animation: m-reveal 460ms var(--m-ease) backwards; }
