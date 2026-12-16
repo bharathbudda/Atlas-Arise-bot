@@ -10,3 +10,19 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Frame-Options = "SAMEORIGIN"
+
+# Images change rarely and keep their file names, so browsers may reuse them for
+# 30 days instead of asking Netlify again on every visit (performance practice 3).
+# When a photo or illustration is REPLACED, give the new file a new name (for
+# example library-1100-v2.jpg) and update the page, or returning visitors can see
+# the old one until their copy expires. HTML, CSS and JS are left to Netlify's
+# default (checked on every visit), because their names never change.
+[[headers]]
+  for = "/photos/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/assets/illustrations/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000, stale-while-revalidate=86400"

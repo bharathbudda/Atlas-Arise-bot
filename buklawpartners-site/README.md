@@ -11,3 +11,13 @@ Netlify settings when connecting this repo: base directory `buklawpartners-site`
 no build command, publish directory `buklawpartners-site`.
 
 This folder is separate from the Atlas Telegram bot in the repo root, and does not affect it.
+
+## Performance rules (16 Dec 2026)
+
+The site is static, so of the five performance practices only three apply. N+1 queries and database indexes do not arise: the site reads no database.
+
+Images: the one main image at the top of a page loads at once (`fetchpriority="high"`, no `loading`). Every image below it carries `loading="lazy" decoding="async"` and its `width` and `height`, so the page does not jump while it loads. Photos ship as `<picture>` with a WebP source and a smaller variant for phones, as the hero, tour and chambers photos already do.
+
+Caching: photos and illustrations are cached by browsers for 30 days (`netlify.toml`). When you replace one, save it under a new file name and update the page, or returning visitors can see the old picture until their copy expires.
+
+Instant feedback: the call-back form shows progress the moment it is pressed, but says "sent" only after Netlify confirms. It never claims success before the server answers, because a falsely confirmed enquiry is a lost client.
