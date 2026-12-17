@@ -55,13 +55,18 @@
       if (!val('name')) { st.textContent = 'Please add your name.'; f.elements.name.focus(); return; }
       if (digits.length < 10) { st.textContent = 'Please add a 10-digit mobile number.'; f.elements.phone.focus(); return; }
       if (!f.elements.consent.checked) { st.textContent = 'Please tick the box to confirm you have read the note.'; f.elements.consent.focus(); return; }
+      // offline (navigator.onLine is false only when the device is surely offline): a call-back
+      // request cannot go out, so say so and keep everything typed; WhatsApp keeps the message
+      // and sends it once the phone reconnects
+      var offline = navigator.onLine === false;
+      if (offline && via !== 'WhatsApp') { st.textContent = 'You are offline, so the request cannot go out yet. Your details are still in the form: tap Request a call back again once you are connected, or call +91 7337079411.'; return; }
       f.elements.reply_by.value = via;
       var body = new URLSearchParams(new FormData(f)).toString();
       var save = fetch('/', { method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: body, keepalive: true });
       if (via === 'WhatsApp') {
         var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg());
         var w = window.open(url, '_blank'); if (w) { try { w.opener = null; } catch(x) {} } else location.href = url;
-        st.textContent = 'WhatsApp has opened with your message. Tap send there to deliver it. If WhatsApp did not open, please call +91 7337079411.';
+        st.textContent = offline ? 'You are offline. WhatsApp has your message ready: tap send there and it will go once your phone reconnects.' : 'WhatsApp has opened with your message. Tap send there to deliver it. If WhatsApp did not open, please call +91 7337079411.';
         ev('quick_enquiry', {via: 'whatsapp', kind: f.dataset.k || '', page: location.pathname}); ev('whatsapp', {label: 'enquiry_builder'});
         save.catch(function(){});
       } else {
@@ -74,7 +79,7 @@
           settle(true);
           st.textContent = 'Thank you. The office will call you on ' + val('phone') + '.';
           ev('quick_enquiry', {via: 'callback', kind: f.dataset.k || '', page: location.pathname}); })
-        .catch(function(){ settle(false); st.textContent = 'Sorry, that did not go through. Please call +91 7337079411 or use WhatsApp.'; });
+        .catch(function(){ settle(false); st.textContent = navigator.onLine === false ? 'The connection dropped, so the request did not go through. Your details are still in the form: tap Request a call back again once you are connected, or call +91 7337079411.' : 'Sorry, that did not go through. Your details are still in the form: tap Request a call back to try again, or call +91 7337079411 or use WhatsApp.'; });
       }
     });
     f._preset = preset;

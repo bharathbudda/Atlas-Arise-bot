@@ -123,3 +123,9 @@
    interpolation drop these lines and keep page.css's sRGB gradients. */
 .svc-ic { background: linear-gradient(145deg in oklch, #0B1F3A, #17345C); }
 .lp-service:hover .svc-ic { background: linear-gradient(145deg in oklch, #C9A84C, #B08D35); }
+
+/* Fourth set (UI states, Dec 2026). Skeleton: a photo's box is already sized by its width
+   and height; this tint fills it until the photo arrives, so a slow connection shows the
+   layout, not a hole. Photos only: they are opaque, so the tint never shows once loaded
+   (an SVG illustration with transparent parts would keep it). */
+img[src*="photos/"] { background-color: rgb(11 31 58 / .12); }
