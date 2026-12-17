@@ -875,6 +875,25 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 <script src="assets/contact-bar.js" defer></script>
 <link rel="stylesheet" href="assets/swipe.css">
 <link rel="stylesheet" href="assets/motion.css">
+<style id="unslop-home">
+/* Unslop polish pass, home page only (3.1.1). Method: Unslop by Damir Sokolovsky (@heydamir), CC BY 4.0, github.com/heydamir/unslop.
+   Signature kept: the small gold uppercase .section-tag kicker. Everything else reads in sentence case. */
+body .jc-tag, body .court-location, body .junior-badge, body .sa-title, body .work-k, body .drop-head,
+body .btn-primary, body .btn-secondary, body .btn-outline, body .nav-links a, body .footer-col h4, body .form-submit,
+body .hx-kicker, body .hx-live, body .start-group h3, body .cg-k, body .stat-label, body .partner-title,
+body .expertise-label, body .tier-label, body .ch-photo figcaption, body .start-more a, body .blog-cat, body .filter-btn {
+  text-transform: none !important; letter-spacing: 0.01em !important; font-variant-caps: normal !important;
+}
+/* lowercase reads smaller than caps, so lift the tiny labels to a readable 0.75rem */
+body .jc-tag, body .court-location, body .junior-badge, body .sa-title, body .work-k, body .drop-head,
+body .hx-live, body .cg-k, body .stat-label, body .expertise-label, body .tier-label, body .blog-cat,
+body .filter-btn, body .footer-col h4, body .start-group h3 { font-size: 0.75rem !important; }
+/* one neutral shadow instead of the gold glow */
+body .btn-primary, body .btn-primary:hover { box-shadow: 0 1px 2px rgba(11,22,38,0.12), 0 4px 12px -6px rgba(11,22,38,0.18) !important; }
+/* name what moves instead of transition: all */
+body .hamburger span { transition: transform .3s ease, opacity .3s ease !important; }
+body .problem-tag, body .filter-btn, body .disclaimer-close { transition: background-color .2s ease, border-color .2s ease, color .2s ease !important; }
+</style>
 <script src="assets/motion.js" defer></script>
 </head>
 <body>
@@ -900,7 +919,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
       </svg>
     </div>
     <div class="ed-firm">BUK LAW PARTNERS</div>
-    <div class="ed-firm-sub">Advocates &amp; Legal Consultants · Tirupati</div>
+    <div class="ed-firm-sub">Advocates and legal consultants · Tirupati</div>
     <h2 id="edTitle" class="ed-title">Disclaimer</h2>
     <div class="ed-body">
       <p>The Bar Council of India does not permit the solicitation of work or advertising by advocates. By proceeding, you acknowledge and confirm that:</p>
@@ -911,53 +930,53 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
       </ul>
       <p class="ed-note">For any specific matter, you should seek independent legal advice on your own facts.</p>
     </div>
-    <button class="ed-agree" onclick="acceptDisclaimer()">I Have Read &amp; Understood, Enter Site</button>
+    <button class="ed-agree" onclick="acceptDisclaimer()">I have read and understood, enter site</button>
   </div>
 </div>
 
 
 <!-- NAV -->
 <nav id="navbar">
-  <a href="#hero" class="nav-logo">BUK LAW PARTNERS<span>Advocates &amp; Legal Consultants · AP</span></a>
+  <a href="#hero" class="nav-logo">BUK LAW PARTNERS<span>Advocates and legal consultants · AP</span></a>
   <ul class="nav-links" id="navLinks">
     <li><a href="#about">About</a></li>
     <li class="nav-dropdown">
-      <a href="#practice" class="nav-drop-toggle">Practice Areas <span class="caret">▾</span></a>
+      <a href="#practice" class="nav-drop-toggle">Practice areas <span class="caret">▾</span></a>
       <div class="nav-drop-menu">
         <div class="drop-col">
-          <span class="drop-head">Property &amp; Real Estate</span>
-          <a href='/property-lawyer-tirupati'>Property Dispute Lawyer</a>
-          <a href='/property-revenue-disputes-tirupati'>Property &amp; Revenue Disputes</a>
-          <a href='/buying-a-flat-tirupati'>Buying a Flat: What to Check</a>
-          <a href='/buying-land-tirupati'>Buying Land: What to Check</a>
-          <a href='property-checklist.html'>Document Checklist (Tool)</a>
-          <a href='/land-acquisition-lawyer-tirupati'>Land Acquisition</a>
+          <span class="drop-head">Property and real estate</span>
+          <a href='/property-lawyer-tirupati'>Property dispute lawyer</a>
+          <a href='/property-revenue-disputes-tirupati'>Property and revenue disputes</a>
+          <a href='/buying-a-flat-tirupati'>Buying a flat: what to check</a>
+          <a href='/buying-land-tirupati'>Buying land: what to check</a>
+          <a href='property-checklist.html'>Document checklist (tool)</a>
+          <a href='/land-acquisition-lawyer-tirupati'>Land acquisition</a>
         </div>
         <div class="drop-col">
           <span class="drop-head">Litigation</span>
-          <a href='/civil-disputes-lawyer-tirupati'>Civil Disputes</a>
-          <a href='/debt-recovery-sarfaesi-lawyer-ap'>Debt Recovery &amp; SARFAESI</a>
-          <a href='/consumer-lawyer-tirupati'>Consumer Disputes</a>
-          <a href='/high-court-lawyer-tirupati'>High Court Practice</a>
-          <a href='/writ-petition-lawyer-ap'>Writ Petitions</a>
-          <a href='/bail-criminal-lawyer-tirupati'>Bail &amp; Criminal</a>
+          <a href='/civil-disputes-lawyer-tirupati'>Civil disputes</a>
+          <a href='/debt-recovery-sarfaesi-lawyer-ap'>Debt recovery and SARFAESI</a>
+          <a href='/consumer-lawyer-tirupati'>Consumer disputes</a>
+          <a href='/high-court-lawyer-tirupati'>High Court practice</a>
+          <a href='/writ-petition-lawyer-ap'>Writ petitions</a>
+          <a href='/bail-criminal-lawyer-tirupati'>Bail and criminal</a>
         </div>
         <div class="drop-col">
           <span class="drop-head">Documentation</span>
-          <a href='/agreements-contracts-lawyer-ap'>Agreements &amp; Contracts</a>
-          <a href='/lease-agreement-lawyer-tirupati'>Lease &amp; Rent Agreements</a>
-          <a href='/will-drafting-succession-ap'>Wills &amp; Succession</a>
-          <a href='startup-legal-services-ap.html'>Startups &amp; Businesses</a>
-          <a href='legal-advisory-opinions-ap.html'>Advisory &amp; Opinions</a>
-          <a href='/insights' style='color:var(--gold)!important;'>Legal Insights &amp; Guides →</a>
+          <a href='/agreements-contracts-lawyer-ap'>Agreements and contracts</a>
+          <a href='/lease-agreement-lawyer-tirupati'>Lease and rent agreements</a>
+          <a href='/will-drafting-succession-ap'>Wills and succession</a>
+          <a href='startup-legal-services-ap.html'>Startups and businesses</a>
+          <a href='legal-advisory-opinions-ap.html'>Advisory and opinions</a>
+          <a href='/insights' style='color:var(--gold)!important;'>Legal insights and guides →</a>
         </div>
       </div>
     </li>
-    <li><a href="#people">Our Team</a></li>
+    <li><a href="#people">Our team</a></li>
     <li><a href="#courts">Courts</a></li>
     <li><a href='resources.html'>Resources</a></li>
     <li><a href='/insights'>Insights</a></li>
-    <li><a href="#talk" class="nav-cta">Contact Us</a></li>
+    <li><a href="#talk" class="nav-cta">Contact us</a></li>
   </ul>
   <button type="button" class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks" onclick="toggleMenu()">
     <span></span><span></span><span></span>
@@ -971,8 +990,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   <div class="hx-light" aria-hidden="true"></div>
   <div class="hx-wrap">
     <div class="hx-mid">
-      <p class="hx-kicker">Advocates in Tirupati · Since 1995</p>
-      <h1 class="hx-h1"><span class="m-line"><span class="m-in">Matters that begin</span></span><br><span class="m-line"><span class="m-in"><span>with a document.</span></span></span></h1>
+      <p class="hx-kicker">Advocates in Tirupati · since 1995</p>
+      <h1 class="hx-h1"><span class="m-line"><span class="m-in">Matters that begin</span></span><br><span class="m-line"><span class="m-in"><span>with a document</span></span></span></h1>
       <p class="hx-rot"><span class="sr-only">A notice from the bank, a sale deed, a court summons, a term sheet, a legal notice, a will.</span><span aria-hidden="true"><b>A notice from the bank.</b><b>A sale deed.</b><b>A court summons.</b><b>A term sheet.</b><b>A legal notice.</b><b>A will.</b></span></p>
       <p class="hx-sub">The firm’s work starts with the record.</p>
       <div class="hero-btns hx-contact">
@@ -982,7 +1001,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
       </div>
     </div>
     <aside class="hx-card" aria-label="The chambers">
-      <div class="hx-live"><i id="hxDot"></i><span id="hxStatus">The Chambers</span></div>
+      <div class="hx-live"><i id="hxDot"></i><span id="hxStatus">The chambers</span></div>
       <strong>VV Plaza, Tirupati</strong>
       <dl>
         <div><dt>Hours</dt><dd>Mon to Sat, 9 AM to 6 PM</dd></div>
@@ -996,14 +1015,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     <li><strong>High Court</strong><span>of Andhra Pradesh, Amaravati</span></li>
     <li><strong>DRT</strong><span>Debt Recovery Tribunal, Hyderabad</span></li>
     <li><strong>NCLT</strong><span>Amaravati Bench</span></li>
-    <li><strong>Civil Courts</strong><span>Tirupati and across AP</span></li>
+    <li><strong>Civil courts</strong><span>Tirupati and across AP</span></li>
   </ul>
 </section>
 
 <!-- START HERE -->
 <section id="start">
   <div class="section-wrap">
-    <div class="section-tag">Start Here</div>
+    <div class="section-tag">Start here</div>
     <h2 class="section-title">What brings you <em>here?</em></h2>
     <p class="section-lead">Pick the situation closest to yours, whichever side you are on: a dispute, a decision you are about to make, or a business you are building. Each one leads to a checklist, a deadline calculator or a plain-language guide.</p>
     <div class="start-groups swipe" data-label="Where to start">
@@ -1046,7 +1065,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 <section id="work">
   <div class="section-wrap">
     <div class="section-tag">Areas of work</div>
-    <h2 class="section-title">Litigation, advisory <em>and startup work.</em></h2>
+    <h2 class="section-title">Litigation, advisory <em>and startup work</em></h2>
     <p class="section-lead">Three kinds of work from one office.</p>
     <div class="work-grid swipe" data-label="Areas of work">
       <article class="work-card">
@@ -1079,7 +1098,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   <div class="cg-wrap">
     <div class="cg-head reveal">
       <p class="cg-k">The chambers · VV Plaza, Tirupati</p>
-      <h2 id="cgH">Inside the chambers.</h2>
+      <h2 id="cgH">Inside the chambers</h2>
       <p class="cg-s">A working office with its own law library, a senior chamber and a room to sit down together.</p>
       <ul class="cg-facts"><li><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-book-open"/></svg>Law library on site</li><li><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-users"/></svg>Conference room</li><li><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-map-pin"/></svg>RR Colony, Tirupati</li></ul>
     </div>
@@ -1118,12 +1137,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   <div class="section-wrap">
     <div class="about-grid">
       <div>
-        <div class="section-tag">The Firm</div>
-        <h2 class="section-title">A Tirupati practice that starts with the record.</h2>
+        <div class="section-tag">The firm</div>
+        <h2 class="section-title">A Tirupati practice that starts with the record</h2>
         <div class="about-pillars">
           <div class="pillar"><div class="pillar-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="4" width="13" height="17" rx="1.5"/><path d="M9 4h6v2.5H9zM8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg></div><h4>Research</h4><p>Statutes, rules and case law are checked before pleadings are drafted.</p></div>
-          <div class="pillar"><div class="pillar-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v17M7.5 20.5h9M4.5 7h15M12 5.5l0 0"/><path d="M4.5 7 2 12.5a2.6 2.6 0 0 0 5 0L4.5 7zM19.5 7 17 12.5a2.6 2.6 0 0 0 5 0L19.5 7z"/></svg></div><h4>Procedure First</h4><p>Pleadings and arguments prepared with attention to procedure at every stage of a case.</p></div>
-          <div class="pillar"><div class="pillar-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-4 3.5V14H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M17 9h3a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v2.5L16 18h-3"/></svg></div><h4>Plain Language</h4><p>The law, the options and the next steps are explained at each stage.</p></div>
+          <div class="pillar"><div class="pillar-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v17M7.5 20.5h9M4.5 7h15M12 5.5l0 0"/><path d="M4.5 7 2 12.5a2.6 2.6 0 0 0 5 0L4.5 7zM19.5 7 17 12.5a2.6 2.6 0 0 0 5 0L19.5 7z"/></svg></div><h4>Procedure first</h4><p>Pleadings and arguments prepared with attention to procedure at every stage of a case.</p></div>
+          <div class="pillar"><div class="pillar-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-4 3.5V14H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M17 9h3a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v2.5L16 18h-3"/></svg></div><h4>Plain language</h4><p>The law, the options and the next steps are explained at each stage.</p></div>
           <div class="pillar"><div class="pillar-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3"/></svg></div><h4>Method</h4><p>Each matter follows the same steps, from the first notice to the final order.</p></div>
         </div>
       </div>
@@ -1132,9 +1151,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
         <p>The firm reads the record first (the deeds, the EC, the patta and adangal, the survey sketch, the orders) and builds the case from there, before the <strong>courts in Tirupati and Chittoor</strong>, the <strong>High Court of Andhra Pradesh</strong>, the <strong>Debt Recovery Tribunal</strong> and the <strong>NCLT</strong>.</p>
         <p>Documents can be shared electronically.</p>
         <div class="stat-bar">
-          <div class="stat-item"><div class="stat-num">1995</div><div class="stat-label">Est.</div></div>
+          <div class="stat-item"><div class="stat-num">1995</div><div class="stat-label">Established</div></div>
           <div class="stat-item"><div class="stat-num">9</div><div class="stat-label">Advocates</div></div>
-          <div class="stat-item"><div class="stat-num">9</div><div class="stat-label">Practice Areas</div></div>
+          <div class="stat-item"><div class="stat-num">9</div><div class="stat-label">Practice areas</div></div>
           <div class="stat-item"><div class="stat-num">6</div><div class="stat-label">Forums</div></div>
         </div>
       </div>
@@ -1145,27 +1164,27 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 <!-- PRACTICE AREAS -->
 <section id="practice">
   <div class="section-wrap">
-    <div class="section-tag">Practice Areas</div>
+    <div class="section-tag">Practice areas</div>
     <h2 class="section-title light">What the firm handles</h2>
     <p class="section-lead light">Nine areas, most of them anchored in land, money and public law. Each card opens a plain-language page on that area.</p>
     <div class="practice-grid swipe" data-label="Practice areas">
-      <div class="practice-card"><div class="practice-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 12 4l9 5H3zM5 9v8.5M9.7 9v8.5M14.3 9v8.5M19 9v8.5M3.5 17.5h17M2.5 20.5h19"/></svg></div><h3>Property &amp; Land Law</h3><ul><li>Title disputes &amp; declaration suits</li><li>Ryotwari patta claims &amp; estate abolition</li><li>Encumbrance challenges &amp; title verification</li><li>Revenue court proceedings &amp; mutation disputes</li><li>Registered sale deed challenges &amp; GPA disputes</li></ul>
+      <div class="practice-card"><div class="practice-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 12 4l9 5H3zM5 9v8.5M9.7 9v8.5M14.3 9v8.5M19 9v8.5M3.5 17.5h17M2.5 20.5h19"/></svg></div><h3>Property and land law</h3><ul><li>Title disputes &amp; declaration suits</li><li>Ryotwari patta claims &amp; estate abolition</li><li>Encumbrance challenges &amp; title verification</li><li>Revenue court proceedings &amp; mutation disputes</li><li>Registered sale deed challenges &amp; GPA disputes</li></ul>
         <a class='practice-more' href='/property-lawyer-tirupati'>View details →</a></div>
-      <div class="practice-card"><div class="practice-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v17M7.5 20.5h9M4.5 7h15M12 5.5l0 0"/><path d="M4.5 7 2 12.5a2.6 2.6 0 0 0 5 0L4.5 7zM19.5 7 17 12.5a2.6 2.6 0 0 0 5 0L19.5 7z"/></svg></div><h3>Constitutional &amp; Administrative Law</h3><ul><li>Writ of Mandamus &amp; Certiorari</li><li>Challenges to government orders &amp; GOs</li><li>Violations of Articles 14, 19, 21 &amp; 300-A</li><li>Implead petitions &amp; caveat proceedings</li><li>Stay applications &amp; interim injunctions</li></ul>
+      <div class="practice-card"><div class="practice-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v17M7.5 20.5h9M4.5 7h15M12 5.5l0 0"/><path d="M4.5 7 2 12.5a2.6 2.6 0 0 0 5 0L4.5 7zM19.5 7 17 12.5a2.6 2.6 0 0 0 5 0L19.5 7z"/></svg></div><h3>Constitutional and administrative law</h3><ul><li>Writ of Mandamus &amp; Certiorari</li><li>Challenges to government orders &amp; GOs</li><li>Violations of Articles 14, 19, 21 &amp; 300-A</li><li>Implead petitions &amp; caveat proceedings</li><li>Stay applications &amp; interim injunctions</li></ul>
         <a class='practice-more' href='/writ-petition-lawyer-ap'>View details →</a></div>
-      <div class="practice-card"><div class="practice-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 12 4l9 5H3zM5.5 9v8M10 9v8M14 9v8M18.5 9v8M3 17h18M2.5 20.5h19"/><circle cx="12" cy="6.8" r="0.9"/></svg></div><h3>Debt Recovery &amp; Banking Law</h3><ul><li>Securitisation &amp; SARFAESI proceedings</li><li>SA petitions before DRT, Hyderabad</li><li>Pre-closure &amp; foreclosure disputes</li><li>Recovery suits &amp; counter-claims</li><li>Appeals before DRAT</li></ul>
+      <div class="practice-card"><div class="practice-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 12 4l9 5H3zM5.5 9v8M10 9v8M14 9v8M18.5 9v8M3 17h18M2.5 20.5h19"/><circle cx="12" cy="6.8" r="0.9"/></svg></div><h3>Debt recovery and banking law</h3><ul><li>Securitisation &amp; SARFAESI proceedings</li><li>SA petitions before DRT, Hyderabad</li><li>Pre-closure &amp; foreclosure disputes</li><li>Recovery suits &amp; counter-claims</li><li>Appeals before DRAT</li></ul>
         <a class='practice-more' href='/debt-recovery-sarfaesi-lawyer-ap'>View details →</a></div>
-      <div class="practice-card"><div class="practice-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h8.5L19 7v13.5H7z"/><path d="M15.5 3.5V7H19M10 11h6M10 14.5h6M10 18h3.5"/><path d="M7 7H5v13.5a1.5 1.5 0 0 0 2 0"/></svg></div><h3>Civil Litigation &amp; Appeals</h3><ul><li>Original civil suits &amp; trial court matters</li><li>First appeals (AS) &amp; second appeals</li><li>Civil revision petitions (CRP)</li><li>Civil miscellaneous appeals (CMA)</li><li>Execution &amp; decree enforcement</li></ul>
+      <div class="practice-card"><div class="practice-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h8.5L19 7v13.5H7z"/><path d="M15.5 3.5V7H19M10 11h6M10 14.5h6M10 18h3.5"/><path d="M7 7H5v13.5a1.5 1.5 0 0 0 2 0"/></svg></div><h3>Civil litigation and appeals</h3><ul><li>Original civil suits &amp; trial court matters</li><li>First appeals (AS) &amp; second appeals</li><li>Civil revision petitions (CRP)</li><li>Civil miscellaneous appeals (CMA)</li><li>Execution &amp; decree enforcement</li></ul>
         <a class='practice-more' href='/civil-disputes-lawyer-tirupati'>View details →</a></div>
-      <div class="practice-card"><div class="practice-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg></div><h3>Land Acquisition &amp; Compensation</h3><ul><li>Challenges to Section 11 notifications and Section 19 declarations</li><li>Denotification petitions</li><li>Enhanced compensation claims</li><li>Compensation references (Section 18, 1894 Act; Section 64, 2013 Act)</li><li>Interim stay of possession</li></ul>
+      <div class="practice-card"><div class="practice-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg></div><h3>Land acquisition and compensation</h3><ul><li>Challenges to Section 11 notifications and Section 19 declarations</li><li>Denotification petitions</li><li>Enhanced compensation claims</li><li>Compensation references (Section 18, 1894 Act; Section 64, 2013 Act)</li><li>Interim stay of possession</li></ul>
         <a class='practice-more' href='/land-acquisition-lawyer-tirupati'>View details →</a></div>
-      <div class="practice-card"><div class="practice-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8.5 7h2M13.5 7h2M8.5 10.5h2M13.5 10.5h2M8.5 14h2M13.5 14h2M10.5 21v-3.5h3V21"/></svg></div><h3>Commercial &amp; Corporate Litigation</h3><ul><li>Commercial contract disputes</li><li>Government contract &amp; tender matters</li><li>LLP &amp; partnership disputes</li><li>Insolvency &amp; IBC proceedings (NCLT)</li><li>Intellectual property litigation</li></ul>
+      <div class="practice-card"><div class="practice-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8.5 7h2M13.5 7h2M8.5 10.5h2M13.5 10.5h2M8.5 14h2M13.5 14h2M10.5 21v-3.5h3V21"/></svg></div><h3>Commercial and corporate litigation</h3><ul><li>Commercial contract disputes</li><li>Government contract &amp; tender matters</li><li>LLP &amp; partnership disputes</li><li>Insolvency &amp; IBC proceedings (NCLT)</li><li>Intellectual property litigation</li></ul>
         <a class='practice-more' href='/agreements-contracts-lawyer-ap'>View details →</a></div>
-      <div class="practice-card"><div class="practice-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="4" width="13" height="17" rx="1.5"/><path d="M9 4h6v2.5H9zM8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg></div><h3>Revenue &amp; Regulatory Matters</h3><ul><li>Survey number disputes &amp; FMB challenges</li><li>Land use conversion proceedings</li><li>Municipal &amp; panchayat regulatory disputes</li><li>Housing scheme &amp; patta regularisation</li><li>RDO / MRO / JC proceeding representation</li></ul>
+      <div class="practice-card"><div class="practice-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="4" width="13" height="17" rx="1.5"/><path d="M9 4h6v2.5H9zM8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg></div><h3>Revenue and regulatory matters</h3><ul><li>Survey number disputes &amp; FMB challenges</li><li>Land use conversion proceedings</li><li>Municipal &amp; panchayat regulatory disputes</li><li>Housing scheme &amp; patta regularisation</li><li>RDO / MRO / JC proceeding representation</li></ul>
         <a class='practice-more' href='/property-revenue-disputes-tirupati'>View details →</a></div>
-      <div class="practice-card"><div class="practice-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c.8-3.6 3.3-5.6 6.5-5.6s5.7 2 6.5 5.6"/><path d="M16 4.7a3.4 3.4 0 0 1 0 6.6M18.2 14.8c1.7.7 2.9 2.4 3.3 5.2"/></svg></div><h3>Family, Labour &amp; Succession</h3><ul><li>Family property &amp; partition suits</li><li>Succession, inheritance &amp; will disputes</li><li>Specific performance suits</li><li>Labour union &amp; association matters</li><li>DGPA, cancellation &amp; revocation deeds</li></ul>
+      <div class="practice-card"><div class="practice-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c.8-3.6 3.3-5.6 6.5-5.6s5.7 2 6.5 5.6"/><path d="M16 4.7a3.4 3.4 0 0 1 0 6.6M18.2 14.8c1.7.7 2.9 2.4 3.3 5.2"/></svg></div><h3>Family, labour and succession</h3><ul><li>Family property &amp; partition suits</li><li>Succession, inheritance &amp; will disputes</li><li>Specific performance suits</li><li>Labour union &amp; association matters</li><li>DGPA, cancellation &amp; revocation deeds</li></ul>
         <a class='practice-more' href='/will-drafting-succession-ap'>View details →</a></div>
-      <div class="practice-card"><div class="practice-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3h7l4 4v11.5h-11z"/><path d="M15.5 3v4h4M11 11h6M11 14.5h4"/><path d="M5 7v14h11"/></svg></div><h3>Legal Opinions &amp; Due Diligence</h3><ul><li>Marketable title opinions</li><li>Property due diligence reports</li><li>Link document verification</li><li>Encumbrance certificate analysis</li><li>Pre-transaction risk assessment</li></ul>
+      <div class="practice-card"><div class="practice-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3h7l4 4v11.5h-11z"/><path d="M15.5 3v4h4M11 11h6M11 14.5h4"/><path d="M5 7v14h11"/></svg></div><h3>Legal opinions and due diligence</h3><ul><li>Marketable title opinions</li><li>Property due diligence reports</li><li>Link document verification</li><li>Encumbrance certificate analysis</li><li>Pre-transaction risk assessment</li></ul>
         <a class='practice-more' href='/property-lawyer-tirupati'>View details →</a></div>
     </div>
   </div>
@@ -1176,12 +1195,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   <div class="section-wrap toolkit-band reveal">
     <div class="toolkit-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="4" width="13" height="17" rx="1.5"/><path d="M9 4h6v2.5H9zM8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg></div>
     <div class="toolkit-copy">
-      <div class="section-tag">Buyer's Toolkit</div>
-      <h2>Buying a flat or land? <em>Build your document checklist.</em></h2>
+      <div class="section-tag">Buyer's toolkit</div>
+      <h2>Buying a flat or land? <em>Build your document checklist</em></h2>
       <p>Answer four quick questions and get a printable list of the documents to examine before you pay, with a plain-language note on what each one should show.</p>
       <p class="toolkit-more">Also: <a href="cheque-bounce-timeline.html">Cheque bounce timeline</a> · <a href="sarfaesi-notice-timeline.html">SARFAESI notice timeline</a> · <a href="spot-the-mistakes-agreement-of-sale.html">Spot the mistakes</a></p>
     </div>
-    <a class="btn-primary toolkit-btn" href="property-checklist.html">Open the Checklist</a>
+    <a class="btn-primary toolkit-btn" href="property-checklist.html">Open the checklist</a>
   </div>
 </section>
 
@@ -1191,10 +1210,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     <h2 class="section-title">How a matter runs</h2>
     <p class="section-lead">How a matter proceeds, from the first document to the final order.</p>
     <div class="why-grid swipe sw-narrow" data-label="How the firm works">
-      <div class="why-item"><div class="why-num">I</div><div class="why-text"><h4>Case Analysis</h4><p>Each matter begins with a review of the documents and facts, and an assessment of the risks, before any step is taken in court.</p></div></div>
-      <div class="why-item"><div class="why-num">II</div><div class="why-text"><h4>Focus on AP Law</h4><p>The firm's practice is rooted in the statutes, government orders and judgments that govern Andhra Pradesh, from the Estates Abolition Act to SARFAESI and beyond.</p></div></div>
-      <div class="why-item"><div class="why-num">III</div><div class="why-text"><h4>Interim Relief</h4><p>The early stage of a case often decides what happens to the property or account while it is pending. Applications for stays, temporary injunctions and ad-interim orders are made at that stage where the facts call for them.</p></div></div>
-      <div class="why-item"><div class="why-num">IV</div><div class="why-text"><h4>Each Stage</h4><p>From the first legal notice to the final order, the firm handles each stage: drafting, filing, arguing and execution.</p></div></div>
+      <div class="why-item"><div class="why-num">I</div><div class="why-text"><h4>Case analysis</h4><p>Each matter begins with a review of the documents and facts, and an assessment of the risks, before any step is taken in court.</p></div></div>
+      <div class="why-item"><div class="why-num">II</div><div class="why-text"><h4>Focus on AP law</h4><p>The firm's practice is rooted in the statutes, government orders and judgments that govern Andhra Pradesh, from the Estates Abolition Act to SARFAESI and beyond.</p></div></div>
+      <div class="why-item"><div class="why-num">III</div><div class="why-text"><h4>Interim relief</h4><p>The early stage of a case often decides what happens to the property or account while it is pending. Applications for stays, temporary injunctions and ad-interim orders are made at that stage where the facts call for them.</p></div></div>
+      <div class="why-item"><div class="why-num">IV</div><div class="why-text"><h4>Each stage</h4><p>From the first legal notice to the final order, the firm handles each stage: drafting, filing, arguing and execution.</p></div></div>
       <div class="why-item"><div class="why-num">V</div><div class="why-text"><h4>Forums</h4><p>The firm's advocates appear before trial courts, the High Court, the DRT and revenue tribunals in AP.</p></div></div>
     </div>
   </div>
@@ -1229,19 +1248,19 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
       <div class="partner-card">
         <div class="partner-portrait"><img src="photos/udaya-kumar.jpg" alt="Budda Udaya Kumar" width="780" height="1040" loading="lazy"></div>
         <h3>Budda Udaya Kumar</h3>
-        <div class="partner-title">Founding &amp; Senior Partner · In practice since 1995</div>
+        <div class="partner-title">Founding and senior partner · in practice since 1995</div>
         <p class="partner-bio">Budda Udaya Kumar has practised since 1995 in constitutional and civil litigation before the High Court of Andhra Pradesh, the Debt Recovery Tribunal at Hyderabad and district courts across the State. The practice centres on procedural law and on matters with long documentary records.</p>
         <p class="partner-bio">At the High Court, the work covers writ petitions against revenue and administrative orders, civil appeals and revisions, and applications for stay and injunction. Before the Debt Recovery Tribunal, it covers securitisation applications under the SARFAESI Act. Land acquisition work includes objections to notifications and references on compensation, and the trial court work extends to execution of decrees.</p>
-        <div class="expertise-label">Areas of Practice</div>
+        <div class="expertise-label">Areas of practice</div>
         <div class="partner-tags">
-          <span class="tag-rect">High Court Writ Petitions</span>
-          <span class="tag-rect">Civil Appeals</span>
-          <span class="tag-rect">Property Law</span>
+          <span class="tag-rect">High Court writ petitions</span>
+          <span class="tag-rect">Civil appeals</span>
+          <span class="tag-rect">Property law</span>
           <span class="tag-rect">DRT / SARFAESI</span>
-          <span class="tag-rect">Land Acquisition</span>
-          <span class="tag-rect">Constitutional Law</span>
-          <span class="tag-rect">Revenue Tribunals</span>
-          <span class="tag-rect">Execution Proceedings</span>
+          <span class="tag-rect">Land acquisition</span>
+          <span class="tag-rect">Constitutional law</span>
+          <span class="tag-rect">Revenue tribunals</span>
+          <span class="tag-rect">Execution proceedings</span>
         </div>
       </div>
       <div class="partner-card">
@@ -1250,16 +1269,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
         <div class="partner-title">Partner · Advocate, High Court of A.P.</div>
         <p class="partner-bio">Bharath Budda practises civil and commercial litigation before the High Court of Andhra Pradesh, the district courts at Tirupati and the National Company Law Tribunal. The litigation covers title and revenue disputes, writ petitions on administrative and constitutional questions, insolvency proceedings under the IBC, intellectual property and arbitration.</p>
         <p class="partner-bio">He also handles the firm’s advisory and startup work: title opinions and property due diligence, incorporation, founder and shareholder agreements, protection of trademarks and copyright, and commercial contracts.</p>
-        <div class="expertise-label">Areas of Practice</div>
+        <div class="expertise-label">Areas of practice</div>
         <div class="partner-tags">
-          <span class="tag-rect">Civil &amp; Commercial Litigation</span>
-          <span class="tag-rect">Title Disputes</span>
+          <span class="tag-rect">Civil and commercial litigation</span>
+          <span class="tag-rect">Title disputes</span>
           <span class="tag-rect">IBC / NCLT</span>
-          <span class="tag-rect">Constitutional Law</span>
+          <span class="tag-rect">Constitutional law</span>
           <span class="tag-rect">Arbitration</span>
-          <span class="tag-rect">Intellectual Property</span>
-          <span class="tag-rect">Startup &amp; Advisory</span>
-          <span class="tag-rect">Revenue Law</span>
+          <span class="tag-rect">Intellectual property</span>
+          <span class="tag-rect">Startup and advisory</span>
+          <span class="tag-rect">Revenue law</span>
         </div>
         <div class="partner-edu">
           <p>MSc Social Innovation &amp; Entrepreneurship, London School of Economics (2022–23) · LLM (Laws), Queen Mary University of London (Distinction, 2017–18) · BA LLB (Hons.), O.P. Jindal Global University (2012–17) · Enrolled with the Bar Council of Andhra Pradesh, AP/2224/2018</p>
@@ -1268,7 +1287,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     </div>
 
     <!-- SENIOR ASSOCIATES -->
-    <div class="tier-divider"><span class="tier-label">Senior Associates</span></div>
+    <div class="tier-divider"><span class="tier-label">Senior associates</span></div>
     <div class="senior-associates-grid swipe" data-label="Senior associates">
       <div class="senior-associate-card">
         <div class="sa-top">
@@ -1278,11 +1297,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
           </div>
           <div class="sa-info">
             <div class="sa-name">A. Venkatesulu</div>
-            <div class="sa-title-row"><span class="sa-title">Senior Associate</span><span class="sa-exp">20+ Years</span></div>
+            <div class="sa-title-row"><span class="sa-title">Senior associate</span><span class="sa-exp">20+ years</span></div>
           </div>
         </div>
         <p class="sa-bio">A. Venkatesulu has worked with the firm for over two decades on civil and property litigation in the trial courts of the Tirupati region. The work covers suits for declaration of title, possession, injunction and partition, the recording of evidence at trial, and proceedings before revenue authorities on patta, mutation and survey questions.</p>
-        <div class="jc-tags"><span class="jc-tag">Title &amp; Partition Suits</span><span class="jc-tag">Trial Proceedings</span><span class="jc-tag">Revenue Matters</span><span class="jc-tag">Injunctions</span></div>
+        <div class="jc-tags"><span class="jc-tag">Title and partition suits</span><span class="jc-tag">Trial proceedings</span><span class="jc-tag">Revenue matters</span><span class="jc-tag">Injunctions</span></div>
       </div>
       <div class="senior-associate-card">
         <div class="sa-top">
@@ -1291,11 +1310,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
           </div>
           <div class="sa-info">
             <div class="sa-name">T. Kiran Kumar</div>
-            <div class="sa-title-row"><span class="sa-title">Senior Associate</span><span class="sa-exp">10+ Years</span></div>
+            <div class="sa-title-row"><span class="sa-title">Senior associate</span><span class="sa-exp">10+ years</span></div>
           </div>
         </div>
         <p class="sa-bio">T. Kiran Kumar practises civil and family law before the courts at Tirupati. The work covers civil suits and their execution, including execution petitions for possession and recovery of money, and family matters such as maintenance, divorce and custody before the Family Court.</p>
-        <div class="jc-tags"><span class="jc-tag">Civil Suits</span><span class="jc-tag">Execution</span><span class="jc-tag">Family Law</span><span class="jc-tag">Local Courts</span></div>
+        <div class="jc-tags"><span class="jc-tag">Civil suits</span><span class="jc-tag">Execution</span><span class="jc-tag">Family law</span><span class="jc-tag">Local courts</span></div>
       </div>
     </div>
 
@@ -1303,27 +1322,27 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     <div class="tier-divider"><span class="tier-label">Associates</span></div>
     <div class="junior-associates-grid swipe" data-label="Associates">
       <div class="junior-card">
-        <div class="jc-head"><div class="avatar-wrap"><div class="avatar-fallback avatar-sm">KP</div></div><div><div class="junior-name">K. Pramod Kumar Reddy</div><div class="junior-badge">Associate · 2+ Yrs</div></div></div>
+        <div class="jc-head"><div class="avatar-wrap"><div class="avatar-fallback avatar-sm">KP</div></div><div><div class="junior-name">K. Pramod Kumar Reddy</div><div class="junior-badge">Associate · 2+ years</div></div></div>
         <p class="junior-bio">Civil and property litigation at Tirupati: suits for title and injunction, preparation of pleadings and filings, and appearances before revenue authorities.</p>
         <div class="jc-tags"><span class="jc-tag">Civil</span><span class="jc-tag">Property</span><span class="jc-tag">Revenue</span></div>
       </div>
       <div class="junior-card">
-        <div class="jc-head"><div class="avatar-wrap"><img class="avatar-img avatar-sm" src="photos/tejaswi-sreenivas.jpg" alt="Suda Tejaswi Sreenivas" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="avatar-fallback avatar-sm" style="display:none">ST</div></div><div><div class="junior-name">Suda Tejaswi Sreenivas</div><div class="junior-badge">Associate · 2+ Yrs</div></div></div>
+        <div class="jc-head"><div class="avatar-wrap"><img class="avatar-img avatar-sm" src="photos/tejaswi-sreenivas.jpg" alt="Suda Tejaswi Sreenivas" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="avatar-fallback avatar-sm" style="display:none">ST</div></div><div><div class="junior-name">Suda Tejaswi Sreenivas</div><div class="junior-badge">Associate · 2+ years</div></div></div>
         <p class="junior-bio">Commercial contracts and civil suits: drafting and review of agreements, and the conduct of suits at trial, from pleadings and interlocutory applications to evidence.</p>
-        <div class="jc-tags"><span class="jc-tag">Contracts</span><span class="jc-tag">Civil Suits</span><span class="jc-tag">Trial Work</span></div>
+        <div class="jc-tags"><span class="jc-tag">Contracts</span><span class="jc-tag">Civil suits</span><span class="jc-tag">Trial work</span></div>
       </div>
       <div class="junior-card">
-        <div class="jc-head"><div class="avatar-wrap"><img class="avatar-img avatar-sm" src="photos/venkat-sai.jpg" alt="Majjiga Venkat Sai" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="avatar-fallback avatar-sm" style="display:none">MV</div></div><div><div class="junior-name">Majjiga Venkat Sai</div><div class="junior-badge">Associate · 2+ Yrs</div></div></div>
+        <div class="jc-head"><div class="avatar-wrap"><img class="avatar-img avatar-sm" src="photos/venkat-sai.jpg" alt="Majjiga Venkat Sai" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="avatar-fallback avatar-sm" style="display:none">MV</div></div><div><div class="junior-name">Majjiga Venkat Sai</div><div class="junior-badge">Associate · 2+ years</div></div></div>
         <p class="junior-bio">Civil and criminal matters before the courts at Tirupati: bail applications, appearances in criminal trials, and civil suits at the filing, interim and evidence stages.</p>
         <div class="jc-tags"><span class="jc-tag">Criminal</span><span class="jc-tag">Bail</span><span class="jc-tag">Civil</span></div>
       </div>
       <div class="junior-card">
-        <div class="jc-head"><div class="avatar-wrap"><img class="avatar-img avatar-sm" src="photos/muni-sekhar.jpg" alt="T. Muni Sekhar" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="avatar-fallback avatar-sm" style="display:none">TM</div></div><div><div class="junior-name">T. Muni Sekhar</div><div class="junior-badge">Associate · 2+ Yrs</div></div></div>
+        <div class="jc-head"><div class="avatar-wrap"><img class="avatar-img avatar-sm" src="photos/muni-sekhar.jpg" alt="T. Muni Sekhar" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="avatar-fallback avatar-sm" style="display:none">TM</div></div><div><div class="junior-name">T. Muni Sekhar</div><div class="junior-badge">Associate · 2+ years</div></div></div>
         <p class="junior-bio">Property documentation and revenue work: sale, gift and settlement deeds, collection of encumbrance certificates and revenue records for title review, and mutation and patta applications.</p>
-        <div class="jc-tags"><span class="jc-tag">Documentation</span><span class="jc-tag">Title Review</span><span class="jc-tag">Revenue Records</span></div>
+        <div class="jc-tags"><span class="jc-tag">Documentation</span><span class="jc-tag">Title review</span><span class="jc-tag">Revenue records</span></div>
       </div>
       <div class="junior-card">
-        <div class="jc-head"><div class="avatar-wrap"><img class="avatar-img avatar-sm" src="photos/yaswanth-reddy.jpg" alt="A. Yaswanth Kumar Reddy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="avatar-fallback avatar-sm" style="display:none">YR</div></div><div><div class="junior-name">A. Yaswanth Kumar Reddy</div><div class="junior-badge">Associate · 1 Yr</div></div></div>
+        <div class="jc-head"><div class="avatar-wrap"><img class="avatar-img avatar-sm" src="photos/yaswanth-reddy.jpg" alt="A. Yaswanth Kumar Reddy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="avatar-fallback avatar-sm" style="display:none">YR</div></div><div><div class="junior-name">A. Yaswanth Kumar Reddy</div><div class="junior-badge">Associate · 1 year</div></div></div>
         <p class="junior-bio">Civil and property matters: legal research, drafting of pleadings, and preparation of documents and records for title review and hearings.</p>
         <div class="jc-tags"><span class="jc-tag">Civil</span><span class="jc-tag">Property</span><span class="jc-tag">Research</span></div>
       </div>
@@ -1334,16 +1353,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 <!-- COURTS -->
 <section id="courts">
   <div class="section-wrap">
-    <div class="section-tag">Courts &amp; Tribunals</div>
+    <div class="section-tag">Courts and tribunals</div>
     <h2 class="section-title">Where the firm appears</h2>
     <p class="section-lead">From the district courts in Tirupati to the High Court at Amaravati and the tribunals in Hyderabad.</p>
     <div class="courts-grid swipe" data-label="Courts and tribunals">
-      <div class="court-card"><div class="court-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 12 4l9 5H3zM5 9v8.5M9.7 9v8.5M14.3 9v8.5M19 9v8.5M3.5 17.5h17M2.5 20.5h19"/></svg></div><h3>High Court of Andhra Pradesh</h3><div class="court-location">Amaravati</div><ul><li>Writ Petitions (Article 226)</li><li>Civil Appeals &amp; CMAs</li><li>Letters Patent Appeals</li><li>Civil Revision Petitions</li></ul></div>
-      <div class="court-card"><div class="court-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 12 4l9 5H3zM5.5 9v8M10 9v8M14 9v8M18.5 9v8M3 17h18M2.5 20.5h19"/><circle cx="12" cy="6.8" r="0.9"/></svg></div><h3>Debt Recovery Tribunal</h3><div class="court-location">Hyderabad</div><ul><li>SA Proceedings</li><li>Recovery Applications</li><li>Securitisation Matters</li><li>DRAT Appeals</li></ul></div>
-      <div class="court-card"><div class="court-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v17M7.5 20.5h9M4.5 7h15M12 5.5l0 0"/><path d="M4.5 7 2 12.5a2.6 2.6 0 0 0 5 0L4.5 7zM19.5 7 17 12.5a2.6 2.6 0 0 0 5 0L19.5 7z"/></svg></div><h3>District &amp; Sub-ordinate Courts</h3><div class="court-location">Tirupati &amp; Chittoor District</div><ul><li>Civil Suits &amp; OS matters</li><li>Family Court proceedings</li><li>Execution proceedings</li><li>Criminal matters</li></ul></div>
-      <div class="court-card"><div class="court-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8.5 7h2M13.5 7h2M8.5 10.5h2M13.5 10.5h2M8.5 14h2M13.5 14h2M10.5 21v-3.5h3V21"/></svg></div><h3>National Company Law Tribunal</h3><div class="court-location">Amaravati Bench</div><ul><li>IBC / Insolvency proceedings</li><li>Section 7 and Section 9 IBC petitions</li><li>Company Law matters</li><li>Rectification petitions</li></ul></div>
-      <div class="court-card"><div class="court-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="4" width="13" height="17" rx="1.5"/><path d="M9 4h6v2.5H9zM8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg></div><h3>Revenue &amp; Statutory Tribunals</h3><div class="court-location">AP Revenue Courts</div><ul><li>RDO / MRO / JC proceedings</li><li>Settlement Officer appeals</li><li>AP Administrative Tribunal</li><li>State Consumer Commission</li></ul></div>
-      <div class="court-card"><div class="court-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><circle cx="12" cy="9" r="2.6"/><path d="M8.6 13.9 7.2 21 12 19l4.8 2-1.4-7.1"/></svg></div><h3>Arbitral Tribunals</h3><div class="court-location">Ad Hoc &amp; Institutional</div><ul><li>Commercial arbitration</li><li>Construction &amp; contract disputes</li><li>Section 34 challenges and Section 36 enforcement of awards</li></ul></div>
+      <div class="court-card"><div class="court-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 12 4l9 5H3zM5 9v8.5M9.7 9v8.5M14.3 9v8.5M19 9v8.5M3.5 17.5h17M2.5 20.5h19"/></svg></div><h3>High Court of Andhra Pradesh</h3><div class="court-location">Amaravati</div><ul><li>Writ petitions (Article 226)</li><li>Civil appeals and CMAs</li><li>Letters Patent appeals</li><li>Civil revision petitions</li></ul></div>
+      <div class="court-card"><div class="court-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 12 4l9 5H3zM5.5 9v8M10 9v8M14 9v8M18.5 9v8M3 17h18M2.5 20.5h19"/><circle cx="12" cy="6.8" r="0.9"/></svg></div><h3>Debt Recovery Tribunal</h3><div class="court-location">Hyderabad</div><ul><li>SA proceedings</li><li>Recovery applications</li><li>Securitisation matters</li><li>DRAT appeals</li></ul></div>
+      <div class="court-card"><div class="court-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v17M7.5 20.5h9M4.5 7h15M12 5.5l0 0"/><path d="M4.5 7 2 12.5a2.6 2.6 0 0 0 5 0L4.5 7zM19.5 7 17 12.5a2.6 2.6 0 0 0 5 0L19.5 7z"/></svg></div><h3>District and subordinate courts</h3><div class="court-location">Tirupati and Chittoor district</div><ul><li>Civil Suits &amp; OS matters</li><li>Family Court proceedings</li><li>Execution proceedings</li><li>Criminal matters</li></ul></div>
+      <div class="court-card"><div class="court-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8.5 7h2M13.5 7h2M8.5 10.5h2M13.5 10.5h2M8.5 14h2M13.5 14h2M10.5 21v-3.5h3V21"/></svg></div><h3>National Company Law Tribunal</h3><div class="court-location">Amaravati Bench</div><ul><li>IBC / Insolvency proceedings</li><li>Section 7 and Section 9 IBC petitions</li><li>Company law matters</li><li>Rectification petitions</li></ul></div>
+      <div class="court-card"><div class="court-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="4" width="13" height="17" rx="1.5"/><path d="M9 4h6v2.5H9zM8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg></div><h3>Revenue and statutory tribunals</h3><div class="court-location">AP revenue courts</div><ul><li>RDO / MRO / JC proceedings</li><li>Settlement Officer appeals</li><li>AP Administrative Tribunal</li><li>State Consumer Commission</li></ul></div>
+      <div class="court-card"><div class="court-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><circle cx="12" cy="9" r="2.6"/><path d="M8.6 13.9 7.2 21 12 19l4.8 2-1.4-7.1"/></svg></div><h3>Arbitral tribunals</h3><div class="court-location">Ad hoc and institutional</div><ul><li>Commercial arbitration</li><li>Construction &amp; contract disputes</li><li>Section 34 challenges and Section 36 enforcement of awards</li></ul></div>
     </div>
   </div>
 </section>
@@ -1353,15 +1372,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   <div class="section-wrap">
     <div class="startup-grid">
       <div>
-        <div class="section-tag">For Founders &amp; Businesses</div>
-        <h2 class="section-title light">Startup Legal Counsel in Andhra Pradesh</h2>
+        <div class="section-tag">For founders and businesses</div>
+        <h2 class="section-title light">Startup legal counsel in Andhra Pradesh</h2>
         <div class="startup-services swipe sw-narrow" data-label="Startup services">
-          <div class="startup-card"><div class="s-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8.5 7h2M13.5 7h2M8.5 10.5h2M13.5 10.5h2M8.5 14h2M13.5 14h2M10.5 21v-3.5h3V21"/></svg></div><h4>Company Incorporation</h4><p>Private limited, LLP, OPC, structure advice and registration support.</p></div>
-          <div class="startup-card"><div class="s-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5M8.5 17.5l5.6-5.6 1.6 1.6-5.6 5.6H8.5z"/></svg></div><h4>Founder Agreements</h4><p>Shareholder agreements, vesting schedules, co-founder dispute resolution.</p></div>
-          <div class="startup-card"><div class="s-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.1v.1h5v-.1c0-.8.4-1.6 1.1-2.1A6 6 0 0 0 12 3z"/></svg></div><h4>IP Protection</h4><p>Trademark filing, copyright, trade secrets, IP assignment clauses.</p></div>
-          <div class="startup-card"><div class="s-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="4" width="13" height="17" rx="1.5"/><path d="M9 4h6v2.5H9zM8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg></div><h4>Commercial Contracts</h4><p>Client agreements, NDAs, vendor contracts, SaaS terms and service agreements.</p></div>
-          <div class="startup-card"><div class="s-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v17M7.5 20.5h9M4.5 7h15M12 5.5l0 0"/><path d="M4.5 7 2 12.5a2.6 2.6 0 0 0 5 0L4.5 7zM19.5 7 17 12.5a2.6 2.6 0 0 0 5 0L19.5 7z"/></svg></div><h4>Dispute Resolution</h4><p>Commercial disputes, arbitration, debt recovery, breach of contract claims.</p></div>
-          <div class="startup-card"><div class="s-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg></div><h4>Legal Due Diligence</h4><p>Pre-investment legal audits, cap table review, regulatory compliance checks.</p></div>
+          <div class="startup-card"><div class="s-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8.5 7h2M13.5 7h2M8.5 10.5h2M13.5 10.5h2M8.5 14h2M13.5 14h2M10.5 21v-3.5h3V21"/></svg></div><h4>Company incorporation</h4><p>Private limited, LLP, OPC, structure advice and registration support.</p></div>
+          <div class="startup-card"><div class="s-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5M8.5 17.5l5.6-5.6 1.6 1.6-5.6 5.6H8.5z"/></svg></div><h4>Founder agreements</h4><p>Shareholder agreements, vesting schedules, co-founder dispute resolution.</p></div>
+          <div class="startup-card"><div class="s-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.1v.1h5v-.1c0-.8.4-1.6 1.1-2.1A6 6 0 0 0 12 3z"/></svg></div><h4>IP protection</h4><p>Trademark filing, copyright, trade secrets, IP assignment clauses.</p></div>
+          <div class="startup-card"><div class="s-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="4" width="13" height="17" rx="1.5"/><path d="M9 4h6v2.5H9zM8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg></div><h4>Commercial contracts</h4><p>Client agreements, NDAs, vendor contracts, SaaS terms and service agreements.</p></div>
+          <div class="startup-card"><div class="s-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v17M7.5 20.5h9M4.5 7h15M12 5.5l0 0"/><path d="M4.5 7 2 12.5a2.6 2.6 0 0 0 5 0L4.5 7zM19.5 7 17 12.5a2.6 2.6 0 0 0 5 0L19.5 7z"/></svg></div><h4>Dispute resolution</h4><p>Commercial disputes, arbitration, debt recovery, breach of contract claims.</p></div>
+          <div class="startup-card"><div class="s-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg></div><h4>Legal due diligence</h4><p>Pre-investment legal audits, cap table review, regulatory compliance checks.</p></div>
         </div>
       </div>
       <div class="startup-right">
@@ -1378,13 +1397,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 <section id="blog">
   <div class="section-wrap">
     <div class="section-tag">Guides</div>
-    <h2 class="section-title">Read before you buy.</h2>
+    <h2 class="section-title">Read before you buy</h2>
     <p class="section-lead">Practical, plain-language guidance on buying property and land in Andhra Pradesh: document checklists, the 22A register, buffer zones, revenue records, and the mistakes buyers make most often.</p>
     <div class="blog-layout" id="blogLayout">
       <a class='blog-featured' href='/insight-documents-before-buying-land' style='text-decoration:none;'>
-        <div class="blog-featured-img"><span class="blog-cat">Property Law</span></div>
+        <div class="blog-featured-img"><span class="blog-cat">Property law</span></div>
         <div class="blog-body">
-          <h3 class="blog-title">The 7 Documents You Must Check Before Buying Land in AP</h3>
+          <h3 class="blog-title">The 7 documents you must check before buying land in AP</h3>
           <p class="blog-excerpt">A practitioner checklist of the title deed, encumbrance certificate, patta, adangal, FMB and 22A check every land buyer must verify before paying a rupee.</p>
           <div class="blog-meta">
             <div class="blog-meta-author"><div class="author-dot">BB</div><span>Bharath Budda</span></div>
@@ -1395,21 +1414,21 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
       </a>
       <div class="blog-sidebar">
         <a class='blog-card' href='/insight-22a-register-explained' style='text-decoration:none;display:block;'>
-          <span style="display:inline-block;background:var(--steel);color:var(--gold-light);font-family:'JetBrains Mono',monospace;font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;padding:0.25rem 0.65rem;border-radius:2px;font-weight:500;margin-bottom:0.5rem;">Revenue Law</span>
-          <h3 class="blog-title">22A Register Explained: How to Check if a Property is Prohibited</h3>
+          <span style="display:inline-block;background:var(--steel);color:var(--gold-light);font-family:'JetBrains Mono',monospace;font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;padding:0.25rem 0.65rem;border-radius:2px;font-weight:500;margin-bottom:0.5rem;">Revenue law</span>
+          <h3 class="blog-title">22A register explained: how to check if a property is prohibited</h3>
           <p class="blog-excerpt">What Section 22A of the Registration Act, 1908 means, which lands cannot be registered, and how to check the prohibited property list before you buy.</p>
           <div class="blog-meta"><div class="blog-meta-author"><div class="author-dot">BB</div><span>Bharath Budda</span></div><span>·</span><span>February 2026</span></div>
         </a>
         <a class='blog-card' href='/insight-flat-buyer-mistakes' style='text-decoration:none;display:block;'>
-          <span style="display:inline-block;background:var(--steel);color:var(--gold-light);font-family:'JetBrains Mono',monospace;font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;padding:0.25rem 0.65rem;border-radius:2px;font-weight:500;margin-bottom:0.5rem;">Buyer Guide</span>
-          <h3 class="blog-title">8 Common Mistakes Flat Buyers Make in Tirupati</h3>
+          <span style="display:inline-block;background:var(--steel);color:var(--gold-light);font-family:'JetBrains Mono',monospace;font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;padding:0.25rem 0.65rem;border-radius:2px;font-weight:500;margin-bottom:0.5rem;">Buyer guide</span>
+          <h3 class="blog-title">8 common mistakes flat buyers make in Tirupati</h3>
           <p class="blog-excerpt">From skipping the AP RERA registration check to signing the builder agreement unread: eight common errors and how to avoid them.</p>
           <div class="blog-meta"><div class="blog-meta-author"><div class="author-dot">BB</div><span>Bharath Budda</span></div><span>·</span><span>March 2026</span></div>
         </a>
       </div>
     </div>
     <div style="text-align:center;margin-top:2.5rem;">
-      <a class="btn-outline" href="insights.html">View All Insights →</a>
+      <a class="btn-outline" href="insights.html">View all insights →</a>
     </div>
   </div>
 </section>
@@ -1491,36 +1510,36 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
         <p class="footer-desc">A practice based in Tirupati, Andhra Pradesh, since 1995: representation before the High Court of AP, the Debt Recovery Tribunal and courts across the State, advisory and non-litigation work, and legal support for startups and businesses.</p>
       </div>
       <div class="footer-col">
-        <h4>Property &amp; Real Estate</h4>
+        <h4>Property and real estate</h4>
         <ul class="footer-links">
-          <li><a href='/property-lawyer-tirupati'>Property Dispute Lawyer</a></li>
-          <li><a href='/property-revenue-disputes-tirupati'>Property &amp; Revenue Disputes</a></li>
-          <li><a href='/buying-a-flat-tirupati'>Buying a Flat</a></li>
-          <li><a href='/buying-land-tirupati'>Buying Land</a></li>
-          <li><a href='property-checklist.html'>Document Checklist</a></li>
-          <li><a href='resources.html'>All Tools &amp; Guides</a></li>
-          <li><a href='/land-acquisition-lawyer-tirupati'>Land Acquisition</a></li>
+          <li><a href='/property-lawyer-tirupati'>Property dispute lawyer</a></li>
+          <li><a href='/property-revenue-disputes-tirupati'>Property and revenue disputes</a></li>
+          <li><a href='/buying-a-flat-tirupati'>Buying a flat</a></li>
+          <li><a href='/buying-land-tirupati'>Buying land</a></li>
+          <li><a href='property-checklist.html'>Document checklist</a></li>
+          <li><a href='resources.html'>All tools and guides</a></li>
+          <li><a href='/land-acquisition-lawyer-tirupati'>Land acquisition</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Litigation &amp; Disputes</h4>
+        <h4>Litigation and disputes</h4>
         <ul class="footer-links">
-          <li><a href='/civil-disputes-lawyer-tirupati'>Civil Disputes</a></li>
-          <li><a href='/debt-recovery-sarfaesi-lawyer-ap'>Debt Recovery &amp; SARFAESI</a></li>
-          <li><a href='/consumer-lawyer-tirupati'>Consumer Disputes</a></li>
-          <li><a href='/high-court-lawyer-tirupati'>High Court Practice</a></li>
-          <li><a href='/writ-petition-lawyer-ap'>Writ Petitions</a></li>
-          <li><a href='/bail-criminal-lawyer-tirupati'>Bail &amp; Criminal</a></li>
+          <li><a href='/civil-disputes-lawyer-tirupati'>Civil disputes</a></li>
+          <li><a href='/debt-recovery-sarfaesi-lawyer-ap'>Debt recovery and SARFAESI</a></li>
+          <li><a href='/consumer-lawyer-tirupati'>Consumer disputes</a></li>
+          <li><a href='/high-court-lawyer-tirupati'>High Court practice</a></li>
+          <li><a href='/writ-petition-lawyer-ap'>Writ petitions</a></li>
+          <li><a href='/bail-criminal-lawyer-tirupati'>Bail and criminal</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>Documentation</h4>
         <ul class="footer-links">
-          <li><a href='/agreements-contracts-lawyer-ap'>Agreements &amp; Contracts</a></li>
-          <li><a href='/lease-agreement-lawyer-tirupati'>Lease &amp; Rent Agreements</a></li>
-          <li><a href='/will-drafting-succession-ap'>Wills &amp; Succession</a></li>
-          <li><a href='startup-legal-services-ap.html'>Startups &amp; Businesses</a></li>
-          <li><a href='legal-advisory-opinions-ap.html'>Advisory &amp; Opinions</a></li>
+          <li><a href='/agreements-contracts-lawyer-ap'>Agreements and contracts</a></li>
+          <li><a href='/lease-agreement-lawyer-tirupati'>Lease and rent agreements</a></li>
+          <li><a href='/will-drafting-succession-ap'>Wills and succession</a></li>
+          <li><a href='startup-legal-services-ap.html'>Startups and businesses</a></li>
+          <li><a href='legal-advisory-opinions-ap.html'>Advisory and opinions</a></li>
         </ul>
       </div>
       <div class="footer-col footer-contact">
@@ -1532,7 +1551,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
           <a href="mailto:buklawoffice@gmail.com">buklawoffice@gmail.com</a><br>
           <a href="tel:+917337079411">+91 7337079411</a> &nbsp;<span style="font-size:0.72rem;color:rgba(201,168,76,0.9);">Office / WhatsApp</span><br>
           <span style="font-size:0.75rem;color:rgba(232,213,163,0.8);">For appointments, please call or message the office on WhatsApp.</span><br><br>
-          <strong style="color:var(--gold);font-size:0.75rem;">Office Hours</strong><br>
+          <strong style="color:var(--gold);font-size:0.75rem;">Office hours</strong><br>
           Mon – Sat: 9:00 AM – 6:00 PM
         </p>
       </div>
@@ -1548,7 +1567,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 <div class="modal-overlay" id="consultModal" onclick="handleOverlayClick(event)">
   <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-header">
-      <h3 id="modalTitle">Contact Us</h3>
+      <h3 id="modalTitle">Contact us</h3>
       <p>Office hours: Mon to Sat, 9 AM to 6 PM.</p>
       <button class="modal-close" onclick="closeModal()" aria-label="Close">&#x2715;</button>
     </div>
@@ -1558,15 +1577,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
           <input type="hidden" name="form-name" value="consultation">
           <p style="display:none;"><input name="bot-field"></p>
           <div class="form-group">
-            <label for="fname">Full Name <span>*</span></label>
+            <label for="fname">Full name <span>*</span></label>
             <input type="text" id="fname" name="name" placeholder="Your name" required autocomplete="name">
           </div>
           <div class="form-group">
-            <label for="fcontact">Phone Number or Email <span>*</span></label>
+            <label for="fcontact">Phone number or email <span>*</span></label>
             <input type="text" id="fcontact" name="contact" placeholder="+91 98765 43210 or you@email.com" required>
           </div>
           <div class="form-group">
-            <label>Nature of Matter <span style="color:var(--text-muted);font-weight:300;">(optional)</span></label>
+            <label>Nature of matter <span style="color:var(--text-muted);font-weight:300;">(optional)</span></label>
             <div class="problem-tags" id="problemTags">
               <button type="button" class="problem-tag" onclick="toggleTag(this)">Property / Land Dispute</button>
               <button type="button" class="problem-tag" onclick="toggleTag(this)">Title Verification</button>
@@ -1583,16 +1602,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
             <input type="hidden" name="matter_type" id="matterTypeInput">
           </div>
           <div class="form-group">
-            <label for="fdesc">Brief Description <span style="color:var(--text-muted);font-weight:300;">(optional)</span></label>
+            <label for="fdesc">Brief description <span style="color:var(--text-muted);font-weight:300;">(optional)</span></label>
             <textarea id="fdesc" name="description" placeholder="A few sentences about your situation, entirely optional."></textarea>
           </div>
           <p class="form-disclaimer"><strong>Disclaimer:</strong> Submitting this form does not create an advocate-client relationship. The information shared is solely for scheduling a callback and will be kept strictly confidential. This website does not provide legal advice and is not intended to solicit clients. See the <a href="privacy.html" style="color:var(--gold);">privacy notice</a>.</p>
-          <button type="submit" class="form-submit" id="submitBtn">Send Enquiry</button>
+          <button type="submit" class="form-submit" id="submitBtn">Send enquiry</button>
         </form>
       </div>
       <div id="formSuccess" style="display:none;" class="form-success">
         <div class="success-icon"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8 5.7-5.8"/></svg></div>
-        <h4>Thank You for Reaching Out</h4>
+        <h4>Thank you for reaching out</h4>
         <p>The message has been received. Enquiries are answered on working days.<br><br>
         Phone / WhatsApp:<br>
         <strong style="color:var(--steel);">+91 7337079411</strong></p>
@@ -1656,7 +1675,7 @@ document.getElementById('consultForm').addEventListener('submit', async function
   e.preventDefault();
   const btn = document.getElementById('submitBtn');
   btn.disabled = true;
-  btn.textContent = 'Sending...';
+  btn.textContent = 'Sending…';
   const formData = new FormData(this);
   try {
     const res = await fetch('/', {
@@ -1672,7 +1691,7 @@ document.getElementById('consultForm').addEventListener('submit', async function
     }
   } catch(err) {
     btn.disabled = false;
-    btn.textContent = 'Send Enquiry';
+    btn.textContent = 'Send enquiry';
     alert('Something went wrong. Please call the office at +91 7337079411');
   }
 });
