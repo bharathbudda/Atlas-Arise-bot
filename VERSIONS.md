@@ -22,7 +22,7 @@ A version number is given when a change goes live, not while it sits on the prev
 | Proposed | Commits | What changes |
 |---|---|---|
 | 3.1 | 57788c7, 93dd9f7, 61fd973 | Visual craft (third set of tips): full-height sections that fit phone browsers, soft edges on swipe rows that show which way there is more, icon lines that match their labels, smoother badge gradients; plus the "How a matter runs" numbering fix (IV, V). |
-| 3.2 | branch `claude/unslop` | Home page polish with the Unslop method: sentence case for headings, buttons, nav and labels (the gold section kicker stays uppercase), no full stops on headlines, a neutral button shadow instead of the gold glow, named transitions instead of `transition: all`. Home page only; sits on top of 3.1. |
+| 3.2 | 00d7432, 113b275, 250e766 and the next commit, on the preview link | Home page polish with the Unslop method: sentence case for headings, buttons, nav and labels (the gold section kicker stays uppercase), no full stops on headlines, a neutral button shadow instead of the gold glow, named transitions instead of `transition: all`. Home page only; sits on top of 3.1. |
 
 ## Restoring an earlier version
 
