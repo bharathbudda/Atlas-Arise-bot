@@ -23,7 +23,7 @@ A version number is given when a change goes live, not while it sits on the prev
 |---|---|---|
 | 3.1 | 57788c7, 93dd9f7, 61fd973 | Visual craft (third set of tips): full-height sections that fit phone browsers, soft edges on swipe rows that show which way there is more, icon lines that match their labels, smoother badge gradients; plus the "How a matter runs" numbering fix (IV, V). |
 | 3.2 | 00d7432 to 58b75cc, on the preview link | Home page polish with the Unslop method: sentence case for headings, buttons, nav and labels (the gold section kicker stays uppercase), no full stops on headlines, a neutral button shadow instead of the gold glow, named transitions instead of `transition: all`. Home page only; sits on top of 3.1. |
-| 3.3 | 034ae48, on the preview link | UI states (fourth set of tips): a proper "page not found" page with the ways back, call-back requests that say when the phone is offline and keep what was typed, photo boxes that show a soft tint while loading. Sits on top of 3.2. |
+| 3.3 | 034ae48, on the preview link | UI states (fifth set of tips): a proper "page not found" page with the ways back, call-back requests that say when the phone is offline and keep what was typed, photo boxes that show a soft tint while loading. Sits on top of 3.2. |
 
 ## Restoring an earlier version
 
