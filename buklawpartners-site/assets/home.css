@@ -23,6 +23,7 @@ p { margin: 0; }
 .skip { position: absolute; left: -999px; top: 0; z-index: 100; background: var(--gold); color: var(--navy); padding: .6rem 1rem; }
 .skip:focus { left: 1rem; top: 1rem; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.sec:not(.contact) :focus-visible { outline-color: var(--gold-deep); }
 
 /* buttons */
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.4rem; border-radius: 999px; font: 600 1rem/1 var(--sans); text-decoration: none; border: 1px solid transparent; transition: background-color .2s, border-color .2s, color .2s; }
@@ -38,12 +39,12 @@ p { margin: 0; }
 .brand { font: 600 1.05rem/1 var(--sans); letter-spacing: .06em; color: var(--gold); text-decoration: none; }
 .nav { display: none; }
 .nav a { color: rgb(238 241 246 / .82); text-decoration: none; font-size: .95rem; }
-.nav a:hover { color: #fff; }
+.nav a:not(.btn):hover { color: #fff; }
 .menu-btn { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; margin-right: -12px; background: none; border: 0; color: #F4F6F9; cursor: pointer; }
 .menu-btn svg { width: 26px; height: 26px; }
-.menu { position: fixed; inset: 0; z-index: 30; background: var(--navy); padding: 1.25rem var(--pad) 2rem; display: none; flex-direction: column; overflow-y: auto; }
+.menu { position: fixed; inset: 0; z-index: 30; background: var(--navy); padding: 0 var(--pad) 2rem; display: none; flex-direction: column; overflow-y: auto; }
 .menu.open { display: flex; }
-.menu-head { display: flex; align-items: center; justify-content: space-between; height: 52px; }
+.menu-head { display: flex; align-items: center; justify-content: space-between; height: 76px; flex: none; }
 .menu nav { display: flex; flex-direction: column; margin-top: 2rem; }
 .menu nav a { font: 500 1.9rem/1.2 var(--serif); color: #F4F6F9; text-decoration: none; padding: .55rem 0; border-bottom: 1px solid var(--line-dark); }
 .menu .btn { margin-top: 2rem; align-self: flex-start; }
@@ -89,7 +90,7 @@ body.menu-open { overflow: hidden; }
 .aside-link { margin-top: 2rem; font-size: 1rem; }
 .aside-link a { color: var(--gold-deep); font-weight: 600; text-underline-offset: 4px; }
 @media (min-width: 900px) {
-  .areas { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem; border-top: 0; }
+  .areas { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem; border-top: 0; border-bottom: 1px solid var(--line); }
   .areas li { border-top: 1px solid var(--line); }
   .areas a { border-bottom: 0; padding: 1.4rem 0; }
 }

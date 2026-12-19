@@ -56,7 +56,7 @@
   },
   "geo": { "@type": "GeoCoordinates", "latitude": 13.636471, "longitude": 79.4198234 },
   "hasMap": "https://maps.google.com/?cid=1508555770990145815",
-  "image": "https://buklawpartners.com/photos/office/chambers-desk-1200.jpg",
+  "image": "https://buklawpartners.com/photos/art/chambers-gold-1800.jpg",
   "logo": "https://buklawpartners.com/favicon.svg",
   "openingHoursSpecification": {
     "@type": "OpeningHoursSpecification",
@@ -153,7 +153,7 @@
 <section class="hero" id="hero" aria-labelledby="heroH">
   <div class="wrap hero-text">
     <h1 id="heroH">Advocates in Tirupati since 1995</h1>
-    <p class="hero-sub">Property, banking and High Court litigation across Andhra Pradesh, and the documents that come before it.</p>
+    <p class="hero-sub">Property, banking and High Court litigation across Andhra Pradesh, and the drafting and opinions that come before it.</p>
     <div class="hero-act">
       <a href="tel:+917337079411" class="btn btn-gold">Call the office</a>
       <a href="https://wa.me/917337079411?text=Hello%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20a%20legal%20matter." class="btn btn-line" target="_blank" rel="noopener">WhatsApp</a>
@@ -193,7 +193,7 @@
   <div class="wrap firm-grid">
     <div class="firm-copy">
       <h2 id="aboutH">A practice that starts with the record</h2>
-      <p class="lead">Most matters begin with a document: a sale deed, a bank notice, a summons. Every one starts with reading that record in full.</p>
+      <p class="lead">Most matters begin with a document: a sale deed, a bank notice, a summons. The firm reads that record in full before advising.</p>
       <p>Budda Udaya Kumar founded the practice in 1995. Today nine advocates work from the chambers at VV Plaza, Tirupati.</p>
       <ul class="forums">
         <li>High Court of Andhra Pradesh<span>Amaravati</span></li>
@@ -277,7 +277,7 @@
           </div>
           <p class="mb-fine">WhatsApp opens with your message ready to send to +91 73370 79411. Tap send there to deliver it.</p>
         </fieldset>
-        <div class="mb-nav"><button type="button" class="mb-back" id="mbBack" hidden>← Back</button></div>
+        <div class="mb-nav"><button type="button" class="mb-back" id="mbBack" hidden>Back</button></div>
         <p class="qstatus" id="quickStatus" role="status"></p>
         <noscript><p class="mb-fine">Please call +91 73370 79411 or message on WhatsApp.</p></noscript>
       </form>
@@ -339,8 +339,10 @@
 <script>
 (function(){
   var menu = document.getElementById('menu'), open = document.getElementById('menuBtn'), close = document.getElementById('menuClose');
+  var behind = document.querySelectorAll('header.top, main, footer.foot, .skip');
   function set(on){
     menu.classList.toggle('open', on); document.body.classList.toggle('menu-open', on);
+    behind.forEach(function(el){ if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert'); });
     open.setAttribute('aria-expanded', on ? 'true' : 'false');
     (on ? close : open).focus();
   }
