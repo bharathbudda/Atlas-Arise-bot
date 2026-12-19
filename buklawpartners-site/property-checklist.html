@@ -77,7 +77,7 @@ body { font-family:'DM Sans',sans-serif; background:var(--ivory); color:var(--in
 .step-n { font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:600; color:var(--gold); line-height:1; flex-shrink:0; min-width:2rem; }
 .step-t h4 { font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-weight:600; color:var(--steel); margin-bottom:0.25rem; }
 .step-t p { font-size:0.88rem; color:var(--text-muted); line-height:1.7; margin:0; }
-.callout { border-left:3px solid var(--gold); background:var(--white); padding:1.25rem 1.5rem; margin:2rem 0; border-radius:0 4px 4px 0; }
+.callout {  background:var(--white); padding:1.25rem 1.5rem; margin:2rem 0; border-radius:0 4px 4px 0; }
 .callout-label { font-family:'JetBrains Mono',monospace; font-size:0.6rem; color:var(--gold); text-transform:uppercase; letter-spacing:0.15em; margin-bottom:0.5rem; }
 .callout p { font-size:0.9rem; color:var(--text-mid); line-height:1.75; margin:0; }
 .faq-block { margin:1.5rem 0; }
@@ -120,7 +120,7 @@ html { scroll-padding-top: 84px; }
 .ck-opt label strong { display: block; font-size: 0.95rem; color: var(--ink); font-weight: 500; margin-bottom: 0.2rem; }
 .ck-opt label span { font-size: 0.8rem; color: var(--text-mid); line-height: 1.5; }
 .ck-opt label:hover { border-color: var(--gold); transform: translateY(-2px); }
-.ck-opt input:checked + label { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(201,168,76,0.45) inset; background: #FFFCF4; }
+.ck-opt input:checked + label { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(201,168,76,0.45) inset; background: #F4F6F9; }
 .ck-opt input:focus-visible + label { outline: 2px solid var(--gold); outline-offset: 3px; }
 .ck-go { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin: 0.5rem 0 1rem; }
 .ck-go button { border: 0; cursor: pointer; font-family: 'DM Sans', sans-serif; }
@@ -146,7 +146,7 @@ html { scroll-padding-top: 84px; }
 .ck-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
 .ck-btn { background: transparent; border: 1px solid var(--steel); color: var(--steel); border-radius: 3px; padding: 0.7rem 1.2rem; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
 .ck-btn:hover { background: var(--steel); color: var(--gold-light); }
-.ck-note { font-size: 0.82rem; color: var(--text-mid); line-height: 1.7; margin-top: 1.5rem; padding: 1rem 1.25rem; border-left: 3px solid var(--gold); background: #FBF8F1; }
+.ck-note { font-size: 0.82rem; color: var(--text-mid); line-height: 1.7; margin-top: 1.5rem; padding: 1rem 1.25rem; border: 1px solid rgba(11,22,38,.12); border-radius: 6px; background: #fff; }
 .ck-print-head { display: none; }
 @media (max-width: 600px) { .ck, .ck-res { padding-left: 1.25rem; padding-right: 1.25rem; } .ck-head { grid-template-columns: 1fr; } .ck-prog { text-align: left; } .ck-body { padding: 0.25rem 1.1rem 1.25rem; } }
 @media print {
@@ -197,7 +197,7 @@ html { scroll-padding-top: 84px; }
       </svg>
     </div>
     <div class="ed-firm">BUK LAW PARTNERS</div>
-    <div class="ed-firm-sub">Advocates &amp; Legal Consultants · Tirupati</div>
+    <div class="ed-firm-sub">Advocates &amp; Legal Consultants, Tirupati</div>
     <h2 id="edTitle" class="ed-title">Disclaimer</h2>
     <div class="ed-body">
       <p>The Bar Council of India does not permit the solicitation of work or advertising by advocates. By proceeding, you acknowledge and confirm that:</p>
@@ -213,21 +213,20 @@ html { scroll-padding-top: 84px; }
 </div>
 
 <nav id="navbar">
-  <a href="index.html" class="nav-logo">BUK LAW PARTNERS<span>Advocates &amp; Legal Consultants · AP</span></a>
+  <a href="index.html" class="nav-logo">BUK LAW PARTNERS<span>Advocates &amp; Legal Consultants, AP</span></a>
   <div class="pn-links"><a href="index.html#start">Practice areas</a><a href="resources.html">Tools &amp; guides</a><a href="insights.html">Insights</a><a href="index.html#about">The firm</a><a class="pn-cta" href="#ask" data-ev="enquiry_start" data-ev-label="nav">Contact</a></div>
 </nav>
 <div class="pg-progress" aria-hidden="true"><i></i></div>
 <header class="lp-hero ph-lite">
   <div class="lp-hero-inner">
-    <div class="lp-tag">Buyer's Toolkit · Andhra Pradesh</div>
-    <h1>Property <em>Document Checklist</em></h1>
+    <h1>Property Document Checklist</h1>
     <p>Answer four questions about the property you are buying. The checklist lists the documents to examine before you pay, with a plain-language note on what each one should show. You can tick items off as you go and print or save the list.</p>
   </div>
 </header>
 <div class="pw pw-tool">
 <main id="main">
 <form class="ck" id="ckForm" novalidate>
-  <fieldset class="ck-q"><legend><b>01</b> What are you buying?</legend>
+  <fieldset class="ck-q"><legend>What are you buying?</legend>
     <div class="ck-opts">
       <div class="ck-opt"><input type="radio" name="type" id="t-flat" value="flat"><label for="t-flat"><strong>A flat or apartment</strong><span>In a building or apartment project</span></label></div>
       <div class="ck-opt"><input type="radio" name="type" id="t-plot" value="plot"><label for="t-plot"><strong>A plot or site</strong><span>An open plot, often in a layout</span></label></div>
@@ -235,14 +234,14 @@ html { scroll-padding-top: 84px; }
       <div class="ck-opt"><input type="radio" name="type" id="t-agri" value="agri"><label for="t-agri"><strong>Agricultural land</strong><span>Farm land, with or without plans to build</span></label></div>
     </div>
   </fieldset>
-  <fieldset class="ck-q"><legend><b>02</b> Who is selling?</legend>
+  <fieldset class="ck-q"><legend>Who is selling?</legend>
     <div class="ck-opts">
       <div class="ck-opt"><input type="radio" name="seller" id="s-builder" value="builder"><label for="s-builder"><strong>A builder or developer</strong><span>Selling units or plots in a project</span></label></div>
       <div class="ck-opt"><input type="radio" name="seller" id="s-owner" value="owner"><label for="s-owner"><strong>The owner or owners</strong><span>Selling directly, in their own names</span></label></div>
       <div class="ck-opt"><input type="radio" name="seller" id="s-gpa" value="gpa"><label for="s-gpa"><strong>An agent for the owner</strong><span>Someone holding a power of attorney</span></label></div>
     </div>
   </fieldset>
-  <fieldset class="ck-q"><legend><b>03</b> How did the seller get the property?</legend>
+  <fieldset class="ck-q"><legend>How did the seller get the property?</legend>
     <div class="ck-opts">
       <div class="ck-opt"><input type="radio" name="acq" id="a-bought" value="bought"><label for="a-bought"><strong>Bought it</strong><span>Under a registered sale deed</span></label></div>
       <div class="ck-opt"><input type="radio" name="acq" id="a-inherited" value="inherited"><label for="a-inherited"><strong>Inherited it</strong><span>From a parent or other relative</span></label></div>
@@ -250,7 +249,7 @@ html { scroll-padding-top: 84px; }
       <div class="ck-opt"><input type="radio" name="acq" id="a-unsure" value="unsure"><label for="a-unsure"><strong>Not sure</strong><span>The seller hasn't said yet</span></label></div>
     </div>
   </fieldset>
-  <fieldset class="ck-q"><legend><b>04</b> Is it near a lake, tank, river, canal or the sea?</legend>
+  <fieldset class="ck-q"><legend>Is it near a lake, tank, river, canal or the sea?</legend>
     <div class="ck-opts">
       <div class="ck-opt"><input type="radio" name="water" id="w-yes" value="yes"><label for="w-yes"><strong>Yes</strong><span>Close to a water body or low-lying area</span></label></div>
       <div class="ck-opt"><input type="radio" name="water" id="w-no" value="no"><label for="w-no"><strong>No</strong><span>Not near any water body</span></label></div>
@@ -264,7 +263,7 @@ html { scroll-padding-top: 84px; }
 </form>
 
 <section class="ck-res" id="ckRes" hidden aria-live="polite">
-  <div class="ck-print-head">BUK Law Partners · Property Document Checklist · buklawpartners.com</div>
+  <div class="ck-print-head">BUK Law Partners, Property Document Checklist, buklawpartners.com</div>
   <div class="ck-head">
     <div><h2 id="ckTitle"><span class="h2-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-folder-open"/></svg></span>Your checklist</h2><p class="lead-pt"></div></p>
     <div class="ck-prog"><span id="ckCount">0 of 0 checked</span><div class="ck-bar"><i id="ckBar"></i></div></div>
@@ -281,20 +280,20 @@ html { scroll-padding-top: 84px; }
 <div class="related">
   <h4>Guides Behind This Checklist</h4>
   <div class="related-links swipe" data-label="Related pages">
-    <a href="buying-a-flat-tirupati.html"><span class="rl-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-building-2"/></svg></span><span>Buying a Flat</span><svg class="ic rl-go" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-up-right"/></svg></a>
-    <a href="buying-land-tirupati.html"><span class="rl-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-map"/></svg></span><span>Buying Land</span><svg class="ic rl-go" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-up-right"/></svg></a>
-    <a href="insight-documents-before-buying-land.html"><span class="rl-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-map"/></svg></span><span>7 Documents Before Buying Land</span><svg class="ic rl-go" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-up-right"/></svg></a>
-    <a href="insight-encumbrance-certificate.html"><span class="rl-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-file-search"/></svg></span><span>The Encumbrance Certificate</span><svg class="ic rl-go" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-up-right"/></svg></a>
-    <a href="insight-22a-register-explained.html"><span class="rl-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-ban"/></svg></span><span>22A Register Explained</span><svg class="ic rl-go" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-up-right"/></svg></a>
-    <a href="insight-buffer-zone-water-bodies.html"><span class="rl-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-waves"/></svg></span><span>Buffer Zones &amp; Water Bodies</span><svg class="ic rl-go" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-up-right"/></svg></a>
+    <a href="buying-a-flat-tirupati.html"><span>Buying a Flat</span></a>
+    <a href="buying-land-tirupati.html"><span>Buying Land</span></a>
+    <a href="insight-documents-before-buying-land.html"><span>7 Documents Before Buying Land</span></a>
+    <a href="insight-encumbrance-certificate.html"><span>The Encumbrance Certificate</span></a>
+    <a href="insight-22a-register-explained.html"><span>22A Register Explained</span></a>
+    <a href="insight-buffer-zone-water-bodies.html"><span>Buffer Zones &amp; Water Bodies</span></a>
   </div>
 </div>
-<section class="cta-end" aria-label="Next step"><div class="cta-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-folder-open"/></svg></div><div><h2 class="cta-h">Contacting the office</h2><p>The enquiry form records the enquiry and opens WhatsApp with the message ready.</p></div><div class="cta-btns"><button type="button" class="tc-go" data-open-ask data-ev-label="property-checklist-end">Enquiry form <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a href="tel:+917337079411" data-ev="call" data-ev-label="property-checklist-end"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h3.5l2 5-2.4 1.5a11.5 11.5 0 0 0 5.9 5.9l1.5-2.4 5 2v3.5a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3 5.5a2 2 0 0 1 2-2z"/></svg>Call the office</a></div></section>
+<section class="cta-end" aria-label="Next step"><div class="cta-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-folder-open"/></svg></div><div><h2 class="cta-h">Contacting the office</h2><p>The enquiry form records the enquiry and opens WhatsApp with the message ready.</p></div><div class="cta-btns"><button type="button" class="tc-go" data-open-ask data-ev-label="property-checklist-end">Enquiry form</button><a href="tel:+917337079411" data-ev="call" data-ev-label="property-checklist-end"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h3.5l2 5-2.4 1.5a11.5 11.5 0 0 0 5.9 5.9l1.5-2.4 5 2v3.5a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3 5.5a2 2 0 0 1 2-2z"/></svg>Call the office</a></div></section>
 </main>
-<aside class="pw-aside" aria-label="Contact the office"><div class="talk-card"><p class="ask-k">Contact</p><p class="tc-t">Phone, WhatsApp, or the enquiry form.</p><button type="button" class="tc-go" data-open-ask data-ev-label="property-checklist-side">Enquiry form <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><div class="tc-alt"><a href="https://wa.me/917337079411?text=Hello%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20a%20legal%20matter." target="_blank" rel="noopener" data-ev="whatsapp" data-ev-label="property-checklist-side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8.5 8.5 0 1 1 8 18.8z"/></svg>WhatsApp</a><a href="tel:+917337079411" data-ev="call" data-ev-label="property-checklist-side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h3.5l2 5-2.4 1.5a11.5 11.5 0 0 0 5.9 5.9l1.5-2.4 5 2v3.5a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3 5.5a2 2 0 0 1 2-2z"/></svg>Call</a></div></div></aside>
+<aside class="pw-aside" aria-label="Contact the office"><div class="talk-card"><p class="tc-t">Phone, WhatsApp, or the enquiry form.</p><button type="button" class="tc-go" data-open-ask data-ev-label="property-checklist-side">Enquiry form</button><div class="tc-alt"><a href="https://wa.me/917337079411?text=Hello%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20a%20legal%20matter." target="_blank" rel="noopener" data-ev="whatsapp" data-ev-label="property-checklist-side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8.5 8.5 0 1 1 8 18.8z"/></svg>WhatsApp</a><a href="tel:+917337079411" data-ev="call" data-ev-label="property-checklist-side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h3.5l2 5-2.4 1.5a11.5 11.5 0 0 0 5.9 5.9l1.5-2.4 5 2v3.5a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3 5.5a2 2 0 0 1 2-2z"/></svg>Call</a></div></div></aside>
 </div>
 <footer class="lp-footer">
-  <p>BUK Law Partners · Flat No. 103, VV Plaza, RR Colony, Tirupati, 517 501 · <a href="tel:+917337079411">+91 7337079411</a> · <a href="mailto:buklawoffice@gmail.com">buklawoffice@gmail.com</a></p>
+  <p>BUK Law Partners, Flat No. 103, VV Plaza, RR Colony, Tirupati, 517 501, <a href="tel:+917337079411">+91 7337079411</a>, <a href="mailto:buklawoffice@gmail.com">buklawoffice@gmail.com</a></p>
   <p>Serving Tirupati, Chandragiri, Renigunta, Srikalahasti, Puttur and surrounding areas of Chittoor District</p>
   <p class="lp-disclaimer">This page is for informational purposes only and does not constitute legal advice or create an advocate-client relationship. It is not intended to solicit clients. The advocates of BUK Law Partners are enrolled with the Bar Council of Andhra Pradesh.</p>
   <p style="margin-top:0.5rem;font-size:0.7rem;"><a href="privacy.html">Privacy notice</a></p>
@@ -388,7 +387,7 @@ html { scroll-padding-top: 84px; }
 })();
 </script>
 
-<div class="sheet" id="askSheet"><div class="sheet-bg" data-close-ask></div><div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="askH"><button type="button" class="sheet-x" data-close-ask aria-label="Close">&times;</button><div class="ask-card" id="ask"><p class="ask-k">Enquiry</p><h2 class="ask-h" id="askH">Enquiry form</h2><p class="ask-s">Tapping Send on WhatsApp records the enquiry with the office and opens WhatsApp with the message ready.</p>
+<div class="sheet" id="askSheet"><div class="sheet-bg" data-close-ask></div><div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="askH"><button type="button" class="sheet-x" data-close-ask aria-label="Close">&times;</button><div class="ask-card" id="ask"><h2 class="ask-h" id="askH">Enquiry form</h2><p class="ask-s">Tapping Send on WhatsApp records the enquiry with the office and opens WhatsApp with the message ready.</p>
 <form class="qform mb" id="quickForm" data-anchor="ask" data-preset="buy" name="quick-enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
         <input type="hidden" name="form-name" value="quick-enquiry">
         <p hidden><label>Leave empty <input name="bot-field"></label></p>
