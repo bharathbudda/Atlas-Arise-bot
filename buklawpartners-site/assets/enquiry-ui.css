@@ -1,0 +1,135 @@
+/* Enquiry UI layer (shared, loaded after enquiry styles).
+   1. The form as a raised ivory card, distinct from the navy page.
+   2. A labelled step tracker.
+   3. Inline field errors, a loading state on submit.
+   4. The confirmation dialog and a small toast.
+   5. Press feedback on buttons site-wide. */
+
+/* ── 1. paper card ── */
+form.qform.mb {
+  --ink: #0B1F3A; --ink2: #3D4A5C; --line: rgba(11,31,58,.14); --gd: #7A5E14;
+  position: relative; isolation: isolate;
+  background: linear-gradient(180deg, #FFFDF8 0%, #F8F2E5 100%);
+  color: var(--ink); border-radius: var(--card-r, 16px); padding: clamp(1.25rem, 4vw, 1.75rem);
+  box-shadow: 0 0 0 1px rgba(201,168,76,.55), 0 2px 0 rgba(255,255,255,.7) inset, 0 34px 70px -30px rgba(0,0,0,.65), 0 12px 24px -16px rgba(0,0,0,.35);
+}
+form.qform.mb .mb-top { align-items: center; gap: .8rem; margin-bottom: 1rem; }
+form.qform.mb .mb-top h3 { flex: 1; margin: 0 !important; color: var(--ink) !important; }
+form.qform.mb .mb-count { color: var(--ink2) !important; font-weight: 500; }
+form.qform.mb .mb-bar { display: none; }
+form.qform.mb legend { color: var(--ink) !important; }
+form.qform.mb label { color: var(--ink) !important; }
+form.qform.mb label > span:not(.qcheck span) { color: var(--ink2) !important; }
+form.qform.mb .qcheck span { color: var(--ink2) !important; }
+form.qform.mb .qcheck a { color: var(--gd) !important; }
+form.qform.mb .qcheck input { accent-color: var(--ink); width: 1.05rem; height: 1.05rem; }
+form.qform.mb input:not([type=checkbox]), form.qform.mb textarea, form.qform.mb select {
+  background: #fff !important; color: var(--ink) !important; border: 1px solid var(--line) !important; border-radius: 12px !important;
+  box-shadow: 0 1px 2px rgba(11,31,58,.05) inset; transition: border-color .2s, box-shadow .2s;
+}
+form.qform.mb input:not([type=checkbox]):focus, form.qform.mb textarea:focus { outline: none !important; border-color: #B08D35 !important; box-shadow: 0 0 0 4px rgba(201,168,76,.22) !important; }
+form.qform.mb ::placeholder { color: #7B8594; }
+form.qform.mb .mb-chip { color: var(--ink) !important; background: #fff !important; border: 1px solid var(--line) !important; box-shadow: 0 1px 2px rgba(11,31,58,.06); position: relative; }
+form.qform.mb .mb-chip:hover { border-color: #B08D35 !important; background: #FFF9EC !important; }
+form.qform.mb .mb-chip.on { background: var(--ink) !important; border-color: var(--ink) !important; color: #fff !important; padding-right: 2.1rem; }
+form.qform.mb .mb-chip.on::after { content: ""; position: absolute; right: .85rem; top: 50%; width: .45rem; height: .8rem; margin-top: -.5rem; border: solid #E3C77A; border-width: 0 2px 2px 0; transform: rotate(45deg); animation: mbTick .25s ease; }
+@keyframes mbTick { from { opacity: 0; transform: rotate(45deg) scale(.4); } to { opacity: 1; transform: rotate(45deg) scale(1); } }
+form.qform.mb .mb-next { color: var(--ink) !important; border-color: rgba(11,31,58,.35) !important; }
+form.qform.mb .mb-next:hover { border-color: var(--ink) !important; background: #fff; }
+form.qform.mb .mb-pill { color: var(--ink) !important; background: #fff !important; border: 1px solid var(--line) !important; box-shadow: 0 1px 2px rgba(11,31,58,.06); }
+form.qform.mb .mb-pill:hover { border-color: #B08D35 !important; }
+form.qform.mb .mb-pill small { color: var(--gd) !important; }
+form.qform.mb .mb-wa { text-transform: none !important; background: var(--ink) !important; color: #fff !important; border-radius: 999px; padding: .95rem 1.6rem !important; box-shadow: 0 14px 26px -14px rgba(11,31,58,.9); letter-spacing: .02em; }
+form.qform.mb .mb-wa:hover { background: #142D52 !important; }
+form.qform.mb .mb-wa svg { stroke: #E3C77A; }
+form.qform.mb .mb-call { color: var(--ink) !important; border-bottom-color: rgba(11,31,58,.4) !important; }
+form.qform.mb .mb-fine { color: var(--ink2) !important; }
+form.qform.mb .mb-back { color: var(--ink2) !important; }
+form.qform.mb .mb-back:hover { color: var(--ink) !important; }
+form.qform.mb .qstatus { color: #9B2C2C !important; font-weight: 500; }
+form.qform.mb .qstatus:empty { display: none; }
+
+/* ── 2. step tracker ── */
+.mb-track { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; margin: 0 0 1.4rem; padding: 0; list-style: none; }
+.mb-track li { position: relative; padding-top: .6rem; font-size: .78rem; font-weight: 500; color: #6B7482; }
+.mb-track li::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; border-radius: 4px; background: rgba(11,31,58,.1); transition: background .3s; }
+.mb-track li.done { color: #3D4A5C; }
+.mb-track li.done::before { background: #B08D35; }
+.mb-track li.now { color: #0B1F3A; }
+.mb-track li.now::before { background: linear-gradient(90deg, #0B1F3A 0%, #0B1F3A 60%, rgba(11,31,58,.18) 100%); }
+
+/* ── 3. inline errors + loading ── */
+form.qform.mb label.is-err input, form.qform.mb label.is-err textarea { border-color: #B42318 !important; box-shadow: 0 0 0 4px rgba(180,35,24,.12) !important; }
+form.qform.mb label.is-err.qcheck { color: #B42318 !important; }
+.mb-err { display: flex; align-items: center; gap: .35rem; margin-top: .4rem; font-size: .78rem; font-weight: 500; color: #B42318; animation: mbIn .2s ease; }
+.mb-err::before { content: "!"; flex: none; display: inline-flex; align-items: center; justify-content: center; width: 1rem; height: 1rem; border-radius: 50%; background: #B42318; color: #fff; font-size: .65rem; font-weight: 700; }
+form.qform.mb .mb-wa.is-busy, form.qform.mb .mb-call.is-busy { pointer-events: none; opacity: .85; }
+.mb-spin { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255,255,255,.35); border-top-color: #E3C77A; animation: mbSpin .7s linear infinite; }
+.mb-call .mb-spin { border-color: rgba(11,31,58,.2); border-top-color: #0B1F3A; display: inline-block; vertical-align: -3px; margin-right: .4rem; }
+@keyframes mbSpin { to { transform: rotate(360deg); } }
+
+/* ── 4. confirmation dialog ── */
+.bk-done { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 1.25rem; visibility: hidden; opacity: 0; transition: opacity .25s, visibility 0s .25s; }
+.bk-done.open { visibility: visible; opacity: 1; transition: opacity .25s; }
+.bk-done-bg { position: absolute; inset: 0; background: rgba(5,15,30,.66); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.bk-done-card { position: relative; width: min(460px, 100%); max-height: 92vh; overflow: auto; background: linear-gradient(180deg, #FFFDF8, #F7F1E4); color: #0B1F3A; border-radius: var(--card-r, 18px); padding: 2.1rem 1.8rem 1.6rem; text-align: center; box-shadow: 0 0 0 1px rgba(201,168,76,.6), 0 40px 90px -30px rgba(0,0,0,.8); transform: translateY(16px) scale(.97); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.bk-done.open .bk-done-card { transform: none; }
+.bk-seal { width: 76px; height: 76px; margin: 0 auto 1rem; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #1E3A60, #0B1F3A 70%); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 6px rgba(201,168,76,.22), 0 18px 30px -14px rgba(11,31,58,.9); }
+.bk-seal svg { width: 38px; height: 38px; fill: none; stroke: #E3C77A; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.bk-seal path { stroke-dasharray: 30; stroke-dashoffset: 30; }
+.bk-done.open .bk-seal path { animation: bkDraw .55s .25s ease forwards; }
+.bk-done.open .bk-seal { animation: bkPop .45s cubic-bezier(.2,1.4,.4,1); }
+@keyframes bkDraw { to { stroke-dashoffset: 0; } }
+@keyframes bkPop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+.bk-done h2 { font-size: 1.55rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; margin: 0 0 .6rem; color: #0B1F3A; }
+.bk-done-lead { font-size: .98rem; line-height: 1.6; color: #3D4A5C; margin: 0 auto 1.2rem; max-width: 36ch; }
+.bk-done-lead strong { color: #0B1F3A; }
+.bk-when { display: block; text-align: left; background: #0B1F3A; color: #fff; border-radius: 14px; padding: .85rem 1rem; margin: 0 0 1rem; }
+.bk-when .ic { flex: none; width: 1.3rem; height: 1.3rem; color: #E3C77A; }
+.bk-when b { display: block; font-size: .95rem; font-weight: 600; }
+.bk-when span { display: block; font-size: .8rem; color: rgba(255,255,255,.72); margin-top: .1rem; }
+.bk-rows { list-style: none; margin: 0 0 1.2rem; padding: 0; text-align: left; border: 1px solid rgba(11,31,58,.12); border-radius: 14px; background: #fff; overflow: hidden; }
+.bk-rows li { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem .95rem; font-size: .86rem; border-top: 1px solid rgba(11,31,58,.08); }
+.bk-rows li:first-child { border-top: 0; }
+.bk-rows small { flex: none; font-size: .8rem; font-weight: 500; color: #5F6B7A; }
+.bk-rows span { text-align: right; color: #0B1F3A; }
+.bk-ref { font: 600 .82rem/1 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .04em; background: #F4EBD3; color: #0B1F3A; border: 1px dashed #B08D35; border-radius: 8px; padding: .3rem .5rem; cursor: copy; }
+.bk-ref:hover { background: #EFE1BC; }
+.bk-actions { display: flex; flex-direction: column; gap: .6rem; }
+.bk-btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; font: inherit; font-weight: 600; font-size: .95rem; border-radius: 999px; padding: .9rem 1.3rem; cursor: pointer; text-decoration: none; border: 1px solid transparent; transition: transform .15s, background .2s; }
+.bk-btn.primary { background: #0B1F3A; color: #fff; box-shadow: 0 14px 26px -14px rgba(11,31,58,.9); }
+.bk-btn.primary:hover { background: #142D52; }
+.bk-btn.ghost { background: #fff; color: #0B1F3A; border-color: rgba(11,31,58,.2); }
+.bk-btn.ghost:hover { border-color: #0B1F3A; }
+.bk-btn .ic { width: 1.05rem; height: 1.05rem; }
+.bk-fine { font-size: .76rem; line-height: 1.5; color: #5F6B7A; margin: 1rem 0 0; }
+.bk-x { position: absolute; top: .8rem; right: .8rem; width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 0; background: rgba(11,31,58,.06); color: #0B1F3A; font-size: 1.35rem; line-height: 1; cursor: pointer; }
+.bk-x:hover { background: rgba(11,31,58,.12); }
+@media (max-width: 560px) {
+  .bk-done { align-items: flex-end; padding: 0; }
+  .bk-done-card { width: 100%; border-radius: 24px 24px 0 0; padding: 1.9rem 1.3rem calc(1.3rem + env(safe-area-inset-bottom)); transform: translateY(100%); }
+}
+
+/* toast */
+.bk-toast { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 1100; transform: translate(-50%, 16px); opacity: 0; pointer-events: none; display: flex; align-items: center; gap: .55rem; background: #0B1F3A; color: #fff; font-size: .88rem; font-weight: 500; padding: .7rem 1.05rem; border-radius: 999px; box-shadow: 0 0 0 1px rgba(201,168,76,.5), 0 16px 36px -14px rgba(0,0,0,.7); transition: opacity .25s, transform .3s cubic-bezier(.2,.8,.2,1); }
+.bk-toast.on { opacity: 1; transform: translate(-50%, 0); }
+.bk-toast::before { content: ""; width: .45rem; height: .8rem; margin: -.2rem .1rem 0 .15rem; border: solid #E3C77A; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+
+/* ── 5. press feedback, site-wide ── */
+.btn-primary, .tc-go, .mb-next, .mb-chip, .mb-pill, .bk-btn, .work-ask, .start-card, .rcard, .related-links a, .cb a, .cb button, .contact-bar a, .contact-bar button { -webkit-tap-highlight-color: transparent; }
+.btn-primary:active, .tc-go:active, .mb-next:active, .mb-pill:active, .bk-btn:active, .work-ask:active, .contact-bar a:active, .contact-bar button:active { transform: scale(.97); }
+.start-card:active, .rcard:active, .related-links a:active { transform: scale(.985); }
+:where(a, button, [tabindex]):focus-visible { outline: 2px solid #C9A84C; outline-offset: 3px; border-radius: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bk-done, .bk-done-card, .bk-toast, .mb-track li::before { transition: none !important; }
+  .bk-done.open .bk-seal, .bk-done.open .bk-seal path, .mb-chip.on::after, .mb-spin { animation: none !important; }
+  .bk-seal path { stroke-dashoffset: 0; }
+}
+
+
+/* the rebuilt home page: the ivory card is the box, with the page's tighter corners */
+.form-box:has(form.qform.mb) { background: none !important; border: 0 !important; padding: 0 !important; }
+.form-box form.qform.mb, body:has(.form-box) .bk-done-card { --card-r: 8px; }
+/* inside the enquiry sheet the sheet carries the heading, so the card starts with the count */
+.ask-card form.qform.mb .mb-top { justify-content: flex-end; margin-bottom: .6rem; }

@@ -25,7 +25,7 @@
         if (lastFocus && lastFocus.focus) lastFocus.focus({preventScroll: true});
         if (location.hash === '#ask') try { history.replaceState(null, '', location.pathname + location.search); } catch(x) {}
       };
-      window.bukOpenAsk = open;
+      window.bukOpenAsk = open; window.bukCloseAsk = close;
       document.addEventListener('click', function(e){
         var s = e.target.closest('[data-situ]');
         if (s) { e.preventDefault(); if (form && form._situ) form._situ(s.dataset.situ); open(); return; }
