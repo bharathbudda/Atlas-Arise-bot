@@ -21,7 +21,7 @@ h1 em, h2 em, h3 em, .section-title em { font-style: normal !important; }
 /* labels: small caps-style uppercase in the same family */
 .section-tag, .lp-tag, .article-cat, .hero-tag, .tier-label, .expertise-label, .callout-label, .k, .crumbs, .stat-label { letter-spacing: 0.16em !important; font-weight: 500; }
 /* cards: one light source, top-left, so every shadow falls down and to the right */
-.pillar, .court-card, .blog-card, .blog-featured, .start-card, .rcard, .tcard, .side, .insight-card, .lp-service { box-shadow: 6px 10px 24px -14px rgba(11,22,38,0.28); border-color: rgba(11,22,38,0.08) !important; }
+.pillar, .blog-card, .blog-featured, .start-card, .rcard, .tcard, .side, .insight-card { box-shadow: 6px 10px 24px -14px rgba(11,22,38,0.28); border-color: rgba(11,22,38,0.08) !important; }
 .btn-primary { border-radius: 999px !important; padding-left: 1.75rem !important; padding-right: 1.75rem !important; box-shadow: 4px 8px 20px -10px rgba(201,168,76,0.7); }
 .btn-secondary { border-radius: 999px !important; }
 @media (prefers-reduced-motion: no-preference) {
@@ -46,7 +46,7 @@ h1 em, h2 em, h3 em, .section-title em { font-style: normal !important; }
 @media print { .cbar { display: none !important; } }
 
 /* funnel blocks on service pages and articles */
-.who { background: #fff; border: 1px solid rgba(11,22,38,.08); border-left: 3px solid #C9A84C; border-radius: 12px; padding: 1.25rem 1.5rem; margin: 0 0 2.25rem; box-shadow: 6px 10px 24px -16px rgba(11,22,38,.25); }
+.who { background: #fff; border: 1px solid rgba(11,22,38,.08); border-radius: 12px; padding: 1.25rem 1.5rem; margin: 0 0 2.25rem; box-shadow: 6px 10px 24px -16px rgba(11,22,38,.25); }
 .ns-k { display: block; font-size: .7rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #7A5E14; margin-bottom: .6rem; }
 .who ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .45rem; }
 .who li { position: relative; padding-left: 1.4rem; font-size: .98rem; color: #0B1626; line-height: 1.5; }

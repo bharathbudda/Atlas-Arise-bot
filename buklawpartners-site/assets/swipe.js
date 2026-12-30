@@ -33,7 +33,7 @@
 
   function build(row) {
     var n = visible(row).length, d = row._dots, html = '';
-    if (n < 2) { d.innerHTML = ''; return; }
+    if (n < 2) { d.innerHTML = ''; row.classList.remove('sw-more-l', 'sw-more-r'); return; }
     for (var i = 0; i < n; i++) html += '<i></i>';
     d.innerHTML = html + (n > 7 ? '<span class="swipe-count"></span>' : '');
     if (n > 7) [].forEach.call(d.querySelectorAll('i'), function (x) { x.style.display = 'none'; });
@@ -45,6 +45,9 @@
     var start = row.getBoundingClientRect().left + parseFloat(getComputedStyle(row).paddingLeft), idx = 0, best = 1e9;
     kids.forEach(function (k, i) { var dx = Math.abs(k.getBoundingClientRect().left - start); if (dx < best) { best = dx; idx = i; } });
     if (row.scrollLeft + row.clientWidth >= row.scrollWidth - 4) idx = kids.length - 1;
+    var max = row.scrollWidth - row.clientWidth;
+    row.classList.toggle('sw-more-l', mq.matches && row.scrollLeft > 4);
+    row.classList.toggle('sw-more-r', mq.matches && max > 4 && row.scrollLeft < max - 4);
     var ds = d.querySelectorAll('i'); [].forEach.call(ds, function (x, i) { x.classList.toggle('on', i === idx); });
     var c = d.querySelector('.swipe-count'); if (c) c.textContent = (idx + 1) + ' / ' + kids.length;
   }

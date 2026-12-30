@@ -5,7 +5,7 @@ html { scroll-padding-top: 84px; }
 
 /* hero with illustration */
 .tool-hero .lp-hero-inner { max-width: 1100px; display: grid; grid-template-columns: 1fr 380px; gap: 3.5rem; align-items: center; }
-.tool-hero .crumbs { font-family: 'JetBrains Mono', monospace; font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: rgba(232,213,163,.85); margin-bottom: 1.1rem; }
+.tool-hero .crumbs { font-size: .82rem; color: rgba(232,213,163,.85); margin-bottom: 1.1rem; }
 .tool-hero .crumbs a { color: rgba(232,213,163,.85); text-decoration: none; border-bottom: 1px solid rgba(201,168,76,.45); }
 .tool-hero .crumbs a:hover { color: #C9A84C; }
 .hero-illus { margin: 0; border-radius: 6px; overflow: hidden; border: 1px solid rgba(201,168,76,.35); box-shadow: 0 25px 60px rgba(0,0,0,.35); }
@@ -13,14 +13,14 @@ html { scroll-padding-top: 84px; }
 
 .tw { max-width: 900px; margin: 0 auto; padding: 3rem 3rem 1rem; }
 .tw-wide { max-width: 1100px; }
-.tnote { font-size: .85rem; color: #4A5565; line-height: 1.7; background: #FBF6E9; border: 1px solid rgba(201,168,76,.35); border-radius: 6px; padding: .9rem 1.1rem; margin-bottom: 1.75rem; }
+.tnote { font-size: .85rem; color: #4A5565; line-height: 1.7; background: #F4F6F9; border: 1px solid rgba(201,168,76,.35); border-radius: 6px; padding: .9rem 1.1rem; margin-bottom: 1.75rem; }
 .tnote strong { color: #0E1C2E; }
 
 /* calculator card */
 .tcard { background: #fff; border: 1px solid rgba(27,58,92,.14); border-radius: 10px; padding: 2rem; box-shadow: 0 10px 30px rgba(12,45,90,.06); }
 .tgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 1.5rem; }
 .tfield label { display: block; font-size: .85rem; font-weight: 500; color: #0E1C2E; margin-bottom: .4rem; }
-.tfield input { width: 100%; font: inherit; font-size: .95rem; padding: .7rem .8rem; border: 1px solid rgba(27,58,92,.28); border-radius: 6px; background: #FDFCF9; color: #0E1C2E; }
+.tfield input { width: 100%; font: inherit; font-size: .95rem; padding: .7rem .8rem; border: 1px solid rgba(27,58,92,.28); border-radius: 6px; background: #fff; color: #0E1C2E; }
 .tfield input:focus { outline: 2px solid #C9A84C; outline-offset: 1px; border-color: #C9A84C; }
 .tfield small { display: block; font-size: .76rem; color: #56657A; margin-top: .35rem; line-height: 1.5; }
 .topt { font-weight: 400; color: #56657A; }
@@ -60,7 +60,7 @@ html { scroll-padding-top: 84px; }
 .tplay span.s { font-size: .82rem; color: rgba(232,213,163,.85); }
 .tplay .go { font-family: 'JetBrains Mono', monospace; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: #C9A84C; }
 .tplay:hover strong { color: #C9A84C; }
-.tmethod { font-size: .82rem; color: #4A5565; line-height: 1.7; border-left: 3px solid #C9A84C; padding: .2rem 0 .2rem 1rem; margin: 2rem 0; }
+.tmethod { font-size: .82rem; color: #4A5565; line-height: 1.7; padding: .2rem 0; margin: 2rem 0; }
 .tfaq h2, .trel h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; font-weight: 400; color: #1B3A5C; margin: 2.5rem 0 1rem; }
 .tfaq details { border-bottom: 1px solid rgba(27,58,92,.12); }
 .tfaq summary { cursor: pointer; list-style: none; padding: 1rem 2rem 1rem 0; font-weight: 500; color: #0E1C2E; position: relative; font-size: .97rem; }
@@ -82,7 +82,7 @@ html { scroll-padding-top: 84px; }
 /* spot-the-mistakes game */
 .gbar { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; margin-bottom: 1rem; font-family: 'JetBrains Mono', monospace; font-size: .75rem; letter-spacing: .06em; color: #1B3A5C; }
 .gbar b { color: #7A5E14; }
-.gdoc { background: #FFFDF7; border: 1px solid rgba(27,58,92,.18); border-radius: 4px; padding: 2.5rem 2.75rem; box-shadow: 0 18px 40px rgba(12,45,90,.08); position: relative; font-family: 'Cormorant Garamond', serif; font-size: 1.13rem; line-height: 1.85; color: #1d2733; }
+.gdoc { background: #fff; border: 1px solid rgba(27,58,92,.18); border-radius: 4px; padding: 2.5rem 2.75rem; box-shadow: 0 18px 40px rgba(12,45,90,.08); position: relative; font-family: 'Cormorant Garamond', serif; font-size: 1.13rem; line-height: 1.85; color: #1d2733; }
 .gdoc .stamp { position: absolute; top: 1.2rem; right: 1.4rem; font-family: 'JetBrains Mono', monospace; font-size: .62rem; letter-spacing: .15em; color: #B4462F; border: 1px solid #B4462F; padding: .2rem .5rem; transform: rotate(4deg); }
 .gdoc h2 { text-align: center; font-size: 1.6rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 1.25rem; color: #0E1C2E; }
 .gdoc p { margin: 0 0 .9rem; }
